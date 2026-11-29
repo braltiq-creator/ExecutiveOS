@@ -11,42 +11,70 @@
 */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* ——— Signature colour language — Executive Intelligence OS ——— */
+  /* ——— Signature colour language — cool blue-grey executive intelligence ——— */
+  /* A Workspace · B Intelligence · C Evidence */
   /* Executive Blue — trust, navigation, primary actions */
-  --eos-blue: #6a9fd8;
-  --eos-blue-soft: rgba(106, 159, 216, 0.14);
-  --eos-blue-glow: rgba(106, 159, 216, 0.18);
+  --eos-blue: #356b9b;
+  --eos-blue-soft: rgba(53, 107, 155, 0.12);
+  --eos-blue-glow: rgba(53, 107, 155, 0.16);
+  /* Accent / cyan signal — intelligence highlights (restrained) */
+  --eos-cyan: #4b9cd3;
+  --eos-cyan-soft: rgba(75, 156, 211, 0.14);
   /* Intelligence Teal — AI activity, verified insight */
-  --eos-teal: #3d9e8f;
-  --eos-teal-soft: rgba(61, 158, 143, 0.14);
+  --eos-teal: #2a8a7c;
+  --eos-teal-soft: rgba(42, 138, 124, 0.12);
   /* Status */
-  --eos-emerald: #3fa87a;
-  --eos-emerald-soft: rgba(63, 168, 122, 0.14);
-  --eos-amber: #c9a06c;
-  --eos-amber-soft: rgba(201, 160, 108, 0.14);
-  --eos-crimson: #c45c5c;
-  --eos-crimson-soft: rgba(196, 92, 92, 0.14);
+  --eos-emerald: #2f8f68;
+  --eos-emerald-soft: rgba(47, 143, 104, 0.1);
+  --eos-amber: #c08a3e;
+  --eos-amber-soft: rgba(192, 138, 62, 0.12);
+  --eos-crimson: #c04545;
+  --eos-crimson-soft: rgba(192, 69, 69, 0.1);
   /* Strategic Purple — scenarios, strategy, planning */
-  --eos-strategy: #8b7bb8;
-  --eos-strategy-soft: rgba(139, 123, 184, 0.14);
+  --eos-strategy: #6b5b95;
+  --eos-strategy-soft: rgba(107, 91, 149, 0.12);
   /* Executive Gold — exceptional strategic moments (sparse) */
-  --eos-gold: #c4a35a;
-  --eos-gold-soft: rgba(196, 163, 90, 0.12);
+  --eos-gold: #a8893a;
+  --eos-gold-soft: rgba(168, 137, 58, 0.12);
 
-  /* Neutrals — deep graphite / midnight charcoal */
-  --eos-institutional: #10141c;
-  --eos-canvas: #0a0c10;
-  --eos-surface: rgba(18, 21, 28, 0.78);
-  --eos-surface-solid: #12151c;
-  --eos-surface-raised: #1a1f2a;
-  --eos-surface-inset: rgba(6, 8, 12, 0.65);
-  --eos-border: rgba(255, 255, 255, 0.07);
-  --eos-border-strong: rgba(255, 255, 255, 0.13);
-  --eos-text: #eceef2;
-  --eos-text-secondary: #9aa3b5;
-  --eos-text-muted: #6b7385;
+  /* A. Workspace — light-first all-day executive comfort */
+  --eos-institutional: #202f40;
+  --eos-canvas: #f3f6fa;
+  --eos-surface: #ffffff;
+  --eos-surface-solid: #ffffff;
+  --eos-surface-raised: #ffffff;
+  --eos-surface-inset: #eaf0f6;
+  --eos-surface-tertiary: #dfe8f1;
+  --eos-border: #d8e1ea;
+  --eos-border-strong: color-mix(in srgb, #23364b 22%, #d8e1ea);
+  --eos-text: #23364b;
+  --eos-text-secondary: #586b80;
+  --eos-text-muted: #8291a3;
+
+  /* Navigation — graphite (intentional dark chrome) */
+  --eos-nav-bg: #202f40;
+  --eos-nav-fg: #e8ecf2;
+  --eos-nav-muted: rgba(232, 236, 242, 0.55);
+  --eos-nav-border: rgba(255, 255, 255, 0.08);
+
+  /* B. Intelligence — specialist immersive only (map / graph) */
+  --eos-intelligence-bg: #14243a;
+  --eos-intelligence-elevated: #1c304a;
+  --eos-intelligence-fg: #f1f5f9;
+
+  /* C. Evidence — light neutral inspection */
+  --eos-evidence-bg: #ffffff;
+  --eos-evidence-elevated: #f3f6fa;
+  --eos-evidence-border: #d8e1ea;
+  --eos-evidence-muted: #586b80;
+
+  /* Working panels (briefing / decision) — light by default */
+  --eos-panel-bg: #ffffff;
+  --eos-panel-elevated: #f3f6fa;
+  --eos-panel-inset: #eaf0f6;
+  --eos-panel-border: #d8e1ea;
 
   /* Mapped roles */
   --eos-accent: var(--eos-blue);
@@ -57,22 +85,22 @@
   --eos-warning-surface: var(--eos-amber-soft);
   --eos-critical: var(--eos-crimson);
   --eos-critical-surface: var(--eos-crimson-soft);
-  --eos-intelligence: var(--eos-teal);
-  --eos-intelligence-surface: var(--eos-teal-soft);
+  --eos-intelligence: var(--eos-cyan);
+  --eos-intelligence-surface: var(--eos-cyan-soft);
   --eos-opportunity: var(--eos-gold);
   --eos-opportunity-surface: var(--eos-gold-soft);
 
-  --eos-briefing: #fff1e5;
-  --eos-briefing-text: #231f20;
-  --eos-briefing-border: #e8dcd0;
+  --eos-briefing: #f8fafc;
+  --eos-briefing-text: #172b45;
+  --eos-briefing-border: #e2eaf2;
 
   /* Interactive — Executive Blue leads */
   --eos-primary: var(--eos-blue);
-  --eos-primary-fg: #f4f7fb;
+  --eos-primary-fg: #ffffff;
   --eos-ring: var(--eos-blue);
-  --eos-overlay: rgba(5, 7, 12, 0.68);
+  --eos-overlay: rgba(15, 23, 42, 0.35);
 
-  --eos-health-track: rgba(255, 255, 255, 0.08);
+  --eos-health-track: rgba(15, 23, 42, 0.08);
   --eos-health-fill: var(--eos-emerald);
 
   /* Spacing */
@@ -92,16 +120,13 @@
   --eos-radius-lg: 0.75rem;
   --eos-radius-xl: 0.875rem;
 
-  /* Elevation — layered graphite depth */
-  --eos-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(255, 255, 255, 0.04);
-  --eos-shadow-2: 0 8px 28px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.05);
-  --eos-shadow-3: 0 18px 48px rgba(0, 0, 0, 0.48),
-    0 0 0 1px rgba(255, 255, 255, 0.06);
-  --eos-glass: blur(18px) saturate(1.1);
-  --eos-glass-bg: rgba(14, 16, 22, 0.72);
-  --eos-glass-border: rgba(255, 255, 255, 0.07);
+  /* Elevation — soft editorial depth, not glow */
+  --eos-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --eos-shadow-2: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --eos-shadow-3: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --eos-glass: blur(18px) saturate(1.05);
+  --eos-glass-bg: rgba(255, 255, 255, 0.82);
+  --eos-glass-border: rgba(15, 23, 42, 0.08);
 
   /* Motion — alive, never decorative */
   --eos-duration-fast: 140ms;
@@ -125,32 +150,51 @@
   --warning: var(--eos-warning);
 }
 
-[data-theme="light"] {
-  color-scheme: light;
+[data-theme="dark"] {
+  color-scheme: dark;
 
-  /* Premium executive light — Apple / Stripe / Linear calm */
-  --eos-blue: #3b6ea5;
-  --eos-blue-soft: rgba(59, 110, 165, 0.1);
-  --eos-blue-glow: rgba(59, 110, 165, 0.14);
-  --eos-emerald: #2f8f68;
-  --eos-emerald-soft: rgba(47, 143, 104, 0.1);
-  --eos-amber: #c08a3e;
-  --eos-amber-soft: rgba(192, 138, 62, 0.12);
-  --eos-crimson: #c04545;
-  --eos-crimson-soft: rgba(192, 69, 69, 0.1);
-  --eos-strategy: #6b5b95;
-  --eos-strategy-soft: rgba(107, 91, 149, 0.12);
+  /* Opt-in graphite OS — intelligence depth mode */
+  --eos-blue: #6a9fd8;
+  --eos-blue-soft: rgba(106, 159, 216, 0.14);
+  --eos-blue-glow: rgba(106, 159, 216, 0.18);
+  --eos-teal: #3d9e8f;
+  --eos-teal-soft: rgba(61, 158, 143, 0.14);
+  --eos-emerald: #3fa87a;
+  --eos-emerald-soft: rgba(63, 168, 122, 0.14);
+  --eos-amber: #c9a06c;
+  --eos-amber-soft: rgba(201, 160, 108, 0.14);
+  --eos-crimson: #c45c5c;
+  --eos-crimson-soft: rgba(196, 92, 92, 0.14);
+  --eos-strategy: #8b7bb8;
+  --eos-strategy-soft: rgba(139, 123, 184, 0.14);
+  --eos-gold: #c4a35a;
+  --eos-gold-soft: rgba(196, 163, 90, 0.12);
 
-  --eos-canvas: #f7f8fa;
-  --eos-surface: #ffffff;
-  --eos-surface-solid: #ffffff;
-  --eos-surface-raised: #ffffff;
-  --eos-surface-inset: #f0f2f5;
-  --eos-border: rgba(15, 23, 42, 0.08);
-  --eos-border-strong: rgba(15, 23, 42, 0.14);
-  --eos-text: #0f172a;
-  --eos-text-secondary: #475569;
-  --eos-text-muted: #94a3b8;
+  --eos-institutional: #10141c;
+  --eos-canvas: #0a0c10;
+  --eos-surface: rgba(18, 21, 28, 0.78);
+  --eos-surface-solid: #12151c;
+  --eos-surface-raised: #1a1f2a;
+  --eos-surface-inset: rgba(6, 8, 12, 0.65);
+  --eos-border: rgba(255, 255, 255, 0.07);
+  --eos-border-strong: rgba(255, 255, 255, 0.13);
+  --eos-text: #eceef2;
+  --eos-text-secondary: #9aa3b5;
+  --eos-text-muted: #6b7385;
+
+  --eos-nav-bg: #0a0c11;
+  --eos-nav-fg: #eceef2;
+  --eos-nav-muted: rgba(236, 238, 242, 0.55);
+  --eos-nav-border: rgba(255, 255, 255, 0.07);
+  --eos-intelligence-bg: #14243a;
+  --eos-intelligence-elevated: #1c304a;
+  --eos-intelligence-fg: #f1f5f9;
+  --eos-cyan: #55b8e8;
+  --eos-cyan-soft: rgba(85, 184, 232, 0.16);
+  --eos-evidence-bg: #12151c;
+  --eos-evidence-elevated: #1a1f2a;
+  --eos-evidence-border: rgba(106, 159, 216, 0.22);
+  --eos-evidence-muted: #9aa3b5;
 
   --eos-accent: var(--eos-blue);
   --eos-accent-muted: var(--eos-blue-soft);
@@ -160,20 +204,27 @@
   --eos-warning-surface: var(--eos-amber-soft);
   --eos-critical: var(--eos-crimson);
   --eos-critical-surface: var(--eos-crimson-soft);
+  --eos-intelligence: var(--eos-teal);
+  --eos-intelligence-surface: var(--eos-teal-soft);
+  --eos-opportunity: var(--eos-gold);
+  --eos-opportunity-surface: var(--eos-gold-soft);
 
   --eos-primary: var(--eos-blue);
-  --eos-primary-fg: #ffffff;
+  --eos-primary-fg: #f4f7fb;
   --eos-ring: var(--eos-blue);
-  --eos-overlay: rgba(15, 23, 42, 0.35);
+  --eos-overlay: rgba(5, 7, 12, 0.68);
 
-  --eos-health-track: rgba(15, 23, 42, 0.08);
+  --eos-health-track: rgba(255, 255, 255, 0.08);
   --eos-health-fill: var(--eos-emerald);
 
-  --eos-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --eos-shadow-2: 0 4px 16px rgba(15, 23, 42, 0.06);
-  --eos-shadow-3: 0 12px 32px rgba(15, 23, 42, 0.08);
-  --eos-glass-bg: #ffffff;
-  --eos-glass-border: rgba(15, 23, 42, 0.08);
+  --eos-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  --eos-shadow-2: 0 8px 28px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  --eos-shadow-3: 0 18px 48px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+  --eos-glass-bg: rgba(14, 16, 22, 0.72);
+  --eos-glass-border: rgba(255, 255, 255, 0.07);
 }
 
 @theme inline {
@@ -210,15 +261,15 @@
 
 @media (prefers-contrast: more) {
   :root {
-    --eos-text: #ffffff;
-    --eos-border: #ffffff;
-    --eos-ring: #ffffff;
-  }
-
-  [data-theme="light"] {
     --eos-text: #000000;
     --eos-border: #000000;
     --eos-ring: #000000;
+  }
+
+  [data-theme="dark"] {
+    --eos-text: #ffffff;
+    --eos-border: #ffffff;
+    --eos-ring: #ffffff;
   }
 }
 
@@ -276,42 +327,42 @@ body {
 .eos-ambient::before {
   background:
     radial-gradient(
-      42% 34% at 12% 8%,
-      rgba(106, 159, 216, 0.16),
+      48% 40% at 8% 0%,
+      rgba(49, 91, 133, 0.1),
       transparent 68%
     ),
     radial-gradient(
-      32% 28% at 88% 4%,
-      rgba(61, 158, 143, 0.08),
+      36% 32% at 92% 6%,
+      rgba(85, 184, 232, 0.06),
       transparent 62%
     ),
     linear-gradient(
-      165deg,
-      rgba(255, 255, 255, 0.02) 0%,
-      transparent 40%,
+      180deg,
+      rgba(248, 250, 252, 0.65) 0%,
+      transparent 42%,
       transparent 100%
     );
   animation: eos-living-canvas 56s var(--eos-ease-soft) infinite alternate;
   will-change: transform, opacity;
-  opacity: 0.85;
+  opacity: 0.55;
 }
 
 .eos-ambient::after {
   background:
     radial-gradient(
       28% 24% at 62% 30%,
-      rgba(106, 159, 216, 0.07),
+      rgba(49, 91, 133, 0.05),
       transparent 74%
     ),
     radial-gradient(
       22% 20% at 24% 78%,
-      rgba(196, 163, 90, 0.04),
+      rgba(85, 184, 232, 0.04),
       transparent 72%
     );
   animation: eos-living-canvas-drift 72s var(--eos-ease-soft) infinite alternate;
-  opacity: 0.7;
+  opacity: 0.35;
   will-change: transform;
-  mix-blend-mode: screen;
+  mix-blend-mode: multiply;
 }
 
 .eos-ambient > * {
@@ -343,48 +394,72 @@ body {
   }
 }
 
-[data-theme="light"] .eos-ambient::before {
-  opacity: 0.1;
+[data-theme="dark"] .eos-ambient::before {
+  background:
+    radial-gradient(
+      42% 34% at 12% 8%,
+      rgba(106, 159, 216, 0.16),
+      transparent 68%
+    ),
+    radial-gradient(
+      32% 28% at 88% 4%,
+      rgba(61, 158, 143, 0.08),
+      transparent 62%
+    ),
+    linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.02) 0%,
+      transparent 40%,
+      transparent 100%
+    );
+  opacity: 0.85;
 }
 
-[data-theme="light"] .eos-ambient::after {
-  opacity: 0.06;
-  mix-blend-mode: normal;
+[data-theme="dark"] .eos-ambient::after {
+  background:
+    radial-gradient(
+      28% 24% at 62% 30%,
+      rgba(106, 159, 216, 0.07),
+      transparent 74%
+    ),
+    radial-gradient(
+      22% 20% at 24% 78%,
+      rgba(196, 163, 90, 0.04),
+      transparent 72%
+    );
+  opacity: 0.7;
+  mix-blend-mode: screen;
 }
 
-/* Glass surfaces — graphite OS chrome */
+/* Glass surfaces — light chrome by default; nav uses navy tokens */
 .eos-glass {
+  background: var(--eos-glass-bg);
+  backdrop-filter: blur(20px) saturate(1.05);
+  -webkit-backdrop-filter: blur(20px) saturate(1.05);
+  border: 1px solid var(--eos-glass-border);
+  box-shadow: var(--eos-shadow-1);
+}
+
+.eos-glass-soft {
+  background: color-mix(in srgb, var(--eos-surface) 88%, transparent);
+  backdrop-filter: blur(14px) saturate(1.05);
+  -webkit-backdrop-filter: blur(14px) saturate(1.05);
+  border: 1px solid var(--eos-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="dark"] .eos-glass {
   background: rgba(12, 14, 20, 0.78);
-  backdrop-filter: blur(20px) saturate(1.08);
-  -webkit-backdrop-filter: blur(20px) saturate(1.08);
   border: 1px solid rgba(255, 255, 255, 0.07);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.04),
     var(--eos-shadow-1);
 }
 
-.eos-glass-soft {
+[data-theme="dark"] .eos-glass-soft {
   background: rgba(10, 12, 16, 0.62);
-  backdrop-filter: blur(14px) saturate(1.05);
-  -webkit-backdrop-filter: blur(14px) saturate(1.05);
   border: 1px solid rgba(255, 255, 255, 0.05);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
-}
-
-[data-theme="light"] .eos-glass {
-  background: #ffffff;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: var(--eos-shadow-1);
-}
-
-[data-theme="light"] .eos-glass-soft {
-  background: #ffffff;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  border: 1px solid rgba(15, 23, 42, 0.06);
-  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -508,17 +583,30 @@ body {
   background:
     linear-gradient(
       145deg,
+      rgba(248, 250, 252, 0.96) 0%,
+      rgba(226, 234, 242, 0.9) 100%
+    );
+  border: 1px solid rgba(23, 43, 69, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 16px 40px rgba(23, 43, 69, 0.07);
+  backdrop-filter: blur(18px) saturate(1.05);
+  -webkit-backdrop-filter: blur(18px) saturate(1.05);
+}
+
+[data-theme="dark"] .eos-pulse-surface {
+  background:
+    linear-gradient(
+      145deg,
       rgba(255, 255, 255, 0.045) 0%,
       rgba(22, 26, 36, 0.55) 42%,
       rgba(14, 17, 26, 0.72) 100%
     );
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.08);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
     0 18px 48px rgba(0, 0, 0, 0.28),
     0 0 0 1px rgba(91, 143, 206, 0.06);
-  backdrop-filter: blur(18px) saturate(1.12);
-  -webkit-backdrop-filter: blur(18px) saturate(1.12);
 }
 
 .eos-pulse-glow {
@@ -688,19 +776,6 @@ body {
   }
 }
 
-[data-theme="light"] .eos-pulse-surface {
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.92) 0%,
-      rgba(243, 245, 248, 0.88) 100%
-    );
-  border-color: rgba(15, 20, 30, 0.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 16px 40px rgba(20, 24, 36, 0.08);
-}
-
 /* Compass — quieter secondary plane */
 .eos-compass {
   opacity: 0.94;
@@ -750,18 +825,26 @@ body {
   height: 100%;
   overflow: hidden;
   border-radius: var(--eos-radius-lg);
-  background: color-mix(in srgb, var(--eos-elevation-floating-bg) 88%, transparent);
-  backdrop-filter: blur(14px) saturate(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px) saturate(1.05);
+  -webkit-backdrop-filter: blur(14px) saturate(1.05);
+  border: 1px solid rgba(15, 20, 30, 0.09);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 10px 28px rgba(0, 0, 0, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px rgba(20, 24, 36, 0.06);
   transition:
     transform var(--eos-duration-normal) var(--eos-ease-out),
     border-color var(--eos-duration-normal) var(--eos-ease-out),
     box-shadow var(--eos-duration-normal) var(--eos-ease-out),
     background-color var(--eos-duration-normal) var(--eos-ease-out);
+}
+
+[data-theme="dark"] .eos-outcome-card {
+  background: color-mix(in srgb, var(--eos-elevation-floating-bg) 88%, transparent);
+  border-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 28px rgba(0, 0, 0, 0.22);
 }
 
 .eos-outcome-body {
@@ -804,6 +887,15 @@ body {
 
 .eos-outcome-card:hover {
   transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--eos-blue) 28%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 28px rgba(20, 24, 36, 0.1),
+    0 0 0 1px color-mix(in srgb, var(--eos-blue) 12%, transparent);
+  background: color-mix(in srgb, var(--eos-blue-soft) 40%, #ffffff);
+}
+
+[data-theme="dark"] .eos-outcome-card:hover {
   border-color: rgba(91, 143, 206, 0.22);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.07),
@@ -839,13 +931,6 @@ body {
   opacity: 1;
 }
 
-[data-theme="light"] .eos-outcome-card {
-  background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(15, 20, 30, 0.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 8px 24px rgba(20, 24, 36, 0.06);
-}
 
 /* Sparklines */
 @keyframes eos-spark-draw {
@@ -890,6 +975,39 @@ body {
   transition: color var(--eos-duration-normal) var(--eos-ease-out);
 }
 
+/* Primary nav rail — deep charcoal / navy */
+.eos-nav-rail {
+  --eos-nav-brand-fg: var(--eos-nav-fg, #e8ecf2);
+  --eos-nav-brand-muted: var(--eos-nav-muted, rgba(232, 236, 242, 0.55));
+  background: var(--eos-nav-bg, #202f40);
+  color: var(--eos-nav-fg, #e8ecf2);
+  border-color: var(--eos-nav-border, rgba(255, 255, 255, 0.08));
+}
+
+.eos-nav-rail .eos-type-label,
+.eos-nav-rail .eos-type-caption {
+  color: var(--eos-nav-muted, rgba(232, 236, 242, 0.55));
+}
+
+.eos-nav-rail .eos-nav-link {
+  color: var(--eos-nav-muted, rgba(232, 236, 242, 0.62));
+}
+
+.eos-nav-rail .eos-nav-link[data-active="true"] {
+  background: color-mix(in srgb, var(--eos-blue) 18%, transparent);
+  color: var(--eos-nav-fg, #e8ecf2);
+  box-shadow: inset 2px 0 0 0 var(--eos-blue);
+}
+
+.eos-nav-rail .eos-nav-link:hover:not([data-active="true"]) {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--eos-nav-fg, #e8ecf2);
+}
+
+.eos-nav-rail .eos-nav-link [aria-hidden="true"] {
+  color: inherit;
+}
+
 /* Nav active — Executive Blue signature */
 .eos-nav-link {
   transition:
@@ -905,7 +1023,7 @@ body {
 }
 
 .eos-nav-link:hover:not([data-active="true"]) {
-  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in srgb, var(--eos-text) 4%, transparent);
   color: var(--eos-text);
 }
 

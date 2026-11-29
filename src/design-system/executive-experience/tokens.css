@@ -52,14 +52,13 @@
   --exds-electric-soft: var(--eos-blue-soft);
   --exds-electric-border: color-mix(in srgb, var(--eos-blue) 38%, transparent);
   --exds-electric-glow: 0 0 0 1px color-mix(in srgb, var(--eos-blue) 28%, transparent);
-  --exds-navy: #0c1018;
-  --exds-navy-elevated: #151a24;
+  /* B. Intelligence — deep navy immersive */
+  --exds-navy: var(--eos-intelligence-bg, #14243a);
+  --exds-navy-elevated: var(--eos-intelligence-elevated, #1c304a);
   --exds-navy-muted: rgba(226, 232, 240, 0.55);
   --exds-navy-fg: #f1f5f9;
-  --exds-canvas-cool: #0c0e14;
-  --exds-surface-cool: #141820;
   --exds-rail-width: 15.5rem;
-  --exds-opportunity: var(--eos-gold, #c4a35a);
+  --exds-opportunity: var(--eos-gold, #a8893a);
 
   /* Align judgement / dark bands to navy + electric blue */
   --exds-judgement-bg: var(--exds-navy);
@@ -70,11 +69,22 @@
   --exds-dark-band-fg: var(--exds-navy-fg);
   --exds-dark-band-muted: var(--exds-navy-muted);
 
-  /* Shell */
-  --exds-sidebar-bg: #0a0c11;
-  --exds-sidebar-elevated: rgba(22, 26, 36, 0.88);
-  --exds-sidebar-border: rgba(255, 255, 255, 0.06);
+  /* Shell — graphite nav on light canvas */
+  --exds-sidebar-bg: var(--eos-nav-bg, #202f40);
+  --exds-sidebar-elevated: rgba(32, 47, 64, 0.94);
+  --exds-sidebar-border: var(--eos-nav-border, rgba(255, 255, 255, 0.08));
   --exds-sidebar-width: 16.5rem;
+
+  /* A. Workspace + C. Evidence — light working surfaces */
+  --exds-canvas-cool: #f3f6fa;
+  --exds-surface-cool: #ffffff;
+  --exds-evidence-surface-bg: var(--eos-evidence-bg, #ffffff);
+  --exds-evidence-surface-border: var(--eos-evidence-border, #d8e1ea);
+  --exds-historical-soft: rgba(130, 145, 163, 0.14);
+  --exds-intelligence: var(--eos-cyan, #4b9cd3);
+  --exds-electric: #356b9b;
+  --exds-electric-soft: rgba(53, 107, 155, 0.12);
+  --exds-electric-border: rgba(53, 107, 155, 0.28);
 
   /* Surfaces */
   --exds-card-bg: var(--eos-elevation-floating-bg);
@@ -87,20 +97,21 @@
   --exds-ease: var(--eos-ease-out);
 }
 
-[data-theme="light"] {
-  --exds-sidebar-bg: #f4f6f9;
-  --exds-sidebar-elevated: rgba(255, 255, 255, 0.92);
-  --exds-sidebar-border: rgba(15, 20, 30, 0.08);
-  --exds-historical-soft: rgba(107, 115, 133, 0.1);
-  --exds-intelligence: #2a8a7c;
-  --exds-electric: #2f7ae5;
-  --exds-electric-soft: rgba(47, 122, 229, 0.12);
-  --exds-electric-border: rgba(47, 122, 229, 0.38);
-  --exds-canvas-cool: #eef2f7;
-  --exds-surface-cool: #f8fafc;
-  --exds-evidence-surface-bg: #ffffff;
-  --exds-evidence-surface-border: rgba(47, 122, 229, 0.18);
-  --exds-opportunity: #a8893a;
+[data-theme="dark"] {
+  --exds-sidebar-bg: #0a0c11;
+  --exds-sidebar-elevated: rgba(22, 26, 36, 0.88);
+  --exds-sidebar-border: rgba(255, 255, 255, 0.06);
+  --exds-navy: #14243a;
+  --exds-navy-elevated: #1c304a;
+  --exds-canvas-cool: #0c0e14;
+  --exds-surface-cool: #141820;
+  --exds-evidence-surface-bg: #141820;
+  --exds-evidence-surface-border: rgba(255, 255, 255, 0.08);
+  --exds-intelligence: #55b8e8;
+  --exds-electric: #6a9fd8;
+  --exds-electric-soft: rgba(106, 159, 216, 0.14);
+  --exds-electric-border: color-mix(in srgb, #6a9fd8 38%, transparent);
+  --exds-opportunity: #c4a35a;
 }
 
 /* ——— Utility classes ——— */

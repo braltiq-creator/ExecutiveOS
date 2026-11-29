@@ -52,9 +52,9 @@
   --eos-elevation-surface-border: var(--eos-border);
   --eos-elevation-surface-shadow: var(--eos-shadow-1);
 
-  --eos-elevation-floating-bg: rgba(18, 22, 32, 0.72);
+  --eos-elevation-floating-bg: rgba(255, 255, 255, 0.88);
   --eos-elevation-floating-blur: 18px;
-  --eos-elevation-floating-border: rgba(255, 255, 255, 0.08);
+  --eos-elevation-floating-border: rgba(15, 20, 30, 0.08);
   --eos-elevation-floating-shadow: var(--eos-shadow-2);
 
   --eos-elevation-focus-bg: var(--eos-blue-soft);
@@ -62,9 +62,9 @@
   --eos-elevation-focus-border: transparent;
   --eos-elevation-focus-shadow: none;
 
-  --eos-elevation-modal-bg: rgba(14, 17, 26, 0.88);
+  --eos-elevation-modal-bg: rgba(255, 255, 255, 0.94);
   --eos-elevation-modal-blur: 28px;
-  --eos-elevation-modal-border: rgba(255, 255, 255, 0.1);
+  --eos-elevation-modal-border: rgba(15, 20, 30, 0.1);
   --eos-elevation-modal-shadow: var(--eos-shadow-3);
 
   /* ——— Typography ——— */
@@ -129,11 +129,11 @@
   --eos-icon-pad: var(--eos-space-xs);
 }
 
-[data-theme="light"] {
-  --eos-elevation-floating-bg: rgba(255, 255, 255, 0.78);
-  --eos-elevation-floating-border: rgba(15, 20, 30, 0.08);
-  --eos-elevation-modal-bg: rgba(255, 255, 255, 0.92);
-  --eos-elevation-modal-border: rgba(15, 20, 30, 0.1);
+[data-theme="dark"] {
+  --eos-elevation-floating-bg: rgba(18, 22, 32, 0.72);
+  --eos-elevation-floating-border: rgba(255, 255, 255, 0.08);
+  --eos-elevation-modal-bg: rgba(14, 17, 26, 0.88);
+  --eos-elevation-modal-border: rgba(255, 255, 255, 0.1);
 }
 
 /* Typography utilities — consume tokens only */

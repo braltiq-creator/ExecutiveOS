@@ -1,17 +1,23 @@
 /*
-  ExecutiveOS marketing — Experience System light premium.
-  Warm canvas, large type, generous space, restrained motion.
+  ExecutiveOS marketing — cool blue-grey executive intelligence.
+  Large type, generous space, restrained motion.
 */
 
 .mk-root {
-  --mk-ink: #0f1419;
-  --mk-text: var(--ex-text, #1a1f2e);
-  --mk-muted: var(--ex-text-secondary, #4a5568);
-  --mk-faint: var(--ex-text-muted, #8b95a8);
-  --mk-accent: var(--ex-accent, #3b6ea5);
-  --mk-canvas: var(--ex-canvas, #f7f8fa);
-  --mk-surface: var(--ex-surface, #ffffff);
-  --mk-line: color-mix(in srgb, var(--mk-ink) 8%, transparent);
+  --mk-ink: #23364b;
+  --mk-text: #23364b;
+  --mk-muted: #586b80;
+  --mk-faint: #8291a3;
+  --mk-accent: #356b9b;
+  --mk-cyan: #4b9cd3;
+  --mk-teal: #2a8a7c;
+  --mk-amber: #c08a3e;
+  --mk-canvas: #f3f6fa;
+  --mk-surface: #ffffff;
+  --mk-surface-soft: #eaf0f6;
+  --mk-intelligence: #14243a;
+  --mk-intelligence-elevated: #1c304a;
+  --mk-line: #d8e1ea;
   --mk-display: var(--font-mk-display), ui-serif, Georgia, serif;
   --mk-sans: var(--font-geist-sans), var(--font-inter), system-ui, sans-serif;
   --mk-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -24,19 +30,19 @@
 .mk-atmosphere {
   background:
     radial-gradient(
-      120% 80% at 10% -10%,
-      color-mix(in srgb, var(--mk-accent) 12%, transparent),
-      transparent 55%
+      110% 70% at 8% -8%,
+      color-mix(in srgb, var(--mk-accent) 9%, transparent),
+      transparent 58%
     ),
     radial-gradient(
-      90% 70% at 90% 0%,
-      color-mix(in srgb, #c08a3e 8%, transparent),
-      transparent 50%
+      80% 55% at 92% 0%,
+      color-mix(in srgb, var(--mk-cyan) 7%, transparent),
+      transparent 52%
     ),
     linear-gradient(
       180deg,
-      color-mix(in srgb, var(--mk-surface) 88%, #f3efe8) 0%,
-      var(--mk-canvas) 42%,
+      #ffffff 0%,
+      var(--mk-canvas) 38%,
       var(--mk-canvas) 100%
     );
 }
@@ -51,9 +57,9 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  border-bottom: 1px solid var(--mk-line);
-  background: color-mix(in srgb, var(--mk-surface) 86%, transparent);
-  backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--mk-ink) 6%, transparent);
+  background: color-mix(in srgb, var(--mk-surface) 78%, transparent);
+  backdrop-filter: blur(16px) saturate(1.05);
 }
 
 .mk-nav-inner {
@@ -206,9 +212,10 @@
   color: var(--mk-ink);
   font-family: var(--mk-display);
   font-size: clamp(2.4rem, 5.4vw, 4.1rem);
-  font-weight: 560;
+  font-weight: 580;
   letter-spacing: -0.035em;
-  line-height: 1.05;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 .mk-h2 {

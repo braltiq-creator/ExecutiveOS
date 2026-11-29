@@ -16,12 +16,12 @@
   /* ——— Signature colour language — cool blue-grey executive intelligence ——— */
   /* A Workspace · B Intelligence · C Evidence */
   /* Executive Blue — trust, navigation, primary actions */
-  --eos-blue: #315b85;
-  --eos-blue-soft: rgba(49, 91, 133, 0.12);
-  --eos-blue-glow: rgba(49, 91, 133, 0.16);
-  /* Cyan signal — intelligence highlights (restrained) */
-  --eos-cyan: #55b8e8;
-  --eos-cyan-soft: rgba(85, 184, 232, 0.14);
+  --eos-blue: #356b9b;
+  --eos-blue-soft: rgba(53, 107, 155, 0.12);
+  --eos-blue-glow: rgba(53, 107, 155, 0.16);
+  /* Accent / cyan signal — intelligence highlights (restrained) */
+  --eos-cyan: #4b9cd3;
+  --eos-cyan-soft: rgba(75, 156, 211, 0.14);
   /* Intelligence Teal — AI activity, verified insight */
   --eos-teal: #2a8a7c;
   --eos-teal-soft: rgba(42, 138, 124, 0.12);
@@ -39,35 +39,42 @@
   --eos-gold: #a8893a;
   --eos-gold-soft: rgba(168, 137, 58, 0.12);
 
-  /* A. Workspace — cool blue-grey foundation */
-  --eos-institutional: #202b38;
-  --eos-canvas: #e9eff5;
-  --eos-surface: #f8fafc;
-  --eos-surface-solid: #f8fafc;
+  /* A. Workspace — light-first all-day executive comfort */
+  --eos-institutional: #202f40;
+  --eos-canvas: #f3f6fa;
+  --eos-surface: #ffffff;
+  --eos-surface-solid: #ffffff;
   --eos-surface-raised: #ffffff;
-  --eos-surface-inset: #e2eaf2;
-  --eos-border: rgba(23, 43, 69, 0.1);
-  --eos-border-strong: rgba(23, 43, 69, 0.16);
-  --eos-text: #172b45;
-  --eos-text-secondary: #64748b;
-  --eos-text-muted: #8b9aab;
+  --eos-surface-inset: #eaf0f6;
+  --eos-surface-tertiary: #dfe8f1;
+  --eos-border: #d8e1ea;
+  --eos-border-strong: color-mix(in srgb, #23364b 22%, #d8e1ea);
+  --eos-text: #23364b;
+  --eos-text-secondary: #586b80;
+  --eos-text-muted: #8291a3;
 
-  /* Navigation — graphite */
-  --eos-nav-bg: #202b38;
+  /* Navigation — graphite (intentional dark chrome) */
+  --eos-nav-bg: #202f40;
   --eos-nav-fg: #e8ecf2;
   --eos-nav-muted: rgba(232, 236, 242, 0.55);
   --eos-nav-border: rgba(255, 255, 255, 0.08);
 
-  /* B. Intelligence — deep navy immersive surfaces */
+  /* B. Intelligence — specialist immersive only (map / graph) */
   --eos-intelligence-bg: #14243a;
   --eos-intelligence-elevated: #1c304a;
   --eos-intelligence-fg: #f1f5f9;
 
   /* C. Evidence — light neutral inspection */
-  --eos-evidence-bg: #f8fafc;
-  --eos-evidence-elevated: #ffffff;
-  --eos-evidence-border: rgba(49, 91, 133, 0.16);
-  --eos-evidence-muted: #64748b;
+  --eos-evidence-bg: #ffffff;
+  --eos-evidence-elevated: #f3f6fa;
+  --eos-evidence-border: #d8e1ea;
+  --eos-evidence-muted: #586b80;
+
+  /* Working panels (briefing / decision) — light by default */
+  --eos-panel-bg: #ffffff;
+  --eos-panel-elevated: #f3f6fa;
+  --eos-panel-inset: #eaf0f6;
+  --eos-panel-border: #d8e1ea;
 
   /* Mapped roles */
   --eos-accent: var(--eos-blue);
@@ -972,7 +979,7 @@ body {
 .eos-nav-rail {
   --eos-nav-brand-fg: var(--eos-nav-fg, #e8ecf2);
   --eos-nav-brand-muted: var(--eos-nav-muted, rgba(232, 236, 242, 0.55));
-  background: var(--eos-nav-bg, #202b38);
+  background: var(--eos-nav-bg, #202f40);
   color: var(--eos-nav-fg, #e8ecf2);
   border-color: var(--eos-nav-border, rgba(255, 255, 255, 0.08));
 }

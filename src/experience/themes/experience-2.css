@@ -5,13 +5,13 @@
 */
 
 :root {
-  /* Experience 2.0 explicit contract — cool blue-grey workspace */
-  --ex-canvas: #e9eff5;
-  --ex-surface: #f8fafc;
-  --ex-text: #172b45;
-  --ex-text-secondary: #64748b;
-  --ex-text-muted: #8b9aab;
-  --ex-accent: #315b85;
+  /* Experience 2.0 explicit contract — light-first workspace */
+  --ex-canvas: #f3f6fa;
+  --ex-surface: #ffffff;
+  --ex-text: #23364b;
+  --ex-text-secondary: #586b80;
+  --ex-text-muted: #8291a3;
+  --ex-accent: #356b9b;
   --ex-success: #2f8f68;
   --ex-attention: #c08a3e;
   --ex-critical: #b84545;

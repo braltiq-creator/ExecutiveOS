@@ -4,20 +4,20 @@
 */
 
 .mk-root {
-  --mk-ink: #172b45;
-  --mk-text: #172b45;
-  --mk-muted: #64748b;
-  --mk-faint: #8b9aab;
-  --mk-accent: #315b85;
-  --mk-cyan: #55b8e8;
+  --mk-ink: #23364b;
+  --mk-text: #23364b;
+  --mk-muted: #586b80;
+  --mk-faint: #8291a3;
+  --mk-accent: #356b9b;
+  --mk-cyan: #4b9cd3;
   --mk-teal: #2a8a7c;
   --mk-amber: #c08a3e;
-  --mk-canvas: #e9eff5;
-  --mk-surface: #f8fafc;
-  --mk-surface-soft: #e2eaf2;
+  --mk-canvas: #f3f6fa;
+  --mk-surface: #ffffff;
+  --mk-surface-soft: #eaf0f6;
   --mk-intelligence: #14243a;
   --mk-intelligence-elevated: #1c304a;
-  --mk-line: color-mix(in srgb, var(--mk-ink) 10%, transparent);
+  --mk-line: #d8e1ea;
   --mk-display: var(--font-mk-display), ui-serif, Georgia, serif;
   --mk-sans: var(--font-geist-sans), var(--font-inter), system-ui, sans-serif;
   --mk-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -31,17 +31,17 @@
   background:
     radial-gradient(
       110% 70% at 8% -8%,
-      color-mix(in srgb, var(--mk-accent) 10%, transparent),
+      color-mix(in srgb, var(--mk-accent) 9%, transparent),
       transparent 58%
     ),
     radial-gradient(
       80% 55% at 92% 0%,
-      color-mix(in srgb, var(--mk-cyan) 8%, transparent),
+      color-mix(in srgb, var(--mk-cyan) 7%, transparent),
       transparent 52%
     ),
     linear-gradient(
       180deg,
-      #f1f5f9 0%,
+      #ffffff 0%,
       var(--mk-canvas) 38%,
       var(--mk-canvas) 100%
     );

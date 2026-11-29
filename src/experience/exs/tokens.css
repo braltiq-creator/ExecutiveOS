@@ -5,25 +5,25 @@
 */
 
 :root {
-  /* Surfaces — cool blue-grey workspace */
-  --exs-canvas: #e9eff5;
-  --exs-surface: #f8fafc;
-  --exs-surface-hover: #ffffff;
-  --exs-border: rgba(23, 43, 69, 0.1);
-  --exs-border-strong: rgba(23, 43, 69, 0.16);
-  --exs-divider: rgba(23, 43, 69, 0.08);
+  /* Surfaces — light-first all-day workspace */
+  --exs-canvas: #f3f6fa;
+  --exs-surface: #ffffff;
+  --exs-surface-hover: #f8fafc;
+  --exs-border: #d8e1ea;
+  --exs-border-strong: color-mix(in srgb, #23364b 22%, #d8e1ea);
+  --exs-divider: #d8e1ea;
 
   /* Type */
-  --exs-text: #172b45;
-  --exs-text-secondary: #64748b;
-  --exs-text-muted: #8b9aab;
+  --exs-text: #23364b;
+  --exs-text-secondary: #586b80;
+  --exs-text-muted: #8291a3;
 
   /* Semantic — meaning only */
   --exs-positive: #2f8f68;
   --exs-negative: #b84545;
   --exs-attention: #c08a3e;
-  --exs-nav: #315b85;
-  --exs-intelligence: #55b8e8;
+  --exs-nav: #356b9b;
+  --exs-intelligence: #4b9cd3;
   --exs-strategy: #6b5b95;
   --exs-opportunity: #a8893a;
   --exs-neutral: #8b9aab;

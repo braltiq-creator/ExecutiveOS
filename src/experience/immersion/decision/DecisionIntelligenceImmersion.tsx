@@ -243,27 +243,27 @@ export function DecisionIntelligenceImmersion({
 
   return (
     <div
-      className={cn("space-y-6 text-[#e8eaef]", className)}
+      className={cn("space-y-6 text-[var(--eos-text,#23364b)]", className)}
       data-decision-intelligence-immersion="true"
       data-demonstration={model.demonstrationData ? "true" : "false"}
       data-decision-recorded={recorded ? "true" : "false"}
     >
       {/* 4.1 Decision Hero */}
       <section
-        className="relative overflow-hidden rounded-[14px] border border-[color-mix(in_srgb,#c4a35a_32%,transparent)] bg-[var(--eos-intelligence-bg,#14243a)]"
+        className="relative overflow-hidden rounded-[14px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] shadow-[var(--eos-shadow-1)]"
         data-decision-section="hero"
       >
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 28%, rgba(196,163,90,0.14), transparent 50%), radial-gradient(ellipse at 88% 78%, rgba(85,184,232,0.12), transparent 40%)",
+              "radial-gradient(ellipse at 50% 0%, rgba(53,107,155,0.07), transparent 50%), radial-gradient(ellipse at 90% 80%, rgba(75,156,211,0.06), transparent 40%), linear-gradient(180deg, #ffffff 0%, #f3f6fa 100%)",
           }}
           aria-hidden
         />
         <div className="relative p-5 md:p-7 lg:p-8">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-[0.65rem] font-medium uppercase tracking-[0.14em] text-[#c4a35a]">
+            <p className="text-[0.65rem] font-medium uppercase tracking-[0.14em] text-[var(--eos-blue,#356b9b)]">
               {model.kicker} · {model.title}
             </p>
             <IntelligenceProvenanceBadge provenance="derived" />
@@ -277,7 +277,7 @@ export function DecisionIntelligenceImmersion({
             </span>
           </div>
 
-          <p className="mt-3 text-[0.72rem] uppercase tracking-[0.1em] text-[#8b93a7]">
+          <p className="mt-3 text-[0.72rem] uppercase tracking-[0.1em] text-[var(--eos-text-secondary,#586b80)]">
             What decision requires executive attention?
           </p>
           <h2 className="mt-2 max-w-4xl text-[clamp(1.35rem,2.3vw,2rem)] font-semibold leading-[1.15] tracking-tight">
@@ -285,30 +285,30 @@ export function DecisionIntelligenceImmersion({
           </h2>
 
           <div className="mt-5 grid gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5">
-              <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#6a9fd8]">
+            <div className="rounded-xl border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-inset,#eaf0f6)] p-3.5">
+              <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#356b9b]">
                 Why it matters
               </p>
-              <p className="mt-1.5 text-[0.9rem] leading-relaxed text-[#c5cad6]">
+              <p className="mt-1.5 text-[0.9rem] leading-relaxed text-[var(--eos-text-secondary,#586b80)]">
                 {model.whyItMatters}
               </p>
             </div>
-            <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5">
+            <div className="rounded-xl border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-inset,#eaf0f6)] p-3.5">
               <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#c4a35a]">
                 Why now
               </p>
-              <p className="mt-1.5 text-[0.9rem] leading-relaxed text-[#c5cad6]">
+              <p className="mt-1.5 text-[0.9rem] leading-relaxed text-[var(--eos-text-secondary,#586b80)]">
                 {model.whyNow}
               </p>
             </div>
-            <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5">
-              <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+            <div className="rounded-xl border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-inset,#eaf0f6)] p-3.5">
+              <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                 Business impact
               </p>
-              <p className="mt-1.5 text-[0.85rem] leading-relaxed text-[#9aa3b8]">
+              <p className="mt-1.5 text-[0.85rem] leading-relaxed text-[var(--eos-text-secondary,#586b80)]">
                 {model.businessImpact}
               </p>
-              <p className="mt-2 text-[0.72rem] text-[#6d768a]">
+              <p className="mt-2 text-[0.72rem] text-[var(--eos-text-muted,#8291a3)]">
                 Executive value: {model.executiveValueStatus}
               </p>
             </div>
@@ -317,16 +317,16 @@ export function DecisionIntelligenceImmersion({
                 "rounded-xl border p-3.5",
                 model.urgencyTone === "attention"
                   ? "border-[#c4a35a]/35 bg-[color-mix(in_srgb,#c4a35a_8%,transparent)]"
-                  : "border-white/[0.07] bg-white/[0.025]",
+                  : "border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-inset,#eaf0f6)]",
               )}
             >
               <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#c4a35a]">
                 Urgency
               </p>
-              <p className="mt-1.5 text-[0.85rem] leading-relaxed text-[#c5cad6]">
+              <p className="mt-1.5 text-[0.85rem] leading-relaxed text-[var(--eos-text-secondary,#586b80)]">
                 {model.urgency}
               </p>
-              <p className="mt-2 text-[0.72rem] text-[#6d768a]">
+              <p className="mt-2 text-[0.72rem] text-[var(--eos-text-muted,#8291a3)]">
                 Cost of delay: {model.costOfDelay}
               </p>
             </div>
@@ -341,18 +341,18 @@ export function DecisionIntelligenceImmersion({
             </a>
             <a
               href="#decision-evidence"
-              className="inline-flex items-center rounded-md border border-white/15 px-4 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#c5cad6]"
+              className="inline-flex items-center rounded-md border border-[var(--eos-panel-border,#d8e1ea)] px-4 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]"
             >
               Inspect evidence
             </a>
             <a
               href="#decision-options"
-              className="inline-flex items-center rounded-md border border-white/15 px-4 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#c5cad6]"
+              className="inline-flex items-center rounded-md border border-[var(--eos-panel-border,#d8e1ea)] px-4 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]"
             >
               Compare options
             </a>
           </div>
-          <p className="mt-4 text-[0.75rem] text-[#8b93a7]">
+          <p className="mt-4 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]">
             {model.selectionMessage}
           </p>
         </div>
@@ -364,10 +364,10 @@ export function DecisionIntelligenceImmersion({
         data-decision-section="confidence"
         aria-label="Confidence instruments"
       >
-        <ConfidenceCard instrument={model.confidence.dataset} accent="#6a9fd8" />
+        <ConfidenceCard instrument={model.confidence.dataset} accent="#356b9b" />
         <ConfidenceCard
           instrument={model.confidence.judgement}
-          accent="#5ec8d8"
+          accent="#4b9cd3"
           expandable
           open={judgementOpen}
           onToggle={() => setJudgementOpen((v) => !v)}
@@ -377,13 +377,13 @@ export function DecisionIntelligenceImmersion({
 
       {judgementOpen ? (
         <section
-          className="rounded-[12px] border border-[#5ec8d8]/25 bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
+          className="rounded-[12px] border border-[#4b9cd3]/25 bg-[var(--eos-panel-bg,#ffffff)] p-5"
           data-decision-section="judgement-analysis"
           id="decision-judgement"
         >
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#5ec8d8]">
+              <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#4b9cd3]">
                 Uncertainty & judgement analysis
               </p>
               <h3 className="mt-1 text-[1.05rem] font-semibold tracking-tight">
@@ -426,18 +426,18 @@ export function DecisionIntelligenceImmersion({
       {/* 4.2 Evidence Intelligence */}
       <section
         id="decision-evidence"
-        className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
+        className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5"
         data-decision-section="evidence"
       >
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#6a9fd8]">
+            <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#356b9b]">
               Evidence intelligence
             </p>
             <h3 className="mt-1 text-[1.05rem] font-semibold tracking-tight">
               What evidence supports this assessment?
             </h3>
-            <p className="mt-1 text-[0.72rem] text-[#8b93a7]">
+            <p className="mt-1 text-[0.72rem] text-[var(--eos-text-secondary,#586b80)]">
               {model.evidenceWindowLabel} · every assertion is evidence-derived
               or labelled as inference
             </p>
@@ -459,21 +459,21 @@ export function DecisionIntelligenceImmersion({
               return (
                 <div
                   key={role}
-                  className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"
+                  className="rounded-xl border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-inset,#eaf0f6)] p-3"
                 >
                   <p
                     className={cn(
                       "text-[0.6rem] uppercase tracking-[0.08em]",
                       role === "counter" || role === "missing"
                         ? "text-[#c4a35a]"
-                        : "text-[#6a9fd8]",
+                        : "text-[#356b9b]",
                     )}
                   >
                     {title}
                   </p>
                   <ul className="mt-2 space-y-1.5">
                     {cards.length === 0 ? (
-                      <li className="text-[0.75rem] text-[#6d768a]">
+                      <li className="text-[0.75rem] text-[var(--eos-text-muted,#8291a3)]">
                         None established in this snapshot.
                       </li>
                     ) : (
@@ -486,14 +486,14 @@ export function DecisionIntelligenceImmersion({
                             className={cn(
                               "w-full rounded-md px-2 py-1.5 text-left transition-colors",
                               inspectedEvidenceId === c.id
-                                ? "bg-[color-mix(in_srgb,#6a9fd8_14%,transparent)]"
-                                : "hover:bg-white/[0.03]",
+                                ? "bg-[color-mix(in_srgb,#356b9b_14%,transparent)]"
+                                : "hover:bg-[var(--eos-panel-inset,#eaf0f6)]",
                             )}
                           >
                             <p className="text-[0.82rem] font-medium">
                               {c.label}
                             </p>
-                            <p className="mt-0.5 line-clamp-2 text-[0.7rem] text-[#8b93a7]">
+                            <p className="mt-0.5 line-clamp-2 text-[0.7rem] text-[var(--eos-text-secondary,#586b80)]">
                               {c.detail}
                             </p>
                           </button>
@@ -513,16 +513,16 @@ export function DecisionIntelligenceImmersion({
       {/* 4.4 Scenarios / options */}
       <section
         id="decision-options"
-        className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
+        className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5"
         data-decision-section="options"
       >
-        <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#5ec8d8]">
+        <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#4b9cd3]">
           Decision scenarios
         </p>
         <h3 className="mt-1 text-[1.05rem] font-semibold tracking-tight">
           Available alternatives for this Model H decision
         </h3>
-        <p className="mt-1 text-[0.75rem] text-[#8b93a7]">
+        <p className="mt-1 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]">
           Options are framed for executive selection — none is an AI
           recommendation or approved decision.
         </p>
@@ -539,17 +539,17 @@ export function DecisionIntelligenceImmersion({
                 className={cn(
                   "rounded-xl border p-4 text-left transition-colors",
                   active
-                    ? "border-[#5ec8d8]/55 bg-[color-mix(in_srgb,#5ec8d8_10%,transparent)]"
-                    : "border-white/[0.08] bg-white/[0.02] hover:border-white/20",
+                    ? "border-[#4b9cd3]/55 bg-[color-mix(in_srgb,#4b9cd3_10%,transparent)]"
+                    : "border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-inset,#eaf0f6)] hover:border-[var(--eos-border-strong)]",
                 )}
               >
-                <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+                <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                   Option · not a recommendation
                 </p>
                 <p className="mt-1 text-[0.95rem] font-semibold">
                   {opt.shortLabel}
                 </p>
-                <p className="mt-2 text-[0.78rem] leading-relaxed text-[#9aa3b8]">
+                <p className="mt-2 text-[0.78rem] leading-relaxed text-[var(--eos-text-secondary,#586b80)]">
                   {opt.summary}
                 </p>
               </button>
@@ -560,10 +560,10 @@ export function DecisionIntelligenceImmersion({
         {selected ? <OptionDetailPanel option={selected} /> : null}
 
         <div
-          className="mt-5 border-t border-white/10 pt-5"
+          className="mt-5 border-t border-[var(--eos-panel-border,#d8e1ea)] pt-5"
           data-decision-section="scenarios"
         >
-          <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#8b93a7]">
+          <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[var(--eos-text-secondary,#586b80)]">
             Scenario comparison
           </p>
           <p className="mt-1 text-[0.72rem] text-[#c4785a]">
@@ -577,15 +577,15 @@ export function DecisionIntelligenceImmersion({
                 className={cn(
                   "rounded-xl border p-3.5",
                   lane.optionId === selectedOptionId
-                    ? "border-[#5ec8d8]/40 bg-[color-mix(in_srgb,#5ec8d8_6%,transparent)]"
-                    : "border-white/[0.07] bg-white/[0.02]",
+                    ? "border-[#4b9cd3]/40 bg-[color-mix(in_srgb,#4b9cd3_6%,transparent)]"
+                    : "border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-inset,#eaf0f6)]",
                 )}
                 data-decision-scenario={lane.id}
               >
-                <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#6a9fd8]">
+                <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#356b9b]">
                   {lane.label}
                 </p>
-                <p className="mt-2 text-[0.82rem] leading-relaxed text-[#c5cad6]">
+                <p className="mt-2 text-[0.82rem] leading-relaxed text-[var(--eos-text-secondary,#586b80)]">
                   {lane.framing}
                 </p>
                 <ul className="mt-3 space-y-2">
@@ -594,15 +594,15 @@ export function DecisionIntelligenceImmersion({
                       key={p.label}
                       className="flex items-start justify-between gap-2 text-[0.75rem]"
                     >
-                      <span className="text-[#8b93a7]">{p.label}</span>
+                      <span className="text-[var(--eos-text-secondary,#586b80)]">{p.label}</span>
                       <span
                         className={cn(
                           "max-w-[58%] text-right font-medium",
                           p.polarity === "up"
-                            ? "text-[#5ec8d8]"
+                            ? "text-[#4b9cd3]"
                             : p.polarity === "down"
                               ? "text-[#c4a35a]"
-                              : "text-[#e8eaef]",
+                              : "text-[var(--eos-text,#23364b)]",
                         )}
                       >
                         {p.value}
@@ -610,7 +610,7 @@ export function DecisionIntelligenceImmersion({
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-[0.65rem] text-[#6d768a]">
+                <p className="mt-3 text-[0.65rem] text-[var(--eos-text-muted,#8291a3)]">
                   {lane.honesty}
                 </p>
               </article>
@@ -621,10 +621,10 @@ export function DecisionIntelligenceImmersion({
 
       {/* 4.5 Recommended next step — explicitly not AI bind */}
       <section
-        className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
+        className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5"
         data-decision-section="recommended-next"
       >
-        <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#6a9fd8]">
+        <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#356b9b]">
           Recommended executive next step
         </p>
         <p className="mt-1 text-[0.62rem] uppercase tracking-[0.08em] text-[#c4785a]">
@@ -633,13 +633,13 @@ export function DecisionIntelligenceImmersion({
         <p className="mt-3 text-[1rem] font-semibold leading-snug">
           {model.recommendedNextStep.label}
         </p>
-        <p className="mt-2 text-[0.85rem] text-[#9aa3b8]">
+        <p className="mt-2 text-[0.85rem] text-[var(--eos-text-secondary,#586b80)]">
           {model.recommendedNextStep.why}
         </p>
-        <p className="mt-3 text-[0.72rem] text-[#8b93a7]">
+        <p className="mt-3 text-[0.72rem] text-[var(--eos-text-secondary,#586b80)]">
           {model.recommendedNextStep.distinction}
         </p>
-        <p className="mt-2 text-[0.72rem] text-[#6d768a]">
+        <p className="mt-2 text-[0.72rem] text-[var(--eos-text-muted,#8291a3)]">
           Council: {model.councilStatus}
         </p>
       </section>
@@ -647,7 +647,7 @@ export function DecisionIntelligenceImmersion({
       {/* 4.6 Record the decision */}
       <section
         id="decision-record"
-        className="rounded-[12px] border border-[color-mix(in_srgb,#c4a35a_30%,transparent)] bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
+        className="rounded-[12px] border border-[color-mix(in_srgb,#c4a35a_30%,transparent)] bg-[var(--eos-panel-bg,#ffffff)] p-5"
         data-decision-section="record"
       >
         <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#c4a35a]">
@@ -656,7 +656,7 @@ export function DecisionIntelligenceImmersion({
         <h3 className="mt-1 text-[1.05rem] font-semibold tracking-tight">
           Commit selection, rationale and ownership
         </h3>
-        <p className="mt-1 text-[0.75rem] text-[#8b93a7]">
+        <p className="mt-1 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]">
           Records through the existing Decision Engine → portfolio store →
           pilot_decisions path. No second persistence system. No new migrations.
         </p>
@@ -676,7 +676,7 @@ export function DecisionIntelligenceImmersion({
         ) : (
           <div className="mt-4 space-y-4">
             <div>
-              <p className="text-[0.68rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+              <p className="text-[0.68rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                 Selected option
               </p>
               <p className="mt-1 text-[0.95rem] font-medium">
@@ -685,7 +685,7 @@ export function DecisionIntelligenceImmersion({
             </div>
 
             <label className="block" htmlFor={`${formId}-rationale`}>
-              <span className="text-[0.68rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+              <span className="text-[0.68rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                 Decision rationale
               </span>
               <textarea
@@ -693,14 +693,14 @@ export function DecisionIntelligenceImmersion({
                 value={rationale}
                 onChange={(e) => setRationale(e.target.value)}
                 rows={4}
-                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[var(--eos-intelligence-bg,#14243a)] px-3 py-2 text-[0.85rem] text-[#e8eaef] outline-none focus:border-[#c4a35a]/50"
+                className="mt-1.5 w-full rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] px-3 py-2 text-[0.85rem] text-[var(--eos-text,#23364b)] outline-none focus:border-[#c4a35a]/50"
                 placeholder="Why this option is being selected given the evidence and uncertainties…"
               />
             </label>
 
             <div className="grid gap-4 md:grid-cols-2">
               <fieldset>
-                <legend className="text-[0.68rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+                <legend className="text-[0.68rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                   Assumptions accepted
                 </legend>
                 <ul className="mt-2 space-y-1.5">
@@ -708,7 +708,7 @@ export function DecisionIntelligenceImmersion({
                     model.judgementAnalysis.assumptions
                   ).map((a) => (
                     <li key={a}>
-                      <label className="flex cursor-pointer items-start gap-2 text-[0.78rem] text-[#c5cad6]">
+                      <label className="flex cursor-pointer items-start gap-2 text-[0.78rem] text-[var(--eos-text-secondary,#586b80)]">
                         <input
                           type="checkbox"
                           className="mt-0.5 accent-[#c4a35a]"
@@ -726,13 +726,13 @@ export function DecisionIntelligenceImmersion({
                 </ul>
               </fieldset>
               <fieldset>
-                <legend className="text-[0.68rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+                <legend className="text-[0.68rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                   Risks accepted
                 </legend>
                 <ul className="mt-2 space-y-1.5">
                   {(selected?.downsides ?? []).map((r) => (
                     <li key={r}>
-                      <label className="flex cursor-pointer items-start gap-2 text-[0.78rem] text-[#c5cad6]">
+                      <label className="flex cursor-pointer items-start gap-2 text-[0.78rem] text-[var(--eos-text-secondary,#586b80)]">
                         <input
                           type="checkbox"
                           className="mt-0.5 accent-[#c4a35a]"
@@ -746,7 +746,7 @@ export function DecisionIntelligenceImmersion({
                     </li>
                   ))}
                   {selected && selected.downsides.length === 0 ? (
-                    <li className="text-[0.75rem] text-[#6d768a]">
+                    <li className="text-[0.75rem] text-[var(--eos-text-muted,#8291a3)]">
                       No downside trade-off framed for this option.
                     </li>
                   ) : null}
@@ -756,25 +756,25 @@ export function DecisionIntelligenceImmersion({
 
             <div className="grid gap-3 md:grid-cols-2">
               <label className="block" htmlFor={`${formId}-owner`}>
-                <span className="text-[0.68rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+                <span className="text-[0.68rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                   Decision owner
                 </span>
                 <input
                   id={`${formId}-owner`}
                   value={owner}
                   onChange={(e) => setOwner(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[var(--eos-intelligence-bg,#14243a)] px-3 py-2 text-[0.85rem] text-[#e8eaef] outline-none focus:border-[#c4a35a]/50"
+                  className="mt-1.5 w-full rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] px-3 py-2 text-[0.85rem] text-[var(--eos-text,#23364b)] outline-none focus:border-[#c4a35a]/50"
                 />
               </label>
               <label className="block" htmlFor={`${formId}-followup`}>
-                <span className="text-[0.68rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+                <span className="text-[0.68rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                   Follow-up action
                 </span>
                 <input
                   id={`${formId}-followup`}
                   value={followUp}
                   onChange={(e) => setFollowUp(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[var(--eos-intelligence-bg,#14243a)] px-3 py-2 text-[0.85rem] text-[#e8eaef] outline-none focus:border-[#c4a35a]/50"
+                  className="mt-1.5 w-full rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] px-3 py-2 text-[0.85rem] text-[var(--eos-text,#23364b)] outline-none focus:border-[#c4a35a]/50"
                   placeholder="e.g. Brief operations on allocation change"
                 />
               </label>
@@ -802,25 +802,25 @@ export function DecisionIntelligenceImmersion({
       {/* Connected geography + knowledge */}
       <section id="decision-map" data-decision-section="map">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#6a9fd8]">
+          <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#356b9b]">
             Geographic intelligence · region-resolved honesty retained
           </p>
           <div className="flex flex-wrap gap-2 text-[0.68rem]">
             <a
               href="/dev/phase2-preview?tab=map&view=australia"
-              className="rounded border border-white/15 px-2 py-1 text-[#c5cad6]"
+              className="rounded border border-[var(--eos-panel-border,#d8e1ea)] px-2 py-1 text-[var(--eos-text-secondary,#586b80)]"
             >
               Australia
             </a>
             <a
               href="/dev/phase2-preview?tab=map&view=au_nsw"
-              className="rounded border border-white/15 px-2 py-1 text-[#c5cad6]"
+              className="rounded border border-[var(--eos-panel-border,#d8e1ea)] px-2 py-1 text-[var(--eos-text-secondary,#586b80)]"
             >
               NSW
             </a>
             <a
               href="/dev/phase2-preview?tab=map&view=au_qld"
-              className="rounded border border-white/15 px-2 py-1 text-[#c5cad6]"
+              className="rounded border border-[var(--eos-panel-border,#d8e1ea)] px-2 py-1 text-[var(--eos-text-secondary,#586b80)]"
             >
               QLD
             </a>
@@ -873,7 +873,7 @@ function ConfidenceCard({
         {instrument.score != null ? (
           <>
             <span className="tabular-nums">{instrument.score}%</span>
-            <span className="ml-2 text-[0.72rem] font-medium text-[#8b93a7]">
+            <span className="ml-2 text-[0.72rem] font-medium text-[var(--eos-text-secondary,#586b80)]">
               {instrument.status === "unestablished"
                 ? "unestablished"
                 : instrument.status}
@@ -883,11 +883,11 @@ function ConfidenceCard({
           <span className="text-[0.9rem]">{instrument.valueLabel}</span>
         )}
       </p>
-      <p className="mt-2 text-[0.72rem] leading-relaxed text-[#8b93a7]">
+      <p className="mt-2 text-[0.72rem] leading-relaxed text-[var(--eos-text-secondary,#586b80)]">
         {instrument.explanation}
       </p>
       {instrument.score != null ? (
-        <p className="mt-1 text-[0.65rem] text-[#6d768a]">
+        <p className="mt-1 text-[0.65rem] text-[var(--eos-text-muted,#8291a3)]">
           {instrument.valueLabel}
         </p>
       ) : null}
@@ -905,7 +905,7 @@ function ConfidenceCard({
         type="button"
         onClick={onToggle}
         data-confidence={instrument.id}
-        className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-4 text-left transition-colors hover:border-white/20"
+        className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-4 text-left transition-colors hover:border-[var(--eos-border-strong)]"
         style={{
           boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${accent} 18%, transparent)`,
         }}
@@ -918,7 +918,7 @@ function ConfidenceCard({
   return (
     <div
       data-confidence={instrument.id}
-      className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-4"
+      className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-4"
       style={{
         boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${accent} 18%, transparent)`,
       }}
@@ -938,27 +938,27 @@ function FactorList({
   tone: "up" | "down" | "neutral";
 }) {
   return (
-    <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
+    <div className="rounded-xl border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-inset,#eaf0f6)] p-3.5">
       <p
         className={cn(
           "text-[0.6rem] uppercase tracking-[0.08em]",
           tone === "up"
-            ? "text-[#5ec8d8]"
+            ? "text-[#4b9cd3]"
             : tone === "down"
               ? "text-[#c4a35a]"
-              : "text-[#8b93a7]",
+              : "text-[var(--eos-text-secondary,#586b80)]",
         )}
       >
         {title}
       </p>
       <ul className="mt-2 space-y-1.5">
         {items.length === 0 ? (
-          <li className="text-[0.75rem] text-[#6d768a]">None listed.</li>
+          <li className="text-[0.75rem] text-[var(--eos-text-muted,#8291a3)]">None listed.</li>
         ) : (
           items.map((item) => (
             <li
               key={item}
-              className="border-l-2 border-white/10 pl-2 text-[0.78rem] text-[#c5cad6]"
+              className="border-l-2 border-[var(--eos-panel-border,#d8e1ea)] pl-2 text-[0.78rem] text-[var(--eos-text-secondary,#586b80)]"
             >
               {item}
             </li>
@@ -972,40 +972,40 @@ function FactorList({
 function EvidenceInspectPanel({ card }: { card: DecisionEvidenceCard | null }) {
   if (!card) {
     return (
-      <aside className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4 text-[0.8rem] text-[#6d768a]">
+      <aside className="rounded-xl border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-inset,#eaf0f6)] p-4 text-[0.8rem] text-[var(--eos-text-muted,#8291a3)]">
         Select an evidence item to inspect provenance and relationships.
       </aside>
     );
   }
   return (
     <aside
-      className="rounded-xl border border-[#6a9fd8]/25 bg-[color-mix(in_srgb,#6a9fd8_8%,transparent)] p-4"
+      className="rounded-xl border border-[#356b9b]/25 bg-[color-mix(in_srgb,#356b9b_8%,transparent)] p-4"
       data-evidence-inspect={card.id}
     >
-      <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#6a9fd8]">
+      <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#356b9b]">
         Inspect evidence
       </p>
       <p className="mt-2 text-[0.95rem] font-semibold leading-snug">
         {card.label}
       </p>
-      <p className="mt-2 text-[0.8rem] leading-relaxed text-[#c5cad6]">
+      <p className="mt-2 text-[0.8rem] leading-relaxed text-[var(--eos-text-secondary,#586b80)]">
         {card.detail}
       </p>
       <dl className="mt-3 space-y-2 text-[0.72rem]">
         <div className="flex justify-between gap-3">
-          <dt className="text-[#8b93a7]">Role</dt>
-          <dd className="text-right capitalize text-[#c5cad6]">{card.role}</dd>
+          <dt className="text-[var(--eos-text-secondary,#586b80)]">Role</dt>
+          <dd className="text-right capitalize text-[var(--eos-text-secondary,#586b80)]">{card.role}</dd>
         </div>
         <div className="flex justify-between gap-3">
-          <dt className="text-[#8b93a7]">Assertion</dt>
-          <dd className="text-right text-[#c5cad6]">{card.assertionKind}</dd>
+          <dt className="text-[var(--eos-text-secondary,#586b80)]">Assertion</dt>
+          <dd className="text-right text-[var(--eos-text-secondary,#586b80)]">{card.assertionKind}</dd>
         </div>
         <div className="flex justify-between gap-3">
-          <dt className="text-[#8b93a7]">Freshness</dt>
-          <dd className="text-right text-[#c5cad6]">{card.freshnessLabel}</dd>
+          <dt className="text-[var(--eos-text-secondary,#586b80)]">Freshness</dt>
+          <dd className="text-right text-[var(--eos-text-secondary,#586b80)]">{card.freshnessLabel}</dd>
         </div>
         <div className="flex items-center justify-between gap-3">
-          <dt className="text-[#8b93a7]">Provenance</dt>
+          <dt className="text-[var(--eos-text-secondary,#586b80)]">Provenance</dt>
           <dd>
             <IntelligenceProvenanceBadge provenance={card.provenance} />
           </dd>
@@ -1013,14 +1013,14 @@ function EvidenceInspectPanel({ card }: { card: DecisionEvidenceCard | null }) {
       </dl>
       {card.relatedEntities.length > 0 ? (
         <div className="mt-3">
-          <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+          <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
             Related entities
           </p>
           <div className="mt-1.5 flex flex-wrap gap-1.5">
             {card.relatedEntities.map((e) => (
               <span
                 key={e}
-                className="rounded border border-white/10 px-1.5 py-0.5 text-[0.65rem] text-[#9aa3b8]"
+                className="rounded border border-[var(--eos-panel-border,#d8e1ea)] px-1.5 py-0.5 text-[0.65rem] text-[var(--eos-text-secondary,#586b80)]"
               >
                 {e}
               </span>
@@ -1030,7 +1030,7 @@ function EvidenceInspectPanel({ card }: { card: DecisionEvidenceCard | null }) {
       ) : null}
       <a
         href="#decision-knowledge"
-        className="mt-4 inline-flex text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[#6a9fd8]"
+        className="mt-4 inline-flex text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-[#356b9b]"
       >
         Open evidence network →
       </a>
@@ -1041,31 +1041,31 @@ function EvidenceInspectPanel({ card }: { card: DecisionEvidenceCard | null }) {
 function OptionDetailPanel({ option }: { option: DecisionOptionCard }) {
   return (
     <div
-      className="mt-4 grid gap-3 border-t border-white/10 pt-4 md:grid-cols-2 lg:grid-cols-3"
+      className="mt-4 grid gap-3 border-t border-[var(--eos-panel-border,#d8e1ea)] pt-4 md:grid-cols-2 lg:grid-cols-3"
       data-decision-section="consequences"
     >
       <div>
-        <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[#6a9fd8]">
+        <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[#356b9b]">
           Strategic rationale
         </p>
-        <p className="mt-2 text-[0.8rem] text-[#c5cad6]">
+        <p className="mt-2 text-[0.8rem] text-[var(--eos-text-secondary,#586b80)]">
           {option.strategicRationale}
         </p>
       </div>
       <div>
-        <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[#5ec8d8]">
+        <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[#4b9cd3]">
           Likely upsides
         </p>
         <ul className="mt-2 space-y-1.5">
           {option.upsides.length === 0 ? (
-            <li className="text-[0.75rem] text-[#6d768a]">
+            <li className="text-[0.75rem] text-[var(--eos-text-muted,#8291a3)]">
               No upside trade-off framed.
             </li>
           ) : (
             option.upsides.map((t) => (
               <li
                 key={t}
-                className="border-l-2 border-[#5ec8d8]/40 pl-2 text-[0.8rem] text-[#c5cad6]"
+                className="border-l-2 border-[#4b9cd3]/40 pl-2 text-[0.8rem] text-[var(--eos-text-secondary,#586b80)]"
               >
                 {t}
               </li>
@@ -1079,14 +1079,14 @@ function OptionDetailPanel({ option }: { option: DecisionOptionCard }) {
         </p>
         <ul className="mt-2 space-y-1.5">
           {option.downsides.length === 0 ? (
-            <li className="text-[0.75rem] text-[#6d768a]">
+            <li className="text-[0.75rem] text-[var(--eos-text-muted,#8291a3)]">
               No downside trade-off framed.
             </li>
           ) : (
             option.downsides.map((t) => (
               <li
                 key={t}
-                className="border-l-2 border-[#c4a35a]/40 pl-2 text-[0.8rem] text-[#c5cad6]"
+                className="border-l-2 border-[#c4a35a]/40 pl-2 text-[0.8rem] text-[var(--eos-text-secondary,#586b80)]"
               >
                 {t}
               </li>
@@ -1095,14 +1095,14 @@ function OptionDetailPanel({ option }: { option: DecisionOptionCard }) {
         </ul>
       </div>
       <div className="md:col-span-2 lg:col-span-3">
-        <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+        <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
           Unresolved assumptions
         </p>
         <ul className="mt-2 grid gap-1.5 sm:grid-cols-2">
           {option.unresolvedAssumptions.map((a) => (
             <li
               key={a}
-              className="rounded-md border border-white/[0.06] px-2.5 py-1.5 text-[0.75rem] text-[#9aa3b8]"
+              className="rounded-md border border-[var(--eos-panel-border,#d8e1ea)] px-2.5 py-1.5 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]"
             >
               {a}
             </li>
@@ -1126,7 +1126,7 @@ function PersistenceModeBanner({
       className={cn(
         "mt-3 rounded-lg border px-3 py-2.5 text-[0.72rem] leading-relaxed",
         durable
-          ? "border-[color-mix(in_srgb,#5ec8d8_35%,transparent)] bg-[color-mix(in_srgb,#5ec8d8_8%,transparent)] text-[#b8dce4]"
+          ? "border-[color-mix(in_srgb,#4b9cd3_35%,transparent)] bg-[color-mix(in_srgb,#4b9cd3_8%,transparent)] text-[#b8dce4]"
           : "border-[color-mix(in_srgb,#c4a35a_40%,transparent)] bg-[color-mix(in_srgb,#c4a35a_8%,transparent)] text-[#e0d0a8]",
       )}
       data-persistence-mode={status.mode}
@@ -1177,58 +1177,58 @@ function RecordedDecisionState({
         <p className="mt-2 text-[1rem] font-semibold leading-snug">
           {recorded.optionLabel}
         </p>
-        <p className="mt-2 text-[0.8rem] text-[#c5cad6]">{recorded.rationale}</p>
+        <p className="mt-2 text-[0.8rem] text-[var(--eos-text-secondary,#586b80)]">{recorded.rationale}</p>
         <dl className="mt-4 grid gap-2 text-[0.75rem] sm:grid-cols-2">
           <div>
-            <dt className="text-[#8b93a7]">Owner</dt>
-            <dd className="text-[#e8eaef]">{recorded.owner}</dd>
+            <dt className="text-[var(--eos-text-secondary,#586b80)]">Owner</dt>
+            <dd className="text-[var(--eos-text,#23364b)]">{recorded.owner}</dd>
           </div>
           <div>
-            <dt className="text-[#8b93a7]">Recorded</dt>
-            <dd className="text-[#e8eaef]">
+            <dt className="text-[var(--eos-text-secondary,#586b80)]">Recorded</dt>
+            <dd className="text-[var(--eos-text,#23364b)]">
               {new Date(recorded.recordedAt).toLocaleString()}
             </dd>
           </div>
           <div>
-            <dt className="text-[#8b93a7]">Lifecycle</dt>
-            <dd className="text-[#e8eaef]">{recorded.lifecycleLabel}</dd>
+            <dt className="text-[var(--eos-text-secondary,#586b80)]">Lifecycle</dt>
+            <dd className="text-[var(--eos-text,#23364b)]">{recorded.lifecycleLabel}</dd>
           </div>
           <div>
-            <dt className="text-[#8b93a7]">Execution status</dt>
-            <dd className="text-[#e8eaef]">{recorded.executionLabel}</dd>
+            <dt className="text-[var(--eos-text-secondary,#586b80)]">Execution status</dt>
+            <dd className="text-[var(--eos-text,#23364b)]">{recorded.executionLabel}</dd>
           </div>
           <div>
-            <dt className="text-[#8b93a7]">Decision confidence</dt>
-            <dd className="text-[#e8eaef]">{recorded.decisionConfidence.label}</dd>
+            <dt className="text-[var(--eos-text-secondary,#586b80)]">Decision confidence</dt>
+            <dd className="text-[var(--eos-text,#23364b)]">{recorded.decisionConfidence.label}</dd>
           </div>
           <div>
-            <dt className="text-[#8b93a7]">Recording completeness</dt>
-            <dd className="text-[#e8eaef]">
+            <dt className="text-[var(--eos-text-secondary,#586b80)]">Recording completeness</dt>
+            <dd className="text-[var(--eos-text,#23364b)]">
               {recorded.decisionConfidence.recordingCompletenessLabel}
             </dd>
           </div>
         </dl>
-        <p className="mt-3 text-[0.7rem] text-[#8b93a7]">
+        <p className="mt-3 text-[0.7rem] text-[var(--eos-text-secondary,#586b80)]">
           {recorded.decisionConfidence.explanation}
         </p>
       </div>
 
       <div className="grid gap-3 md:grid-cols-2">
-        <div className="rounded-lg border border-white/[0.06] p-3">
-          <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+        <div className="rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] p-3">
+          <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
             Assumptions accepted
           </p>
-          <ul className="mt-2 space-y-1 text-[0.75rem] text-[#c5cad6]">
+          <ul className="mt-2 space-y-1 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]">
             {recorded.acceptedAssumptions.map((a) => (
               <li key={a}>{a}</li>
             ))}
           </ul>
         </div>
-        <div className="rounded-lg border border-white/[0.06] p-3">
-          <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+        <div className="rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] p-3">
+          <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
             Risks accepted
           </p>
-          <ul className="mt-2 space-y-1 text-[0.75rem] text-[#c5cad6]">
+          <ul className="mt-2 space-y-1 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]">
             {recorded.acceptedRisks.map((r) => (
               <li key={r}>{r}</li>
             ))}
@@ -1237,11 +1237,11 @@ function RecordedDecisionState({
       </div>
 
       {recorded.followUps.length > 0 ? (
-        <div className="rounded-lg border border-white/[0.06] p-3">
-          <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+        <div className="rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] p-3">
+          <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
             Follow-up actions
           </p>
-          <ul className="mt-2 space-y-1 text-[0.75rem] text-[#c5cad6]">
+          <ul className="mt-2 space-y-1 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]">
             {recorded.followUps.map((f) => (
               <li key={f}>{f}</li>
             ))}
@@ -1249,17 +1249,17 @@ function RecordedDecisionState({
         </div>
       ) : null}
 
-      <div className="rounded-lg border border-white/[0.06] p-3">
-        <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+      <div className="rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] p-3">
+        <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
           Decision history
         </p>
         <ol className="mt-2 space-y-2">
           {recorded.history.map((h, index) => (
             <li
               key={`${h.at}-${h.actor}-${index}`}
-              className="text-[0.75rem] text-[#c5cad6]"
+              className="text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]"
             >
-              <span className="text-[#8b93a7]">
+              <span className="text-[var(--eos-text-secondary,#586b80)]">
                 {new Date(h.at).toLocaleString()} · {h.actor}
               </span>
               <br />
@@ -1267,7 +1267,7 @@ function RecordedDecisionState({
             </li>
           ))}
         </ol>
-        <p className="mt-2 text-[0.65rem] text-[#6d768a]">
+        <p className="mt-2 text-[0.65rem] text-[var(--eos-text-muted,#8291a3)]">
           Evidence IDs frozen at record time:{" "}
           {recorded.evidenceSnapshotIds.join(", ") || "none"}
         </p>
@@ -1276,7 +1276,7 @@ function RecordedDecisionState({
       <div className="flex flex-wrap gap-4">
         <Link
           href={briefingHref}
-          className="inline-flex text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#6a9fd8]"
+          className="inline-flex text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#356b9b]"
         >
           Return to Executive Briefing →
         </Link>
@@ -1288,13 +1288,13 @@ function RecordedDecisionState({
         </Link>
         <a
           href="#decision-knowledge"
-          className="inline-flex text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#5ec8d8]"
+          className="inline-flex text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#4b9cd3]"
         >
           Inspect knowledge evidence →
         </a>
         <a
           href="#decision-map"
-          className="inline-flex text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#5ec8d8]"
+          className="inline-flex text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[#4b9cd3]"
         >
           Open map intelligence →
         </a>

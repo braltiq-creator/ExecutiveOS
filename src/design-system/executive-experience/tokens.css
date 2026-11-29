@@ -69,22 +69,22 @@
   --exds-dark-band-fg: var(--exds-navy-fg);
   --exds-dark-band-muted: var(--exds-navy-muted);
 
-  /* Shell — graphite nav on cool blue-grey canvas */
-  --exds-sidebar-bg: var(--eos-nav-bg, #202b38);
-  --exds-sidebar-elevated: rgba(32, 43, 56, 0.94);
+  /* Shell — graphite nav on light canvas */
+  --exds-sidebar-bg: var(--eos-nav-bg, #202f40);
+  --exds-sidebar-elevated: rgba(32, 47, 64, 0.94);
   --exds-sidebar-border: var(--eos-nav-border, rgba(255, 255, 255, 0.08));
   --exds-sidebar-width: 16.5rem;
 
-  /* A. Workspace + C. Evidence */
-  --exds-canvas-cool: #e9eff5;
-  --exds-surface-cool: #f8fafc;
-  --exds-evidence-surface-bg: var(--eos-evidence-bg, #f8fafc);
-  --exds-evidence-surface-border: var(--eos-evidence-border, rgba(49, 91, 133, 0.16));
-  --exds-historical-soft: rgba(100, 116, 139, 0.12);
-  --exds-intelligence: var(--eos-cyan, #55b8e8);
-  --exds-electric: #315b85;
-  --exds-electric-soft: rgba(49, 91, 133, 0.12);
-  --exds-electric-border: rgba(49, 91, 133, 0.32);
+  /* A. Workspace + C. Evidence — light working surfaces */
+  --exds-canvas-cool: #f3f6fa;
+  --exds-surface-cool: #ffffff;
+  --exds-evidence-surface-bg: var(--eos-evidence-bg, #ffffff);
+  --exds-evidence-surface-border: var(--eos-evidence-border, #d8e1ea);
+  --exds-historical-soft: rgba(130, 145, 163, 0.14);
+  --exds-intelligence: var(--eos-cyan, #4b9cd3);
+  --exds-electric: #356b9b;
+  --exds-electric-soft: rgba(53, 107, 155, 0.12);
+  --exds-electric-border: rgba(53, 107, 155, 0.28);
 
   /* Surfaces */
   --exds-card-bg: var(--eos-elevation-floating-bg);

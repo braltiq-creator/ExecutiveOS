@@ -145,7 +145,15 @@ export function Phase2PreviewClient() {
           store / pilot path (preview UI cache).{" "}
           <strong className="font-medium text-[var(--eos-amber,#c08a3e)]">
             Demonstration fixture — not live customer intelligence.
-          </strong>
+          </strong>{" "}
+          Presenter scenarios:{" "}
+          <a
+            href="/dev/demonstration"
+            className="font-medium text-[var(--eos-blue,#356b9b)] underline-offset-2 hover:underline"
+          >
+            Apex demonstration environment
+          </a>
+          .
         </p>
         {liveDecision?.executiveRecording ? (
           <p className="mt-2 text-[0.75rem] text-[var(--eos-teal,#2a8a7c)]">

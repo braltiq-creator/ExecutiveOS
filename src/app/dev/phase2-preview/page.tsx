@@ -15,7 +15,7 @@ export default function Phase2PreviewPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0a0c10] p-8 text-[#8b93a7]">
+        <div className="min-h-screen bg-[var(--eos-canvas,#f4f1eb)] p-8 text-[var(--eos-text-secondary,#4a5568)]">
           Preparing Phase 2 preview…
         </div>
       }

@@ -7,24 +7,24 @@
 .mk-v3-hero {
   position: relative;
   overflow: hidden;
-  padding-top: clamp(3.2rem, 7vw, 5.2rem);
-  padding-bottom: clamp(2.8rem, 6vw, 4.5rem);
+  padding-top: clamp(3.6rem, 7.5vw, 5.8rem);
+  padding-bottom: clamp(3.2rem, 6.5vw, 5rem);
 }
 
 .mk-v3-hero-glow {
   position: absolute;
-  inset: -20% -10% auto;
-  height: 70%;
+  inset: -18% -8% auto;
+  height: 62%;
   background:
     radial-gradient(
-      50% 60% at 20% 30%,
-      color-mix(in srgb, var(--mk-accent) 18%, transparent),
-      transparent 70%
+      48% 55% at 18% 28%,
+      color-mix(in srgb, var(--mk-accent) 10%, transparent),
+      transparent 72%
     ),
     radial-gradient(
-      45% 55% at 80% 20%,
-      color-mix(in srgb, #c08a3e 12%, transparent),
-      transparent 65%
+      42% 50% at 82% 18%,
+      color-mix(in srgb, var(--mk-amber, #c08a3e) 7%, transparent),
+      transparent 68%
     );
   pointer-events: none;
   animation: mk-v3-parallax 8s var(--mk-ease) both;
@@ -36,7 +36,25 @@
 }
 
 .mk-v3-hero .mk-display {
-  font-size: clamp(2.7rem, 6vw, 4.6rem);
+  font-size: clamp(2.75rem, 6vw, 4.55rem);
+  color: var(--mk-ink);
+}
+
+.mk-v3-hero .mk-lead {
+  max-width: 34rem;
+  color: var(--mk-muted);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.55;
+}
+
+.mk-v3-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.mk-v3-hero-copy > .mk-v3-hero-item + .mk-v3-hero-item {
+  margin-top: 0.15rem;
 }
 
 .mk-v3-hero-item {

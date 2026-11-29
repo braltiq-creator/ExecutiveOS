@@ -54,14 +54,14 @@ export function AppShell({
       >
         <aside
           className={cn(
-            "eos-glass sticky top-0 hidden h-screen shrink-0 flex-col",
-            "w-[13.5rem] border-0 border-r border-[var(--exs-border,var(--eos-glass-border))] px-2.5 py-4",
+            "eos-nav-rail sticky top-0 hidden h-screen shrink-0 flex-col",
+            "w-[13.5rem] border-0 border-r px-2.5 py-4",
             "xl:w-56",
             "lg:flex",
           )}
           aria-label="ExecutiveOS navigation"
         >
-          <BrandMark density="full" className="mb-6 px-1" />
+          <BrandMark density="full" className="eos-nav-brand mb-6 px-1" />
 
           <p className="eos-type-label mb-2 px-2.5 text-[length:0.62rem] tracking-[0.1em]">
             Environment

@@ -23,10 +23,10 @@ export function BrandMark({
       <>
         <LedgerMark className="size-7 shrink-0 text-[var(--exs-nav,var(--eos-color-primary))]" />
         <span className="min-w-0 leading-tight">
-          <span className="block font-display text-[length:1.05rem] font-semibold tracking-[-0.03em] text-[var(--exs-text,var(--eos-color-text))]">
+          <span className="block font-display text-[length:1.05rem] font-semibold tracking-[-0.03em] text-[var(--eos-nav-brand-fg,var(--exs-text,var(--eos-color-text)))]">
             ExecutiveOS
           </span>
-          <span className="mt-0.5 block text-[length:0.62rem] font-medium tracking-[0.04em] text-[var(--exs-text-muted,var(--eos-color-text-muted))]">
+          <span className="mt-0.5 block text-[length:0.62rem] font-medium tracking-[0.04em] text-[var(--eos-nav-brand-muted,var(--exs-text-muted,var(--eos-color-text-muted)))]">
             Executive Intelligence
           </span>
         </span>

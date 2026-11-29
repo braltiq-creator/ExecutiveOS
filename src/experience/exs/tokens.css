@@ -1,40 +1,37 @@
 /*
-  Executive Experience System (EXS) v1.1
-  Dark graphite is the primary executive OS environment.
-  Light remains an opt-in institutional mode.
+  Executive Experience System (EXS) v1.2
+  Warm ivory canvas is the primary executive environment.
+  Dark graphite remains an opt-in depth mode.
 */
 
 :root {
-  /* Surfaces — layered graphite */
-  --exs-canvas: #0a0c10;
-  --exs-surface: #12151c;
-  --exs-surface-hover: #161a24;
-  --exs-border: rgba(255, 255, 255, 0.07);
-  --exs-border-strong: rgba(255, 255, 255, 0.13);
-  --exs-divider: rgba(255, 255, 255, 0.06);
+  /* Surfaces — warm ivory / soft off-white */
+  --exs-canvas: #f4f1eb;
+  --exs-surface: #ffffff;
+  --exs-surface-hover: #faf8f5;
+  --exs-border: rgba(26, 31, 46, 0.09);
+  --exs-border-strong: rgba(26, 31, 46, 0.14);
+  --exs-divider: rgba(26, 31, 46, 0.07);
 
   /* Type */
-  --exs-text: #eceef2;
-  --exs-text-secondary: #9aa3b5;
-  --exs-text-muted: #6b7385;
+  --exs-text: #12161f;
+  --exs-text-secondary: #4a5568;
+  --exs-text-muted: #8b93a3;
 
   /* Semantic — meaning only */
-  --exs-positive: #3fa87a;
-  --exs-negative: #c45c5c;
-  --exs-attention: #c9a06c;
-  --exs-nav: #6a9fd8;
-  --exs-intelligence: #3d9e8f;
-  --exs-strategy: #8b7bb8;
-  --exs-opportunity: #c4a35a;
-  --exs-neutral: #6b7385;
+  --exs-positive: #2f8f68;
+  --exs-negative: #b84545;
+  --exs-attention: #c08a3e;
+  --exs-nav: #3b6ea5;
+  --exs-intelligence: #2a8a7c;
+  --exs-strategy: #6b5b95;
+  --exs-opportunity: #a8893a;
+  --exs-neutral: #8b93a3;
 
   /* Elevation */
-  --exs-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.32),
-    0 0 0 1px rgba(255, 255, 255, 0.04);
-  --exs-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.05);
-  --exs-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.48),
-    0 0 0 1px rgba(255, 255, 255, 0.06);
+  --exs-shadow-1: 0 1px 2px rgba(26, 31, 46, 0.04);
+  --exs-shadow-2: 0 6px 18px rgba(26, 31, 46, 0.06);
+  --exs-shadow-3: 0 12px 32px rgba(26, 31, 46, 0.08);
   --exs-radius: 0.75rem;
   --exs-radius-sm: 0.5rem;
 
@@ -91,34 +88,37 @@
   --eos-gold: var(--exs-opportunity);
 }
 
-[data-theme="light"] {
-  /* Surfaces */
-  --exs-canvas: #f6f7f9;
-  --exs-surface: #ffffff;
-  --exs-surface-hover: #fcfcfd;
-  --exs-border: rgba(26, 31, 46, 0.07);
-  --exs-border-strong: rgba(26, 31, 46, 0.12);
-  --exs-divider: rgba(26, 31, 46, 0.06);
+[data-theme="dark"] {
+  /* Surfaces — layered graphite */
+  --exs-canvas: #0a0c10;
+  --exs-surface: #12151c;
+  --exs-surface-hover: #161a24;
+  --exs-border: rgba(255, 255, 255, 0.07);
+  --exs-border-strong: rgba(255, 255, 255, 0.13);
+  --exs-divider: rgba(255, 255, 255, 0.06);
 
   /* Type */
-  --exs-text: #1a1f2e;
-  --exs-text-secondary: #4a5568;
-  --exs-text-muted: #8b95a8;
+  --exs-text: #eceef2;
+  --exs-text-secondary: #9aa3b5;
+  --exs-text-muted: #6b7385;
 
   /* Semantic — meaning only */
-  --exs-positive: #2f8f68;
-  --exs-negative: #b84545;
-  --exs-attention: #c08a3e;
-  --exs-nav: #3b6ea5;
-  --exs-intelligence: #2a8a7c;
-  --exs-strategy: #6b5b95;
-  --exs-opportunity: #a8893a;
-  --exs-neutral: #8b95a8;
+  --exs-positive: #3fa87a;
+  --exs-negative: #c45c5c;
+  --exs-attention: #c9a06c;
+  --exs-nav: #6a9fd8;
+  --exs-intelligence: #3d9e8f;
+  --exs-strategy: #8b7bb8;
+  --exs-opportunity: #c4a35a;
+  --exs-neutral: #6b7385;
 
   /* Elevation */
-  --exs-shadow-1: 0 1px 2px rgba(26, 31, 46, 0.03);
-  --exs-shadow-2: 0 6px 18px rgba(26, 31, 46, 0.05);
-  --exs-shadow-3: 0 12px 32px rgba(26, 31, 46, 0.07);
+  --exs-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  --exs-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  --exs-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
 
   /* Bridge */
   --ex-canvas: var(--exs-canvas);

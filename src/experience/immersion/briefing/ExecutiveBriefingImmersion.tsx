@@ -9,10 +9,10 @@ import { KnowledgeNetworkExplorerLazy } from "@/experience/immersion/KnowledgeNe
 import type { ExecutiveBriefingImmersionModel } from "@/experience/immersion/briefing/projectManufacturingBriefing";
 
 const TONE: Record<string, string> = {
-  attention: "text-[#c4a35a]",
-  watching: "text-[#6a9fd8]",
+  attention: "text-[#d4b56e]",
+  watching: "text-[#7eb0e0]",
   improving: "text-[#5ec8d8]",
-  intelligence: "text-[#9ab0d2]",
+  intelligence: "text-[#b0c4e0]",
 };
 
 type Props = {
@@ -123,7 +123,7 @@ export function ExecutiveBriefingImmersion({
               {model.metrics.map((m) => (
                 <li
                   key={m.id}
-                  className="rounded-xl border border-white/[0.07] bg-white/[0.025] px-3.5 py-3 backdrop-blur-sm"
+                  className="rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-3 backdrop-blur-sm"
                 >
                   <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[#8b93a7]">
                     {m.label}

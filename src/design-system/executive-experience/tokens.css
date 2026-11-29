@@ -70,11 +70,23 @@
   --exds-dark-band-fg: var(--exds-navy-fg);
   --exds-dark-band-muted: var(--exds-navy-muted);
 
-  /* Shell */
-  --exds-sidebar-bg: #0a0c11;
-  --exds-sidebar-elevated: rgba(22, 26, 36, 0.88);
-  --exds-sidebar-border: rgba(255, 255, 255, 0.06);
+  /* Shell — deep charcoal nav on light canvas */
+  --exds-sidebar-bg: var(--eos-nav-bg, #121820);
+  --exds-sidebar-elevated: rgba(22, 28, 38, 0.94);
+  --exds-sidebar-border: var(--eos-nav-border, rgba(255, 255, 255, 0.08));
   --exds-sidebar-width: 16.5rem;
+
+  /* Cool / evidence on ivory canvas */
+  --exds-canvas-cool: #ebe7e0;
+  --exds-surface-cool: #faf8f5;
+  --exds-evidence-surface-bg: #ffffff;
+  --exds-evidence-surface-border: rgba(59, 110, 165, 0.18);
+  --exds-historical-soft: rgba(107, 115, 133, 0.1);
+  --exds-intelligence: #2a8a7c;
+  --exds-electric: #3b6ea5;
+  --exds-electric-soft: rgba(59, 110, 165, 0.12);
+  --exds-electric-border: rgba(59, 110, 165, 0.32);
+  --exds-opportunity: #a8893a;
 
   /* Surfaces */
   --exds-card-bg: var(--eos-elevation-floating-bg);
@@ -87,20 +99,19 @@
   --exds-ease: var(--eos-ease-out);
 }
 
-[data-theme="light"] {
-  --exds-sidebar-bg: #f4f6f9;
-  --exds-sidebar-elevated: rgba(255, 255, 255, 0.92);
-  --exds-sidebar-border: rgba(15, 20, 30, 0.08);
-  --exds-historical-soft: rgba(107, 115, 133, 0.1);
-  --exds-intelligence: #2a8a7c;
-  --exds-electric: #2f7ae5;
-  --exds-electric-soft: rgba(47, 122, 229, 0.12);
-  --exds-electric-border: rgba(47, 122, 229, 0.38);
-  --exds-canvas-cool: #eef2f7;
-  --exds-surface-cool: #f8fafc;
-  --exds-evidence-surface-bg: #ffffff;
-  --exds-evidence-surface-border: rgba(47, 122, 229, 0.18);
-  --exds-opportunity: #a8893a;
+[data-theme="dark"] {
+  --exds-sidebar-bg: #0a0c11;
+  --exds-sidebar-elevated: rgba(22, 26, 36, 0.88);
+  --exds-sidebar-border: rgba(255, 255, 255, 0.06);
+  --exds-canvas-cool: #0c0e14;
+  --exds-surface-cool: #141820;
+  --exds-evidence-surface-bg: #141820;
+  --exds-evidence-surface-border: rgba(255, 255, 255, 0.08);
+  --exds-intelligence: #3d9e8f;
+  --exds-electric: #6a9fd8;
+  --exds-electric-soft: rgba(106, 159, 216, 0.14);
+  --exds-electric-border: color-mix(in srgb, #6a9fd8 38%, transparent);
+  --exds-opportunity: #c4a35a;
 }
 
 /* ——— Utility classes ——— */

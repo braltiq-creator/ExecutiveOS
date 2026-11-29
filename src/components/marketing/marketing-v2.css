@@ -16,7 +16,7 @@
   transform: translateY(0);
 }
 
-/* —— Product render —— */
+/* —— Product render — light chrome + navy intelligence islands —— */
 .mk-v2-render {
   position: relative;
   overflow: hidden;
@@ -25,12 +25,12 @@
   background:
     linear-gradient(
       165deg,
-      color-mix(in srgb, var(--mk-surface) 92%, #f3efe8),
-      var(--mk-surface)
+      #ffffff 0%,
+      color-mix(in srgb, var(--mk-canvas, #f4f1eb) 55%, #ffffff) 100%
     );
   box-shadow:
-    0 30px 80px rgba(15, 20, 25, 0.1),
-    0 0 0 1px rgba(15, 20, 25, 0.03);
+    0 28px 70px rgba(15, 20, 25, 0.08),
+    0 0 0 1px rgba(15, 20, 25, 0.04);
 }
 
 .mk-v2-render-lg {
@@ -123,8 +123,28 @@
 .mk-v2-render-card {
   border: 1px solid var(--mk-line);
   border-radius: 0.95rem;
-  background: color-mix(in srgb, var(--mk-canvas) 70%, var(--mk-surface));
+  background: var(--mk-surface);
   padding: 0.85rem;
+}
+
+.mk-v2-render-card.mk-v2-intel {
+  background: var(--mk-intelligence, #0c1018);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+}
+
+.mk-v2-render-card.mk-v2-intel .mk-v2-render-card-head {
+  color: rgba(241, 245, 249, 0.55);
+}
+
+.mk-v2-render-card.mk-v2-intel .mk-v2-decision-list li,
+.mk-v2-render-card.mk-v2-intel .mk-v3-insight-item,
+.mk-v2-render-card.mk-v2-intel .mk-v2-insight {
+  color: rgba(241, 245, 249, 0.88);
+}
+
+.mk-v2-render-card.mk-v2-intel .mk-v2-decision-list em {
+  color: #6a9fd8;
 }
 
 .mk-v2-render-card-head {

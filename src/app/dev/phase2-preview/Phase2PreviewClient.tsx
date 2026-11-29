@@ -125,7 +125,7 @@ export function Phase2PreviewClient() {
 
   return (
     <div
-      className="min-h-screen bg-[#07090e] px-4 py-6 text-[#e8eaef] md:px-8"
+      className="min-h-screen bg-[var(--eos-canvas,#f4f1eb)] px-4 py-6 text-[var(--eos-text,#12161f)] md:px-8"
       data-phase2-preview="true"
       data-phase2-hydrated={hydrated ? "true" : "false"}
       data-phase2-decision-recorded={
@@ -133,22 +133,22 @@ export function Phase2PreviewClient() {
       }
     >
       <header className="mx-auto mb-5 max-w-[1440px]">
-        <p className="text-[0.7rem] uppercase tracking-[0.12em] text-[#6a9fd8]">
+        <p className="text-[0.7rem] uppercase tracking-[0.12em] text-[var(--eos-blue,#3b6ea5)]">
           Phase 2 preview · Stage 4 integration · development only
         </p>
-        <h1 className="mt-1 text-xl font-semibold tracking-tight md:text-2xl">
+        <h1 className="mt-1 font-display text-xl font-semibold tracking-tight md:text-2xl">
           Connected ExecutiveOS instruments — manufacturing fixture
         </h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[#8b93a7]">
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--eos-text-secondary,#4a5568)]">
           Briefing · Decision Intelligence · Knowledge · Map share one Decision
           Engine portfolio. Recorded decisions persist through the existing
           store / pilot path (preview UI cache).{" "}
-          <strong className="font-medium text-[#e0b4a4]">
+          <strong className="font-medium text-[var(--eos-amber,#c08a3e)]">
             Demonstration fixture — not live customer intelligence.
           </strong>
         </p>
         {liveDecision?.executiveRecording ? (
-          <p className="mt-2 text-[0.75rem] text-[#5ec8d8]">
+          <p className="mt-2 text-[0.75rem] text-[var(--eos-teal,#2a8a7c)]">
             Durable recording present · {liveDecision.selectedAlternativeLabel}{" "}
             · refresh-safe in this preview session
           </p>
@@ -165,10 +165,10 @@ export function Phase2PreviewClient() {
             <button
               key={id}
               type="button"
-              className={`rounded border px-3 py-1.5 text-sm ${
+              className={`rounded-md border px-3 py-1.5 text-sm transition-colors ${
                 tab === id
-                  ? "border-[#6a9fd8] text-[#e8eaef]"
-                  : "border-white/10 text-[#8b93a7]"
+                  ? "border-[var(--eos-blue,#3b6ea5)] bg-[var(--eos-surface,#fff)] text-[var(--eos-text,#12161f)] shadow-[var(--eos-shadow-1)]"
+                  : "border-[var(--eos-border)] bg-transparent text-[var(--eos-text-secondary)] hover:border-[var(--eos-border-strong)]"
               }`}
               onClick={() => setTab(id)}
             >

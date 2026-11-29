@@ -25,56 +25,56 @@ const GROUP_STYLE: Record<
   { fill: string; ring: string; rank: number; label: string }
 > = {
   Organisation: {
-    fill: "#6a9fd8",
-    ring: "rgba(106,159,216,0.45)",
+    fill: "#356b9b",
+    ring: "rgba(53,107,155,0.28)",
     rank: 0,
     label: "Organisation",
   },
   Factory: {
-    fill: "#c4a35a",
-    ring: "rgba(196,163,90,0.4)",
+    fill: "#c08a3e",
+    ring: "rgba(192,138,62,0.28)",
     rank: 1,
     label: "Factory",
   },
   Region: {
-    fill: "#3d9e8f",
-    ring: "rgba(61,158,143,0.4)",
+    fill: "#2a8a7c",
+    ring: "rgba(42,138,124,0.28)",
     rank: 2,
     label: "Region",
   },
   MachineModel: {
-    fill: "#7aa8d8",
-    ring: "rgba(122,168,216,0.35)",
+    fill: "#4b9cd3",
+    ring: "rgba(75,156,211,0.28)",
     rank: 3,
     label: "Model",
   },
   Dealer: {
-    fill: "#8b7bb8",
-    ring: "rgba(139,123,184,0.4)",
+    fill: "#6b5b95",
+    ring: "rgba(107,91,149,0.28)",
     rank: 4,
     label: "Dealer",
   },
   Decision: {
-    fill: "#8b7bb8",
-    ring: "rgba(139,123,184,0.4)",
+    fill: "#6b5b95",
+    ring: "rgba(107,91,149,0.28)",
     rank: 2,
     label: "Decision",
   },
   Risk: {
-    fill: "#c4785a",
-    ring: "rgba(196,120,90,0.4)",
+    fill: "#c04545",
+    ring: "rgba(192,69,69,0.28)",
     rank: 2,
     label: "Risk",
   },
   Opportunity: {
-    fill: "#3d9e8f",
-    ring: "rgba(61,158,143,0.4)",
+    fill: "#2a8a7c",
+    ring: "rgba(42,138,124,0.28)",
     rank: 2,
     label: "Opportunity",
   },
   default: {
-    fill: "#8b93a7",
-    ring: "rgba(139,147,167,0.35)",
+    fill: "#8291a3",
+    ring: "rgba(130,145,163,0.28)",
     rank: 5,
     label: "Entity",
   },
@@ -247,15 +247,15 @@ export function KnowledgeNetworkExplorer({
       ctx.fill();
 
       if (isSelected) {
-        ctx.strokeStyle = "#e8eaef";
+        ctx.strokeStyle = "#23364b";
         ctx.lineWidth = 2.2 / globalScale;
         ctx.stroke();
       } else if (isHovered) {
-        ctx.strokeStyle = "rgba(232,234,239,0.7)";
+        ctx.strokeStyle = "rgba(53,107,155,0.75)";
         ctx.lineWidth = 1.4 / globalScale;
         ctx.stroke();
       } else {
-        ctx.strokeStyle = "rgba(10,12,16,0.55)";
+        ctx.strokeStyle = "rgba(35,54,75,0.35)";
         ctx.lineWidth = 1 / globalScale;
         ctx.stroke();
       }
@@ -280,13 +280,13 @@ export function KnowledgeNetworkExplorer({
         const tw = ctx.measureText(label).width;
         const lx = x - tw / 2 - padX;
         const ly = y + r + 4;
-        ctx.fillStyle = "rgba(10,12,16,0.82)";
-        ctx.strokeStyle = "rgba(255,255,255,0.08)";
+        ctx.fillStyle = "rgba(255,255,255,0.94)";
+        ctx.strokeStyle = "rgba(216,225,234,0.95)";
         ctx.lineWidth = 1;
         roundRect(ctx, lx, ly, tw + padX * 2, fontSize + padY * 2, 3);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = inFocus ? "#e8eaef" : "#8b93a7";
+        ctx.fillStyle = inFocus ? "#23364b" : "#8291a3";
         ctx.fillText(label, x, ly + padY);
       }
 
@@ -324,10 +324,10 @@ export function KnowledgeNetworkExplorer({
       ctx.moveTo(s.x, s.y);
       ctx.quadraticCurveTo(cx, cy, t.x, t.y);
       ctx.strokeStyle = hot
-        ? "rgba(106,159,216,0.9)"
+        ? "rgba(53,107,155,0.9)"
         : connected
-          ? "rgba(106,159,216,0.38)"
-          : "rgba(106,159,216,0.07)";
+          ? "rgba(53,107,155,0.35)"
+          : "rgba(53,107,155,0.1)";
       ctx.lineWidth = (hot ? 2.1 : 1.15) / globalScale;
       ctx.stroke();
       ctx.restore();
@@ -339,14 +339,14 @@ export function KnowledgeNetworkExplorer({
     return (
       <section
         className={cn(
-          "rounded-[10px] border border-[color-mix(in_srgb,white_8%,transparent)] bg-[#12151c] p-6",
+          "rounded-[10px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-6",
           className,
         )}
         data-knowledge-network="empty"
       >
         <IntelligenceProvenanceBadge provenance="insufficient" />
         <p className="mt-3 text-[1.05rem] font-semibold">{model.title}</p>
-        <p className="mt-2 text-sm text-[#8b93a7]">
+        <p className="mt-2 text-sm text-[var(--eos-text-secondary,#586b80)]">
           {model.emptyReason ??
             "No verified knowledge graph entities for this organisation yet."}
         </p>
@@ -357,21 +357,21 @@ export function KnowledgeNetworkExplorer({
   return (
     <section
       className={cn(
-        "overflow-hidden rounded-[10px] border border-[color-mix(in_srgb,white_8%,transparent)] bg-[#12151c]",
+        "overflow-hidden rounded-[10px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)]",
         className,
       )}
       data-knowledge-network="true"
       aria-label={model.title}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[color-mix(in_srgb,white_8%,transparent)] px-4 py-3">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--eos-panel-border,#d8e1ea)] px-4 py-3">
         <div>
-          <p className="text-[0.68rem] font-medium uppercase tracking-[0.1em] text-[#6a9fd8]">
+          <p className="text-[0.68rem] font-medium uppercase tracking-[0.1em] text-[var(--eos-blue,#356b9b)]">
             Explore network
           </p>
           <h3 className="mt-1 text-[1.05rem] font-semibold tracking-tight">
             {model.title}
           </h3>
-          <p className="mt-1 text-[0.75rem] text-[#8b93a7]">{model.sourceLabel}</p>
+          <p className="mt-1 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]">{model.sourceLabel}</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <IntelligenceProvenanceBadge provenance="derived" />
@@ -389,14 +389,14 @@ export function KnowledgeNetworkExplorer({
       <div className="grid lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div
           ref={containerRef}
-          className="relative h-[min(72vh,680px)] min-h-[520px] bg-[var(--eos-intelligence-bg,#14243a)]"
+          className="relative h-[min(72vh,680px)] min-h-[520px] bg-[var(--eos-canvas,#f3f6fa)]"
           data-knowledge-network-canvas="true"
         >
           <div
             className="pointer-events-none absolute inset-0 opacity-[0.35]"
             style={{
               backgroundImage:
-                "radial-gradient(ellipse at 50% 40%, rgba(106,159,216,0.08), transparent 55%), linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                "radial-gradient(ellipse at 50% 40%, rgba(53,107,155,0.06), transparent 55%), linear-gradient(rgba(53,107,155,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(53,107,155,0.05) 1px, transparent 1px)",
               backgroundSize: "auto, 48px 48px, 48px 48px",
             }}
             aria-hidden
@@ -450,8 +450,8 @@ export function KnowledgeNetworkExplorer({
             className="pointer-events-none absolute bottom-3 left-3 right-3 z-10 flex flex-wrap gap-2"
             aria-label="Network legend"
           >
-            <div className="pointer-events-auto rounded-lg border border-[color-mix(in_srgb,white_10%,transparent)] bg-[color-mix(in_srgb,#0a0c10_86%,transparent)] px-3 py-2 backdrop-blur-md">
-              <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+            <div className="pointer-events-auto rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] bg-white px-3 py-2 backdrop-blur-md">
+              <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                 Entity types
               </p>
               <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
@@ -464,7 +464,7 @@ export function KnowledgeNetworkExplorer({
                   .map(([key, style]) => (
                     <li
                       key={key}
-                      className="flex items-center gap-1.5 text-[0.7rem] text-[#e8eaef]"
+                      className="flex items-center gap-1.5 text-[0.7rem] text-[var(--eos-text,#23364b)]"
                     >
                       <span
                         className="inline-block h-2.5 w-2.5 rounded-full"
@@ -475,15 +475,15 @@ export function KnowledgeNetworkExplorer({
                   ))}
               </ul>
             </div>
-            <div className="pointer-events-auto rounded-lg border border-[color-mix(in_srgb,white_10%,transparent)] bg-[color-mix(in_srgb,#0a0c10_86%,transparent)] px-3 py-2 backdrop-blur-md">
-              <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+            <div className="pointer-events-auto rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] bg-white px-3 py-2 backdrop-blur-md">
+              <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                 Relationships
               </p>
               <ul className="mt-1.5 space-y-0.5">
                 {RELATION_LEGEND.map((r) => (
-                  <li key={r.id} className="text-[0.68rem] text-[#c5cad6]">
-                    <span className="font-medium text-[#6a9fd8]">{r.id}</span>
-                    <span className="text-[#8b93a7]"> — {r.meaning}</span>
+                  <li key={r.id} className="text-[0.68rem] text-[var(--eos-text-secondary,#586b80)]">
+                    <span className="font-medium text-[var(--eos-blue,#356b9b)]">{r.id}</span>
+                    <span className="text-[var(--eos-text-secondary,#586b80)]"> — {r.meaning}</span>
                   </li>
                 ))}
               </ul>
@@ -491,9 +491,9 @@ export function KnowledgeNetworkExplorer({
           </div>
         </div>
 
-        <aside className="max-h-[min(72vh,680px)] overflow-y-auto border-t border-[color-mix(in_srgb,white_8%,transparent)] p-4 lg:border-l lg:border-t-0">
+        <aside className="max-h-[min(72vh,680px)] overflow-y-auto border-t border-[var(--eos-panel-border,#d8e1ea)] p-4 lg:border-l lg:border-t-0">
           {!selected ? (
-            <div className="space-y-3 text-sm text-[#8b93a7]">
+            <div className="space-y-3 text-sm text-[var(--eos-text-secondary,#586b80)]">
               <p className="text-[0.65rem] uppercase tracking-[0.08em]">
                 Inspection
               </p>
@@ -517,7 +517,7 @@ export function KnowledgeNetworkExplorer({
                 ) : null}
               </div>
               <div>
-                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                   {selected.group}
                 </p>
                 <p className="mt-1 text-[1.1rem] font-semibold leading-snug">
@@ -531,17 +531,17 @@ export function KnowledgeNetworkExplorer({
               </div>
 
               <div>
-                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                   Significance
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-[#e8eaef]">
+                <p className="mt-1 text-sm leading-relaxed text-[var(--eos-text,#23364b)]">
                   {selected.significance ??
                     "Significance not established beyond entity presence."}
                 </p>
               </div>
 
               <div>
-                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                   Evidence sources
                 </p>
                 <ul className="mt-1.5 space-y-1">
@@ -551,7 +551,7 @@ export function KnowledgeNetworkExplorer({
                   ).map((src) => (
                     <li
                       key={src}
-                      className="rounded border border-[color-mix(in_srgb,white_8%,transparent)] px-2 py-1.5 text-[0.75rem] text-[#c5cad6]"
+                      className="rounded border border-[var(--eos-panel-border,#d8e1ea)] px-2 py-1.5 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]"
                     >
                       {src}
                     </li>
@@ -560,12 +560,12 @@ export function KnowledgeNetworkExplorer({
               </div>
 
               <div>
-                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+                <p className="text-[0.65rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                   Relationships ({selectedLinks.length})
                 </p>
                 <ul className="mt-2 space-y-1.5">
                   {selectedLinks.length === 0 ? (
-                    <li className="text-sm text-[#8b93a7]">No edges</li>
+                    <li className="text-sm text-[var(--eos-text-secondary,#586b80)]">No edges</li>
                   ) : (
                     selectedLinks.map((l, i) => {
                       const sourceId = linkEndId(l.source as string);
@@ -580,7 +580,7 @@ export function KnowledgeNetworkExplorer({
                         <li key={`${sourceId}-${targetId}-${i}`}>
                           <button
                             type="button"
-                            className="w-full rounded-lg border border-[color-mix(in_srgb,white_8%,transparent)] px-2.5 py-2 text-left transition-colors hover:border-[color-mix(in_srgb,#6a9fd8_45%,transparent)]"
+                            className="w-full rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] px-2.5 py-2 text-left transition-colors hover:border-[color-mix(in_srgb,#6a9fd8_45%,transparent)]"
                             onClick={() => setSelectedId(other)}
                           >
                             <span className="flex items-center gap-2">
@@ -588,15 +588,15 @@ export function KnowledgeNetworkExplorer({
                                 className="h-2 w-2 rounded-full"
                                 style={{ background: otherStyle.fill }}
                               />
-                              <span className="text-[0.65rem] uppercase tracking-[0.06em] text-[#6a9fd8]">
+                              <span className="text-[0.65rem] uppercase tracking-[0.06em] text-[var(--eos-blue,#356b9b)]">
                                 {l.label}
                               </span>
                             </span>
-                            <span className="mt-1 block text-sm font-medium text-[#e8eaef]">
+                            <span className="mt-1 block text-sm font-medium text-[var(--eos-text,#23364b)]">
                               {otherNode?.label ?? other}
                             </span>
                             {l.basis ? (
-                              <span className="mt-1 block text-[0.7rem] leading-snug text-[#8b93a7]">
+                              <span className="mt-1 block text-[0.7rem] leading-snug text-[var(--eos-text-secondary,#586b80)]">
                                 {l.basis}
                               </span>
                             ) : null}

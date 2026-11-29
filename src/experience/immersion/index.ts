@@ -29,6 +29,8 @@ export {
   PRIMARY_MAP_VIEW_IDS,
   AU_REGIONAL_VIEW_IDS,
   OPENFREEMAP_DARK_STYLE_URL,
+  OPENFREEMAP_STYLE_URL,
+  LIGHT_BASEMAP_PAINT,
   BASEMAP_PROVIDER_NOTE,
 } from "@/experience/immersion/map/basemap";
 export {

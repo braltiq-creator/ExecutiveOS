@@ -13,8 +13,12 @@
  * self-host weekly OpenFreeMap planet PMTiles / MBTiles if SLA is needed.
  */
 
+/** Vector style source — layer IDs match OpenMapTiles; paint rethemed at runtime. */
 export const OPENFREEMAP_DARK_STYLE_URL =
   "https://tiles.openfreemap.org/styles/dark";
+
+/** Preferred light-first geographic canvas (same tile schema; paint rethemed). */
+export const OPENFREEMAP_STYLE_URL = OPENFREEMAP_DARK_STYLE_URL;
 
 export const BASEMAP_ATTRIBUTION =
   "© OpenFreeMap © OpenMapTiles Data from OpenStreetMap";
@@ -22,18 +26,86 @@ export const BASEMAP_ATTRIBUTION =
 export const BASEMAP_PROVIDER_NOTE =
   "OpenFreeMap vector basemap · commercial-allowed · no API key · OSM attribution required";
 
-/**
- * Graphite / midnight intelligence palette.
- * Higher land–ocean contrast and luminous border accents — no rainbow choropleth.
- */
-export const GRAPHITE_BASEMAP_PAINT: Array<{
+type BasemapPaint = {
   id: string;
   property: string;
   value: unknown;
-}> = [
-  // Land shows through as background — lighter graphite for clear continents.
+};
+
+/**
+ * Light cool blue-grey geographic canvas — all-day readability.
+ * Land / ocean / borders remain clearly differentiated; no near-black panels.
+ */
+export const LIGHT_BASEMAP_PAINT: BasemapPaint[] = [
+  { id: "background", property: "background-color", value: "#e8eef5" },
+  { id: "water", property: "fill-color", value: "#c5d6e8" },
+  { id: "waterway", property: "line-color", value: "#a8bfd6" },
+  { id: "water_name", property: "text-color", value: "#586b80" },
+  { id: "water_name", property: "text-halo-color", value: "#e8eef5" },
+  { id: "landcover_ice_shelf", property: "fill-color", value: "#f3f6fa" },
+  { id: "landcover_glacier", property: "fill-color", value: "#eef3f8" },
+  { id: "landuse_residential", property: "fill-color", value: "#dde6f0" },
+  { id: "landuse_residential", property: "fill-opacity", value: 0.55 },
+  { id: "landcover_wood", property: "fill-color", value: "#d5e4d8" },
+  { id: "landcover_wood", property: "fill-opacity", value: 0.35 },
+  { id: "landuse_park", property: "fill-color", value: "#d8e8dc" },
+  { id: "building", property: "fill-color", value: "#d4dde8" },
+  { id: "building", property: "fill-outline-color", value: "#b8c6d6" },
+  { id: "highway_path", property: "line-color", value: "#c5d0dc" },
+  { id: "highway_minor", property: "line-color", value: "#b8c4d2" },
+  { id: "highway_major_casing", property: "line-color", value: "#a8b6c8" },
+  { id: "highway_major_inner", property: "line-color", value: "#9aabbf" },
+  { id: "highway_major_subtle", property: "line-color", value: "#a8b6c8" },
+  { id: "highway_motorway_casing", property: "line-color", value: "#8fa3ba" },
+  { id: "highway_motorway_inner", property: "line-color", value: "#7e95b0" },
+  { id: "highway_motorway_subtle", property: "line-color", value: "#8fa3ba" },
+  { id: "railway", property: "line-color", value: "#c0cad6" },
+  { id: "railway_minor", property: "line-color", value: "#c0cad6" },
+  { id: "railway_transit", property: "line-color", value: "#c0cad6" },
+  {
+    id: "boundary_state",
+    property: "line-color",
+    value: "rgba(53, 107, 155, 0.45)",
+  },
+  { id: "boundary_state", property: "line-opacity", value: 1 },
+  { id: "boundary_state", property: "line-width", value: 1.05 },
+  {
+    id: "boundary_country_z0-4",
+    property: "line-color",
+    value: "rgba(35, 54, 75, 0.55)",
+  },
+  { id: "boundary_country_z0-4", property: "line-width", value: 1.25 },
+  { id: "boundary_country_z0-4", property: "line-opacity", value: 1 },
+  {
+    id: "boundary_country_z5-",
+    property: "line-color",
+    value: "rgba(35, 54, 75, 0.62)",
+  },
+  { id: "boundary_country_z5-", property: "line-width", value: 1.4 },
+  { id: "boundary_country_z5-", property: "line-opacity", value: 1 },
+  { id: "place_country_major", property: "text-color", value: "#23364b" },
+  { id: "place_country_major", property: "text-halo-color", value: "#f3f6fa" },
+  { id: "place_country_major", property: "text-halo-width", value: 1.5 },
+  { id: "place_country_minor", property: "text-color", value: "#586b80" },
+  { id: "place_country_other", property: "text-color", value: "#8291a3" },
+  { id: "place_state", property: "text-color", value: "#356b9b" },
+  { id: "place_state", property: "text-halo-color", value: "#f3f6fa" },
+  { id: "place_state", property: "text-halo-width", value: 1.3 },
+  { id: "place_city", property: "text-color", value: "#23364b" },
+  { id: "place_city_large", property: "text-color", value: "#23364b" },
+  { id: "place_town", property: "text-color", value: "#586b80" },
+  { id: "place_village", property: "text-color", value: "#8291a3" },
+  { id: "place_suburb", property: "text-color", value: "#8291a3" },
+  { id: "place_other", property: "text-color", value: "#8291a3" },
+  { id: "highway_name_other", property: "text-color", value: "#8291a3" },
+  { id: "highway_name_motorway", property: "text-color", value: "#586b80" },
+];
+
+/**
+ * Opt-in graphite / midnight palette (Account dark theme / legacy).
+ */
+export const GRAPHITE_BASEMAP_PAINT: BasemapPaint[] = [
   { id: "background", property: "background-color", value: "#1c263a" },
-  // Near-black midnight ocean for strong continental silhouette.
   { id: "water", property: "fill-color", value: "#04070f" },
   { id: "waterway", property: "line-color", value: "#1e2f4a" },
   { id: "water_name", property: "text-color", value: "#557299" },
@@ -58,7 +130,6 @@ export const GRAPHITE_BASEMAP_PAINT: Array<{
   { id: "railway", property: "line-color", value: "#243048" },
   { id: "railway_minor", property: "line-color", value: "#243048" },
   { id: "railway_transit", property: "line-color", value: "#243048" },
-  // State / country borders — luminous cyan-silver, not decorative neon.
   {
     id: "boundary_state",
     property: "line-color",

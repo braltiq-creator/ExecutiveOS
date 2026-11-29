@@ -122,6 +122,20 @@ export type DecisionIntelligenceImmersionModel = {
   recommendedNextStep: RecommendedNextStep;
   nextAction: string;
   evidenceWindowLabel: string;
+  /** National series for decision visualisation — evidenced only. */
+  forecast: Array<{
+    period: string;
+    forecast: number;
+    actual: number;
+    variancePct: number | null;
+  }>;
+  capacityPressureRows: Array<{
+    id: string;
+    factory: string;
+    loadPct: number | null;
+    capacity: number | null;
+    demand: number | null;
+  }>;
   map: GlobalIntelligenceMapModel;
   network: ImmersionNetworkModel;
 };
@@ -507,6 +521,22 @@ export function projectManufacturingDecisionIntelligence(
     recommendedNextStep,
     nextAction: recommendedNextStep.label,
     evidenceWindowLabel: windowLabel,
+    forecast: analysis.nationalSeries.slice(-8).map((p) => ({
+      period: p.period,
+      forecast: p.forecast,
+      actual: p.actual,
+      variancePct: p.variancePct,
+    })),
+    capacityPressureRows: [...analysis.capacity]
+      .sort((a, b) => (b.loadPct ?? 0) - (a.loadPct ?? 0))
+      .slice(0, 5)
+      .map((c, i) => ({
+        id: `d-cap-${c.factory}-${i}`,
+        factory: c.factory,
+        loadPct: c.loadPct,
+        capacity: c.capacity,
+        demand: c.demonstratedDemand,
+      })),
     map: projectManufacturingOperationsMap(analysis),
     network: projectManufacturingEvidenceNetwork(analysis),
   };

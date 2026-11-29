@@ -4,6 +4,11 @@ import { useId, useMemo, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
 import { IntelligenceProvenanceBadge } from "@/experience/immersion/IntelligenceProvenanceBadge";
+import {
+  CapacityPressureChart,
+  ConfidenceMeter,
+  ForecastTrendChart,
+} from "@/experience/immersion/ImmersionCharts";
 import { KnowledgeNetworkExplorerLazy } from "@/experience/immersion/KnowledgeNetworkExplorerLazy";
 import { ManufacturingOperationsMapLazy } from "@/experience/immersion/ManufacturingOperationsMapLazy";
 import { lifecycleLabelFromDecision } from "@/experience/immersion/phase2/phase2PreviewPortfolio";
@@ -358,13 +363,43 @@ export function DecisionIntelligenceImmersion({
         </div>
       </section>
 
+      {/* Situation visualisation — evidenced series only */}
+      <section
+        className="grid gap-4 lg:grid-cols-2"
+        data-decision-section="situation-visual"
+        aria-label="Situation visualisation"
+      >
+        <div className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5 shadow-[var(--eos-shadow-1)]">
+          <ForecastTrendChart
+            series={model.forecast}
+            sourceLabel={model.sourceLabel}
+          />
+        </div>
+        <div className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5 shadow-[var(--eos-shadow-1)]">
+          <CapacityPressureChart
+            rows={model.capacityPressureRows}
+            sourceLabel={model.sourceLabel}
+          />
+        </div>
+      </section>
+
       {/* Confidence instruments — three independent measures */}
       <section
         className="grid gap-3 lg:grid-cols-3"
         data-decision-section="confidence"
         aria-label="Confidence instruments"
       >
-        <ConfidenceCard instrument={model.confidence.dataset} accent="#356b9b" />
+        <div className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-4 shadow-[var(--eos-shadow-1)]">
+          <ConfidenceMeter
+            label={model.confidence.dataset.title}
+            score={model.confidence.dataset.score}
+            status={model.confidence.dataset.status}
+            accent="#356b9b"
+          />
+          <p className="mt-2 text-[0.72rem] leading-relaxed text-[var(--eos-text-secondary)]">
+            {model.confidence.dataset.explanation}
+          </p>
+        </div>
         <ConfidenceCard
           instrument={model.confidence.judgement}
           accent="#4b9cd3"
@@ -372,7 +407,17 @@ export function DecisionIntelligenceImmersion({
           open={judgementOpen}
           onToggle={() => setJudgementOpen((v) => !v)}
         />
-        <ConfidenceCard instrument={decisionConfidence} accent="#c4a35a" />
+        <div className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-4 shadow-[var(--eos-shadow-1)]">
+          <ConfidenceMeter
+            label={decisionConfidence.title}
+            score={decisionConfidence.score}
+            status={decisionConfidence.status}
+            accent="#c08a3e"
+          />
+          <p className="mt-2 text-[0.72rem] leading-relaxed text-[var(--eos-text-secondary)]">
+            {decisionConfidence.explanation}
+          </p>
+        </div>
       </section>
 
       {judgementOpen ? (
@@ -1127,7 +1172,7 @@ function PersistenceModeBanner({
         "mt-3 rounded-lg border px-3 py-2.5 text-[0.72rem] leading-relaxed",
         durable
           ? "border-[color-mix(in_srgb,#4b9cd3_35%,transparent)] bg-[color-mix(in_srgb,#4b9cd3_8%,transparent)] text-[#b8dce4]"
-          : "border-[color-mix(in_srgb,#c4a35a_40%,transparent)] bg-[color-mix(in_srgb,#c4a35a_8%,transparent)] text-[#e0d0a8]",
+          : "border-[color-mix(in_srgb,#c4a35a_40%,transparent)] bg-[color-mix(in_srgb,#c4a35a_8%,transparent)] text-[#8a6a28]",
       )}
       data-persistence-mode={status.mode}
       data-will-attempt-server-write={status.willAttemptServerWrite ? "true" : "false"}
@@ -1146,7 +1191,7 @@ function PersistenceModeBanner({
         </p>
       ) : null}
       {persistError ? (
-        <p className="mt-1 text-[#e0a090]" data-persist-error="true">
+        <p className="mt-1 text-[#b54a3a]" data-persist-error="true">
           Persist error: {persistError}
         </p>
       ) : null}

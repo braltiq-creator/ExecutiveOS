@@ -1,5 +1,8 @@
 import type { Map as MapLibreMapInstance, StyleImageInterface } from "maplibre-gl";
-import { GRAPHITE_BASEMAP_PAINT } from "@/experience/immersion/map/basemap";
+import {
+  GRAPHITE_BASEMAP_PAINT,
+  LIGHT_BASEMAP_PAINT,
+} from "@/experience/immersion/map/basemap";
 
 /** Tiny empty sprite — prevents OpenFreeMap place layers from console-erroring when a named icon is briefly unavailable. */
 function emptyStyleImage(size = 11): StyleImageInterface {
@@ -43,11 +46,11 @@ export function ensureBasemapStyleImages(map: MapLibreMapInstance): void {
   });
 }
 
-/** Retheme OpenFreeMap dark → ExecutiveOS graphite / midnight intelligence basemap. */
-export function applyGraphiteBasemap(map: MapLibreMapInstance): void {
-  ensureBasemapStyleImages(map);
-
-  for (const paint of GRAPHITE_BASEMAP_PAINT) {
+function applyPaint(
+  map: MapLibreMapInstance,
+  paints: typeof LIGHT_BASEMAP_PAINT,
+): void {
+  for (const paint of paints) {
     if (!map.getLayer(paint.id)) continue;
     try {
       map.setPaintProperty(
@@ -59,8 +62,34 @@ export function applyGraphiteBasemap(map: MapLibreMapInstance): void {
       // Layer may not support the property in a future style revision — skip safely.
     }
   }
+}
 
-  // Natural Earth shaded relief — keep a whisper of land texture for depth.
+/** Retheme OpenFreeMap → light cool blue-grey geographic canvas (default). */
+export function applyLightBasemap(map: MapLibreMapInstance): void {
+  ensureBasemapStyleImages(map);
+  applyPaint(map, LIGHT_BASEMAP_PAINT);
+
+  try {
+    const style = map.getStyle();
+    for (const layer of style?.layers ?? []) {
+      if (layer.type === "raster" && layer.source === "ne2_shaded") {
+        map.setPaintProperty(layer.id, "raster-opacity", 0.22);
+        map.setPaintProperty(layer.id, "raster-saturation", -0.35);
+        map.setPaintProperty(layer.id, "raster-contrast", 0.08);
+        map.setPaintProperty(layer.id, "raster-brightness-min", 0.55);
+        map.setPaintProperty(layer.id, "raster-brightness-max", 0.95);
+      }
+    }
+  } catch {
+    // optional
+  }
+}
+
+/** Retheme OpenFreeMap → graphite / midnight (opt-in dark). */
+export function applyGraphiteBasemap(map: MapLibreMapInstance): void {
+  ensureBasemapStyleImages(map);
+  applyPaint(map, GRAPHITE_BASEMAP_PAINT);
+
   try {
     const style = map.getStyle();
     for (const layer of style?.layers ?? []) {

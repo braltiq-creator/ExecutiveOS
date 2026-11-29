@@ -14,7 +14,7 @@ const GlobalIntelligenceMap = dynamic(
     ssr: false,
     loading: () => (
       <div
-        className="flex h-[360px] items-center justify-center rounded-[10px] border border-[color-mix(in_srgb,white_8%,transparent)] bg-[#12151c]"
+        className="flex h-[360px] items-center justify-center rounded-[10px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)]"
         data-global-intelligence-map="loading"
       >
         <p className="eos-type-caption text-[var(--eos-color-text-muted)]">

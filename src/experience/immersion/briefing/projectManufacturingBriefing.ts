@@ -69,6 +69,14 @@ export type ExecutiveBriefingImmersionModel = {
     actual: number;
     variancePct: number | null;
   }>;
+  /** Plant load rows from analysis.capacity — never invented. */
+  capacityPressure: Array<{
+    id: string;
+    factory: string;
+    loadPct: number | null;
+    capacity: number | null;
+    demand: number | null;
+  }>;
   timeline: BriefingTimelineEvent[];
   recommendations: string[];
   map: GlobalIntelligenceMapModel;
@@ -249,6 +257,16 @@ export function projectManufacturingExecutiveBriefing(
       actual: p.actual,
       variancePct: p.variancePct,
     })),
+    capacityPressure: [...analysis.capacity]
+      .sort((a, b) => (b.loadPct ?? 0) - (a.loadPct ?? 0))
+      .slice(0, 5)
+      .map((c, i) => ({
+        id: `cap-${c.factory}-${i}`,
+        factory: c.factory,
+        loadPct: c.loadPct,
+        capacity: c.capacity,
+        demand: c.demonstratedDemand,
+      })),
     timeline,
     recommendations,
     map: projectManufacturingOperationsMap(analysis),

@@ -13,7 +13,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { cn } from "@/lib/utils/cn";
 import { IntelligenceProvenanceBadge } from "@/experience/immersion/IntelligenceProvenanceBadge";
 import {
-  applyGraphiteBasemap,
+  applyLightBasemap,
   ensureBasemapStyleImages,
 } from "@/experience/immersion/map/applyGraphiteBasemap";
 import {
@@ -21,7 +21,7 @@ import {
   BASEMAP_PROVIDER_NOTE,
   MAP_VIEW_PRESETS,
   MARKER_FOCUS_ZOOM,
-  OPENFREEMAP_DARK_STYLE_URL,
+  OPENFREEMAP_STYLE_URL,
   PRIMARY_MAP_VIEW_IDS,
   type MapViewPresetId,
 } from "@/experience/immersion/map/basemap";
@@ -41,11 +41,11 @@ if (typeof window !== "undefined") {
 }
 
 const MARKER_FILL: Record<string, string> = {
-  attention: "#c4a35a",
-  watching: "#6a9fd8",
-  improving: "#5ec8d8",
-  intelligence: "#6a9fd8",
-  historical: "#5a6578",
+  attention: "#c08a3e",
+  watching: "#356b9b",
+  improving: "#4b9cd3",
+  intelligence: "#356b9b",
+  historical: "#8291a3",
 };
 
 type Props = {
@@ -148,8 +148,8 @@ export function GlobalIntelligenceMap({
   return (
     <section
       className={cn(
-        "relative overflow-hidden rounded-[12px] border border-[color-mix(in_srgb,white_10%,transparent)]",
-        "bg-[var(--eos-intelligence-bg,#14243a)]",
+        "relative overflow-hidden rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)]",
+        "bg-[var(--eos-panel-bg,#ffffff)]",
         className,
       )}
       data-global-intelligence-map="true"
@@ -161,17 +161,17 @@ export function GlobalIntelligenceMap({
       aria-label={model.title}
     >
       {/* Compact command chrome */}
-      <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[color-mix(in_srgb,white_8%,transparent)] bg-[color-mix(in_srgb,var(--eos-intelligence-bg,#14243a)_92%,transparent)] px-4 py-2.5 backdrop-blur-md">
+      <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--eos-panel-border,#d8e1ea)] bg-[color-mix(in_srgb,#ffffff_92%,transparent)] px-4 py-2.5 backdrop-blur-md">
         <div className="min-w-0">
-          <p className="text-[0.65rem] font-medium uppercase tracking-[0.12em] text-[var(--eos-cyan,#55b8e8)]">
+          <p className="text-[0.65rem] font-medium uppercase tracking-[0.12em] text-[var(--eos-blue,#356b9b)]">
             Global intelligence map
             {model.domain ? ` · ${model.domain}` : ""}
           </p>
           <div className="mt-0.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h3 className="text-[1.05rem] font-semibold tracking-tight text-[#e8eaef]">
+            <h3 className="text-[1.05rem] font-semibold tracking-tight text-[var(--eos-text,#23364b)]">
               {model.title}
             </h3>
-            <p className="text-[0.75rem] text-[#8b93a7]">{model.question}</p>
+            <p className="text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]">{model.question}</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -187,7 +187,7 @@ export function GlobalIntelligenceMap({
 
       {model.demonstrationData ? (
         <div
-          className="relative z-20 border-b border-[color-mix(in_srgb,#c4785a_30%,transparent)] bg-[color-mix(in_srgb,#c4785a_9%,transparent)] px-4 py-1.5 text-[0.72rem] text-[#e0b4a4]"
+          className="relative z-20 border-b border-[color-mix(in_srgb,#c08a3e_30%,transparent)] bg-[color-mix(in_srgb,#c08a3e_10%,transparent)] px-4 py-1.5 text-[0.72rem] text-[#8a5a28]"
           data-demo-disclosure="true"
         >
           Demonstration fixture — not live customer intelligence. Approximate
@@ -212,13 +212,13 @@ export function GlobalIntelligenceMap({
             zoom: view.zoom,
             pitch: view.pitch ?? 0,
           }}
-          mapStyle={OPENFREEMAP_DARK_STYLE_URL}
+          mapStyle={OPENFREEMAP_STYLE_URL}
           attributionControl={{ compact: true }}
           style={{ width: "100%", height: "100%" }}
           cooperativeGestures
           maxPitch={45}
           onLoad={(e) => {
-            applyGraphiteBasemap(e.target);
+            applyLightBasemap(e.target);
             setStyleReady(true);
           }}
           onClick={() => setSelectedId(null)}
@@ -256,17 +256,17 @@ export function GlobalIntelligenceMap({
                     ["linear"],
                     ["heatmap-density"],
                     0,
-                    "rgba(6,10,20,0)",
+                    "rgba(243,246,250,0)",
                     0.12,
-                    "rgba(30,64,110,0.35)",
+                    "rgba(53,107,155,0.22)",
                     0.3,
-                    "rgba(70,130,200,0.5)",
+                    "rgba(53,107,155,0.4)",
                     0.5,
-                    "rgba(94,200,216,0.72)",
+                    "rgba(75,156,211,0.55)",
                     0.75,
-                    "rgba(154,220,235,0.85)",
+                    "rgba(75,156,211,0.72)",
                     1,
-                    "rgba(196,163,90,0.55)",
+                    "rgba(192,138,62,0.55)",
                   ],
                   "heatmap-radius": [
                     "interpolate",
@@ -316,7 +316,7 @@ export function GlobalIntelligenceMap({
 
         {/* Theatre + AU regional navigation — World → country → state → facility */}
         <div className="pointer-events-none absolute left-1/2 top-3 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 px-2">
-          <div className="pointer-events-auto flex flex-wrap justify-center gap-1 rounded-full border border-[color-mix(in_srgb,white_12%,transparent)] bg-[color-mix(in_srgb,#0a101c_82%,transparent)] p-1 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-md">
+          <div className="pointer-events-auto flex flex-wrap justify-center gap-1 rounded-full border border-[var(--eos-panel-border,#d8e1ea)] bg-[color-mix(in_srgb,#ffffff_92%,transparent)] p-1 shadow-[var(--eos-shadow-2)] backdrop-blur-md">
             {PRIMARY_MAP_VIEW_IDS.map((id) => (
               <button
                 key={id}
@@ -327,8 +327,8 @@ export function GlobalIntelligenceMap({
                   viewId === id ||
                     (id === "australia" &&
                       AU_REGIONAL_VIEW_IDS.includes(viewId))
-                    ? "bg-[color-mix(in_srgb,#6a9fd8_22%,transparent)] text-[#e8eaef]"
-                    : "text-[#8b93a7] hover:text-[#e8eaef]",
+                    ? "bg-[color-mix(in_srgb,#6a9fd8_22%,transparent)] text-[var(--eos-text,#23364b)]"
+                    : "text-[var(--eos-text-secondary,#586b80)] hover:text-[var(--eos-text,#23364b)]",
                 )}
                 onClick={() => {
                   setSelectedId(null);
@@ -340,7 +340,7 @@ export function GlobalIntelligenceMap({
             ))}
           </div>
           {viewId === "australia" || AU_REGIONAL_VIEW_IDS.includes(viewId) ? (
-            <div className="pointer-events-auto flex flex-wrap justify-center gap-1 rounded-full border border-[color-mix(in_srgb,white_10%,transparent)] bg-[color-mix(in_srgb,#0a101c_78%,transparent)] p-1 backdrop-blur-md">
+            <div className="pointer-events-auto flex flex-wrap justify-center gap-1 rounded-full border border-[var(--eos-panel-border,#d8e1ea)] bg-[color-mix(in_srgb,#ffffff_94%,transparent)] p-1 backdrop-blur-md">
               <span className="px-1.5 py-1 text-[0.58rem] uppercase tracking-[0.08em] text-[#6d768a]">
                 Region
               </span>
@@ -352,8 +352,8 @@ export function GlobalIntelligenceMap({
                   className={cn(
                     "rounded-full px-2 py-1 text-[0.65rem] uppercase tracking-[0.06em] transition-colors",
                     viewId === id
-                      ? "bg-[color-mix(in_srgb,#c4a35a_22%,transparent)] text-[#e8eaef]"
-                      : "text-[#8b93a7] hover:text-[#e8eaef]",
+                      ? "bg-[color-mix(in_srgb,#c4a35a_22%,transparent)] text-[var(--eos-text,#23364b)]"
+                      : "text-[var(--eos-text-secondary,#586b80)] hover:text-[var(--eos-text,#23364b)]",
                   )}
                   onClick={() => {
                     setSelectedId(null);
@@ -371,7 +371,7 @@ export function GlobalIntelligenceMap({
         <div className="absolute right-3 top-3 z-10 flex flex-col items-end gap-2">
           <button
             type="button"
-            className="rounded-lg border border-[color-mix(in_srgb,white_12%,transparent)] bg-[color-mix(in_srgb,#0a101c_86%,transparent)] px-3 py-1.5 text-[0.7rem] uppercase tracking-[0.08em] text-[#e8eaef] shadow-[0_8px_28px_rgba(0,0,0,0.35)] backdrop-blur-md"
+            className="rounded-lg border border-[var(--eos-panel-border,#d8e1ea)] bg-[color-mix(in_srgb,#ffffff_94%,transparent)] px-3 py-1.5 text-[0.7rem] uppercase tracking-[0.08em] text-[var(--eos-text,#23364b)] shadow-[var(--eos-shadow-2)] backdrop-blur-md"
             aria-expanded={layersOpen}
             onClick={() => setLayersOpen((v) => !v)}
           >
@@ -379,10 +379,10 @@ export function GlobalIntelligenceMap({
           </button>
           {layersOpen ? (
             <div
-              className="w-[15.5rem] rounded-xl border border-[color-mix(in_srgb,white_12%,transparent)] bg-[color-mix(in_srgb,#0a101c_92%,transparent)] p-3 shadow-[0_16px_48px_rgba(0,0,0,0.45)] backdrop-blur-md"
+              className="w-[15.5rem] rounded-xl border border-[var(--eos-panel-border,#d8e1ea)] bg-white p-3 shadow-[var(--eos-shadow-2)] backdrop-blur-md"
               aria-label="Intelligence layers"
             >
-              <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+              <p className="text-[0.62rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                 Intelligence layers
               </p>
               <ul className="mt-2 space-y-1">
@@ -402,10 +402,10 @@ export function GlobalIntelligenceMap({
                         }
                       />
                       <span>
-                        <span className="block text-[0.76rem] text-[#e8eaef]">
+                        <span className="block text-[0.76rem] text-[var(--eos-text,#23364b)]">
                           {layer.label}
                         </span>
-                        <span className="block text-[0.62rem] leading-snug text-[#8b93a7]">
+                        <span className="block text-[0.62rem] leading-snug text-[var(--eos-text-secondary,#586b80)]">
                           {layer.description}
                         </span>
                       </span>
@@ -422,7 +422,7 @@ export function GlobalIntelligenceMap({
                     {model.unplaced.slice(0, 4).map((item) => (
                       <li
                         key={item.id}
-                        className="text-[0.68rem] text-[#8b93a7]"
+                        className="text-[0.68rem] text-[var(--eos-text-secondary,#586b80)]"
                         title={item.reason}
                       >
                         {item.label}
@@ -440,11 +440,11 @@ export function GlobalIntelligenceMap({
           className="pointer-events-none absolute bottom-3 left-3 z-10 max-w-[18rem]"
           aria-label="Location confidence legend"
         >
-          <div className="pointer-events-auto rounded-xl border border-[color-mix(in_srgb,white_10%,transparent)] bg-[color-mix(in_srgb,#0a101c_88%,transparent)] px-3 py-2 shadow-[0_8px_28px_rgba(0,0,0,0.35)] backdrop-blur-md">
-            <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+          <div className="pointer-events-auto rounded-xl border border-[var(--eos-panel-border,#d8e1ea)] bg-[color-mix(in_srgb,#ffffff_94%,transparent)] px-3 py-2 shadow-[var(--eos-shadow-2)] backdrop-blur-md">
+            <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
               Location confidence
             </p>
-            <ul className="mt-1.5 space-y-1 text-[0.68rem] text-[#e8eaef]">
+            <ul className="mt-1.5 space-y-1 text-[0.68rem] text-[var(--eos-text,#23364b)]">
               <li className="flex items-center gap-2">
                 <span className="inline-flex h-2.5 w-2.5 rounded-full border-2 border-[#5ec8d8] bg-[#6a9fd8] shadow-[0_0_8px_rgba(94,200,216,0.45)]" />
                 Verified — coordinates in evidence
@@ -463,7 +463,7 @@ export function GlobalIntelligenceMap({
         {/* Polished intelligence panel — selection */}
         {selected ? (
           <aside
-            className="absolute bottom-3 right-3 top-[3.25rem] z-10 w-[min(22rem,calc(100%-1.5rem))] overflow-y-auto rounded-xl border border-[color-mix(in_srgb,#6a9fd8_28%,transparent)] bg-[color-mix(in_srgb,#0a101c_94%,transparent)] p-4 shadow-[0_20px_60px_rgba(0,0,0,0.55)] backdrop-blur-xl"
+            className="absolute bottom-3 right-3 top-[3.25rem] z-10 w-[min(22rem,calc(100%-1.5rem))] overflow-y-auto rounded-xl border border-[var(--eos-blue,#356b9b)]/30 bg-white p-4 shadow-[var(--eos-shadow-3)] backdrop-blur-xl"
             data-map-intelligence-panel="true"
             aria-label={`Intelligence: ${selected.label}`}
           >
@@ -490,18 +490,18 @@ export function GlobalIntelligenceMap({
               </div>
               <button
                 type="button"
-                className="rounded border border-white/10 px-1.5 text-[0.75rem] text-[#8b93a7] hover:text-[#e8eaef]"
+                className="rounded border border-white/10 px-1.5 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)] hover:text-[var(--eos-text,#23364b)]"
                 aria-label="Close intelligence panel"
                 onClick={() => setSelectedId(null)}
               >
                 ✕
               </button>
             </div>
-            <p className="mt-3 text-[0.62rem] uppercase tracking-[0.1em] text-[#8b93a7]">
+            <p className="mt-3 text-[0.62rem] uppercase tracking-[0.1em] text-[var(--eos-text-secondary,#586b80)]">
               {selected.kind}
               {selected.regionCode ? ` · ${selected.regionCode}` : ""}
             </p>
-            <h4 className="mt-1 text-[1.15rem] font-semibold tracking-tight text-[#e8eaef]">
+            <h4 className="mt-1 text-[1.15rem] font-semibold tracking-tight text-[var(--eos-text,#23364b)]">
               {selected.label}
             </h4>
             <p className="mt-2 text-[0.75rem] leading-relaxed text-[#9aa3b8]">
@@ -511,7 +511,7 @@ export function GlobalIntelligenceMap({
                   : "Approximate regional placement only — not a precise facility coordinate. State centroids are never shown as actual factory or dealer locations.")}
             </p>
             {selected.detail ? (
-              <p className="mt-2 text-[0.75rem] text-[#8b93a7]">{selected.detail}</p>
+              <p className="mt-2 text-[0.75rem] text-[var(--eos-text-secondary,#586b80)]">{selected.detail}</p>
             ) : null}
 
             {selected.metrics && selected.metrics.length > 0 ? (
@@ -521,10 +521,10 @@ export function GlobalIntelligenceMap({
                     key={m.label}
                     className="rounded-lg border border-white/[0.06] bg-white/[0.02] px-2.5 py-2"
                   >
-                    <dt className="text-[0.6rem] uppercase tracking-[0.06em] text-[#8b93a7]">
+                    <dt className="text-[0.6rem] uppercase tracking-[0.06em] text-[var(--eos-text-secondary,#586b80)]">
                       {m.label}
                     </dt>
-                    <dd className="mt-0.5 text-[0.92rem] font-medium tabular-nums text-[#e8eaef]">
+                    <dd className="mt-0.5 text-[0.92rem] font-medium tabular-nums text-[var(--eos-text,#23364b)]">
                       {m.value}
                     </dd>
                   </div>
@@ -534,14 +534,14 @@ export function GlobalIntelligenceMap({
 
             {selected.evidenceSources && selected.evidenceSources.length > 0 ? (
               <div className="mt-4 border-t border-white/10 pt-3">
-                <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[#8b93a7]">
+                <p className="text-[0.6rem] uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)]">
                   Evidence sources
                 </p>
                 <ul className="mt-1.5 space-y-1">
                   {selected.evidenceSources.map((src) => (
                     <li
                       key={src}
-                      className="border-l-2 border-[#6a9fd8]/40 pl-2 text-[0.72rem] text-[#c5cad6]"
+                      className="border-l-2 border-[#6a9fd8]/40 pl-2 text-[0.72rem] text-[var(--eos-text-secondary,#586b80)]"
                     >
                       {src}
                     </li>
@@ -550,7 +550,7 @@ export function GlobalIntelligenceMap({
               </div>
             ) : null}
             {selected.dataPeriod ? (
-              <p className="mt-3 text-[0.65rem] text-[#8b93a7]">
+              <p className="mt-3 text-[0.65rem] text-[var(--eos-text-secondary,#586b80)]">
                 Data period: {selected.dataPeriod}
               </p>
             ) : null}
@@ -623,7 +623,7 @@ function MapMarkerButton({
       />
       {isRegion ? (
         <span
-          className="relative z-[1] block h-3 w-3 rotate-45 border border-[#0a101c]"
+          className="relative z-[1] block h-3 w-3 rotate-45 border border-white"
           style={{
             background: fill,
             boxShadow: `0 0 8px ${fill}88`,
@@ -631,7 +631,7 @@ function MapMarkerButton({
         />
       ) : isFacility ? (
         <span
-          className="relative z-[1] block h-3.5 w-3.5 rounded-[3px] border border-[#0a101c]"
+          className="relative z-[1] block h-3.5 w-3.5 rounded-[3px] border border-white"
           style={{
             background: `linear-gradient(145deg, #dce8f8 0%, ${fill} 38%, ${fill} 100%)`,
             boxShadow: `0 0 10px ${fill}77`,
@@ -639,7 +639,7 @@ function MapMarkerButton({
         />
       ) : (
         <span
-          className="relative z-[1] block h-2.5 w-2.5 rounded-full border border-[#0a101c]"
+          className="relative z-[1] block h-2.5 w-2.5 rounded-full border border-white"
           style={{
             background: fill,
             boxShadow: `0 0 8px ${fill}66`,
@@ -649,7 +649,7 @@ function MapMarkerButton({
       {/* Label only on hover / selected — reduces overlap */}
       <span
         className={cn(
-          "pointer-events-none absolute left-5 top-1/2 z-[2] -translate-y-1/2 whitespace-nowrap rounded-md border border-[color-mix(in_srgb,white_12%,transparent)] bg-[color-mix(in_srgb,#0a101c_94%,transparent)] px-1.5 py-0.5 text-[0.65rem] text-[#e8eaef] shadow-lg backdrop-blur-sm",
+          "pointer-events-none absolute left-5 top-1/2 z-[2] -translate-y-1/2 whitespace-nowrap rounded-md border border-[var(--eos-panel-border,#d8e1ea)] bg-white px-1.5 py-0.5 text-[0.65rem] text-[var(--eos-text,#23364b)] shadow-lg backdrop-blur-sm",
           selected ? "block" : "hidden group-hover:block",
         )}
       >

@@ -4,6 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils/cn";
 import { IntelligenceProvenanceBadge } from "@/experience/immersion/IntelligenceProvenanceBadge";
+import {
+  CapacityPressureChart,
+  ForecastTrendChart,
+} from "@/experience/immersion/ImmersionCharts";
 import { ManufacturingOperationsMapLazy } from "@/experience/immersion/ManufacturingOperationsMapLazy";
 import { KnowledgeNetworkExplorerLazy } from "@/experience/immersion/KnowledgeNetworkExplorerLazy";
 import type { ExecutiveBriefingImmersionModel } from "@/experience/immersion/briefing/projectManufacturingBriefing";
@@ -262,79 +266,33 @@ export function ExecutiveBriefingImmersion({
         </section>
       </div>
 
-      {/* Forecast — taller, labelled values */}
-      <section
-        className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5"
-        data-briefing-section="forecast"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[var(--eos-blue,#356b9b)]">
-              Forecast intelligence
-            </p>
-            <h3 className="mt-1 text-[1.05rem] font-semibold tracking-tight">
-              National forecast vs actual
-            </h3>
-          </div>
-          <div className="flex items-center gap-3 text-[0.68rem]">
-            <span className="inline-flex items-center gap-1.5 text-[var(--eos-text-secondary,#586b80)]">
-              <span className="h-2 w-3 rounded-sm bg-[var(--eos-blue,#356b9b)]" /> Forecast
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[var(--eos-cyan,#4b9cd3)]">
-              <span className="h-2 w-3 rounded-sm bg-[var(--eos-cyan,#4b9cd3)]" /> Actual
-            </span>
+      {/* Visual intelligence — forecast + capacity */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section
+          className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5 shadow-[var(--eos-shadow-1)]"
+          data-briefing-section="forecast"
+        >
+          <div className="mb-1 flex justify-end">
             <IntelligenceProvenanceBadge provenance="derived" />
           </div>
-        </div>
-        <div className="mt-5 flex h-44 items-end gap-2 md:gap-3">
-          {model.forecast.map((p) => {
-            const max = Math.max(
-              1,
-              ...model.forecast.flatMap((x) => [x.forecast, x.actual]),
-            );
-            const fH = Math.max(8, (p.forecast / max) * 100);
-            const aH = Math.max(8, (p.actual / max) * 100);
-            return (
-              <div
-                key={p.period}
-                className="group flex flex-1 flex-col items-center justify-end gap-1.5"
-              >
-                <div className="flex min-h-[1.1rem] w-full justify-center gap-1 text-[0.58rem] tabular-nums text-[var(--eos-text-secondary,#586b80)] opacity-0 transition-opacity group-hover:opacity-100 md:opacity-100">
-                  <span>{Math.round(p.forecast)}</span>
-                  <span className="text-[var(--eos-cyan,#4b9cd3)]">{Math.round(p.actual)}</span>
-                </div>
-                <div className="flex h-32 w-full items-end justify-center gap-1">
-                  <span
-                    className="w-[40%] max-w-[1.35rem] rounded-t bg-[var(--eos-blue,#356b9b)]/80"
-                    style={{ height: `${fH}%` }}
-                  />
-                  <span
-                    className="w-[40%] max-w-[1.35rem] rounded-t bg-[var(--eos-cyan,#4b9cd3)]"
-                    style={{ height: `${aH}%` }}
-                  />
-                </div>
-                <span className="text-[0.62rem] font-medium text-[var(--eos-text-secondary,#586b80)]">
-                  {p.period.slice(2)}
-                </span>
-                {p.variancePct != null ? (
-                  <span
-                    className={cn(
-                      "text-[0.58rem] tabular-nums",
-                      Math.abs(p.variancePct) >= 15
-                        ? "text-[#c08a3e]"
-                        : "text-[var(--eos-text-muted,#8291a3)]",
-                    )}
-                  >
-                    {p.variancePct > 0 ? "+" : ""}
-                    {p.variancePct}%
-                  </span>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-        <p className="mt-3 text-[0.65rem] text-[var(--eos-text-muted,#8291a3)]">{model.sourceLabel}</p>
-      </section>
+          <ForecastTrendChart
+            series={model.forecast}
+            sourceLabel={model.sourceLabel}
+          />
+        </section>
+        <section
+          className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5 shadow-[var(--eos-shadow-1)]"
+          data-briefing-section="capacity"
+        >
+          <div className="mb-1 flex justify-end">
+            <IntelligenceProvenanceBadge provenance="derived" />
+          </div>
+          <CapacityPressureChart
+            rows={model.capacityPressure}
+            sourceLabel={model.sourceLabel}
+          />
+        </section>
+      </div>
 
       {/* Global map — integrated intelligence surface */}
       <section id="briefing-map" data-briefing-section="map">

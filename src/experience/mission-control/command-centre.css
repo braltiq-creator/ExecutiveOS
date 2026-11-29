@@ -6,20 +6,20 @@
 /* MapLibre popup — match graphite OS (library injects .maplibregl-popup) */
 [data-manufacturing-operations-map] .maplibregl-popup-content,
 [data-global-intelligence-map] .maplibregl-popup-content {
-  background: color-mix(in srgb, #07090e 94%, transparent);
-  border: 1px solid color-mix(in srgb, white 12%, transparent);
+  background: #ffffff;
+  border: 1px solid var(--eos-panel-border, #d8e1ea);
   border-radius: 8px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  color: var(--eos-color-text, #e8eaef);
+  box-shadow: var(--eos-shadow-2, 0 8px 24px rgba(23, 43, 69, 0.1));
+  color: var(--eos-text, #23364b);
   padding: 0.65rem 0.75rem;
 }
 [data-manufacturing-operations-map] .maplibregl-popup-tip,
 [data-global-intelligence-map] .maplibregl-popup-tip {
-  border-top-color: color-mix(in srgb, #07090e 94%, transparent);
+  border-top-color: #ffffff;
 }
 [data-manufacturing-operations-map] .maplibregl-popup-close-button,
 [data-global-intelligence-map] .maplibregl-popup-close-button {
-  color: var(--eos-color-text-muted, #8b93a7);
+  color: var(--eos-text-muted, #8291a3);
   font-size: 1.1rem;
 }
 

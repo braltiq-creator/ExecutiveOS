@@ -250,14 +250,14 @@ export function DecisionIntelligenceImmersion({
     >
       {/* 4.1 Decision Hero */}
       <section
-        className="relative overflow-hidden rounded-[14px] border border-[color-mix(in_srgb,#c4a35a_32%,transparent)] bg-[#0a101c]"
+        className="relative overflow-hidden rounded-[14px] border border-[color-mix(in_srgb,#c4a35a_32%,transparent)] bg-[var(--eos-intelligence-bg,#14243a)]"
         data-decision-section="hero"
       >
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 28%, rgba(196,163,90,0.14), transparent 50%), radial-gradient(ellipse at 88% 78%, rgba(94,200,216,0.1), transparent 40%)",
+              "radial-gradient(ellipse at 50% 28%, rgba(196,163,90,0.14), transparent 50%), radial-gradient(ellipse at 88% 78%, rgba(85,184,232,0.12), transparent 40%)",
           }}
           aria-hidden
         />
@@ -377,7 +377,7 @@ export function DecisionIntelligenceImmersion({
 
       {judgementOpen ? (
         <section
-          className="rounded-[12px] border border-[#5ec8d8]/25 bg-[#0c121f] p-5"
+          className="rounded-[12px] border border-[#5ec8d8]/25 bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
           data-decision-section="judgement-analysis"
           id="decision-judgement"
         >
@@ -426,7 +426,7 @@ export function DecisionIntelligenceImmersion({
       {/* 4.2 Evidence Intelligence */}
       <section
         id="decision-evidence"
-        className="rounded-[12px] border border-white/[0.08] bg-[#0c121f] p-5"
+        className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
         data-decision-section="evidence"
       >
         <div className="flex flex-wrap items-end justify-between gap-2">
@@ -513,7 +513,7 @@ export function DecisionIntelligenceImmersion({
       {/* 4.4 Scenarios / options */}
       <section
         id="decision-options"
-        className="rounded-[12px] border border-white/[0.08] bg-[#0c121f] p-5"
+        className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
         data-decision-section="options"
       >
         <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#5ec8d8]">
@@ -621,7 +621,7 @@ export function DecisionIntelligenceImmersion({
 
       {/* 4.5 Recommended next step — explicitly not AI bind */}
       <section
-        className="rounded-[12px] border border-white/[0.08] bg-[#0c121f] p-5"
+        className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
         data-decision-section="recommended-next"
       >
         <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#6a9fd8]">
@@ -647,7 +647,7 @@ export function DecisionIntelligenceImmersion({
       {/* 4.6 Record the decision */}
       <section
         id="decision-record"
-        className="rounded-[12px] border border-[color-mix(in_srgb,#c4a35a_30%,transparent)] bg-[#0c121f] p-5"
+        className="rounded-[12px] border border-[color-mix(in_srgb,#c4a35a_30%,transparent)] bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
         data-decision-section="record"
       >
         <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#c4a35a]">
@@ -693,7 +693,7 @@ export function DecisionIntelligenceImmersion({
                 value={rationale}
                 onChange={(e) => setRationale(e.target.value)}
                 rows={4}
-                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080d18] px-3 py-2 text-[0.85rem] text-[#e8eaef] outline-none focus:border-[#c4a35a]/50"
+                className="mt-1.5 w-full rounded-lg border border-white/10 bg-[var(--eos-intelligence-bg,#14243a)] px-3 py-2 text-[0.85rem] text-[#e8eaef] outline-none focus:border-[#c4a35a]/50"
                 placeholder="Why this option is being selected given the evidence and uncertainties…"
               />
             </label>
@@ -763,7 +763,7 @@ export function DecisionIntelligenceImmersion({
                   id={`${formId}-owner`}
                   value={owner}
                   onChange={(e) => setOwner(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080d18] px-3 py-2 text-[0.85rem] text-[#e8eaef] outline-none focus:border-[#c4a35a]/50"
+                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[var(--eos-intelligence-bg,#14243a)] px-3 py-2 text-[0.85rem] text-[#e8eaef] outline-none focus:border-[#c4a35a]/50"
                 />
               </label>
               <label className="block" htmlFor={`${formId}-followup`}>
@@ -774,7 +774,7 @@ export function DecisionIntelligenceImmersion({
                   id={`${formId}-followup`}
                   value={followUp}
                   onChange={(e) => setFollowUp(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#080d18] px-3 py-2 text-[0.85rem] text-[#e8eaef] outline-none focus:border-[#c4a35a]/50"
+                  className="mt-1.5 w-full rounded-lg border border-white/10 bg-[var(--eos-intelligence-bg,#14243a)] px-3 py-2 text-[0.85rem] text-[#e8eaef] outline-none focus:border-[#c4a35a]/50"
                   placeholder="e.g. Brief operations on allocation change"
                 />
               </label>
@@ -905,7 +905,7 @@ function ConfidenceCard({
         type="button"
         onClick={onToggle}
         data-confidence={instrument.id}
-        className="rounded-[12px] border border-white/[0.08] bg-[#0c121f] p-4 text-left transition-colors hover:border-white/20"
+        className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-4 text-left transition-colors hover:border-white/20"
         style={{
           boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${accent} 18%, transparent)`,
         }}
@@ -918,7 +918,7 @@ function ConfidenceCard({
   return (
     <div
       data-confidence={instrument.id}
-      className="rounded-[12px] border border-white/[0.08] bg-[#0c121f] p-4"
+      className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-4"
       style={{
         boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${accent} 18%, transparent)`,
       }}

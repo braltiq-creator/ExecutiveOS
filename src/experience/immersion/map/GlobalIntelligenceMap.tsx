@@ -149,7 +149,7 @@ export function GlobalIntelligenceMap({
     <section
       className={cn(
         "relative overflow-hidden rounded-[12px] border border-[color-mix(in_srgb,white_10%,transparent)]",
-        "bg-[#0a101c]",
+        "bg-[var(--eos-intelligence-bg,#14243a)]",
         className,
       )}
       data-global-intelligence-map="true"
@@ -161,9 +161,9 @@ export function GlobalIntelligenceMap({
       aria-label={model.title}
     >
       {/* Compact command chrome */}
-      <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[color-mix(in_srgb,white_8%,transparent)] bg-[color-mix(in_srgb,#0a101c_92%,transparent)] px-4 py-2.5 backdrop-blur-md">
+      <div className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-b border-[color-mix(in_srgb,white_8%,transparent)] bg-[color-mix(in_srgb,var(--eos-intelligence-bg,#14243a)_92%,transparent)] px-4 py-2.5 backdrop-blur-md">
         <div className="min-w-0">
-          <p className="text-[0.65rem] font-medium uppercase tracking-[0.12em] text-[#6a9fd8]">
+          <p className="text-[0.65rem] font-medium uppercase tracking-[0.12em] text-[var(--eos-cyan,#55b8e8)]">
             Global intelligence map
             {model.domain ? ` · ${model.domain}` : ""}
           </p>

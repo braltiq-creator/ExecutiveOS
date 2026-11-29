@@ -389,7 +389,7 @@ export function KnowledgeNetworkExplorer({
       <div className="grid lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div
           ref={containerRef}
-          className="relative h-[min(72vh,680px)] min-h-[520px] bg-[#0a0c10]"
+          className="relative h-[min(72vh,680px)] min-h-[520px] bg-[var(--eos-intelligence-bg,#14243a)]"
           data-knowledge-network-canvas="true"
         >
           <div

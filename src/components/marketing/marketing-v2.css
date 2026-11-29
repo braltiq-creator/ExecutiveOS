@@ -16,21 +16,22 @@
   transform: translateY(0);
 }
 
-/* —— Product render — light chrome + navy intelligence islands —— */
+/* —— Product render — navy intelligence shell + evidence cards —— */
 .mk-v2-render {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--mk-line);
+  border: 1px solid color-mix(in srgb, var(--mk-intelligence, #14243a) 70%, #315b85);
   border-radius: 1.35rem;
   background:
     linear-gradient(
       165deg,
-      #ffffff 0%,
-      color-mix(in srgb, var(--mk-canvas, #f4f1eb) 55%, #ffffff) 100%
+      var(--mk-intelligence-elevated, #1c304a) 0%,
+      var(--mk-intelligence, #14243a) 100%
     );
   box-shadow:
-    0 28px 70px rgba(15, 20, 25, 0.08),
-    0 0 0 1px rgba(15, 20, 25, 0.04);
+    0 28px 70px rgba(20, 36, 58, 0.28),
+    0 0 0 1px rgba(85, 184, 232, 0.08);
+  color: #f1f5f9;
 }
 
 .mk-v2-render-lg {
@@ -41,21 +42,21 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  border-bottom: 1px solid var(--mk-line);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding: 0.75rem 1rem;
-  background: color-mix(in srgb, var(--mk-canvas) 55%, var(--mk-surface));
+  background: color-mix(in srgb, var(--mk-intelligence, #14243a) 88%, #000);
 }
 
 .mk-v2-render-chrome span {
   width: 0.55rem;
   height: 0.55rem;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--mk-ink) 12%, transparent);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .mk-v2-render-chrome p {
   margin: 0 0 0 auto;
-  color: var(--mk-faint);
+  color: rgba(241, 245, 249, 0.55);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -75,7 +76,7 @@
 
 .mk-v2-render-kicker {
   margin: 0 0 0.35rem;
-  color: var(--mk-accent);
+  color: var(--mk-cyan, #55b8e8);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -84,7 +85,7 @@
 
 .mk-v2-render-brief h3 {
   margin: 0;
-  color: var(--mk-ink);
+  color: #f1f5f9;
   font-family: var(--mk-display);
   font-size: 1.25rem;
   letter-spacing: -0.02em;
@@ -92,7 +93,7 @@
 
 .mk-v2-render-brief p {
   margin: 0.35rem 0 0;
-  color: var(--mk-muted);
+  color: rgba(241, 245, 249, 0.68);
   font-size: 0.88rem;
   line-height: 1.45;
 }
@@ -101,11 +102,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  border: 1px solid var(--mk-line);
+  border: 1px solid rgba(85, 184, 232, 0.35);
   border-radius: 999px;
-  background: var(--mk-surface);
+  background: color-mix(in srgb, var(--mk-intelligence-elevated, #1c304a) 80%, #fff);
   padding: 0.35rem 0.7rem;
-  color: var(--mk-muted);
+  color: var(--mk-cyan, #55b8e8);
   font-size: 0.72rem;
   white-space: nowrap;
 }
@@ -121,15 +122,22 @@
 }
 
 .mk-v2-render-card {
-  border: 1px solid var(--mk-line);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.95rem;
-  background: var(--mk-surface);
+  background: color-mix(in srgb, var(--mk-intelligence-elevated, #1c304a) 92%, #fff);
   padding: 0.85rem;
 }
 
+/* Evidence cards — light inspection surfaces inside intelligence shell */
+.mk-v2-render-card:not(.mk-v2-intel) {
+  background: var(--mk-surface, #f8fafc);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--mk-ink, #172b45);
+}
+
 .mk-v2-render-card.mk-v2-intel {
-  background: var(--mk-intelligence, #0c1018);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, #0f1c2e 70%, var(--mk-intelligence, #14243a));
+  border-color: rgba(85, 184, 232, 0.18);
   color: #f1f5f9;
 }
 
@@ -144,7 +152,7 @@
 }
 
 .mk-v2-render-card.mk-v2-intel .mk-v2-decision-list em {
-  color: #6a9fd8;
+  color: var(--mk-cyan, #55b8e8);
 }
 
 .mk-v2-render-card-head {
@@ -158,6 +166,10 @@
   text-transform: uppercase;
 }
 
+.mk-v2-render-card:not(.mk-v2-intel) .mk-v2-render-card-head {
+  color: #64748b;
+}
+
 .mk-v2-health-row {
   display: grid;
   gap: 0.55rem;
@@ -165,14 +177,14 @@
 
 .mk-v2-health-row strong {
   display: block;
-  color: var(--mk-ink);
+  color: var(--mk-ink, #172b45);
   font-family: var(--mk-display);
   font-size: 1.8rem;
   line-height: 1;
 }
 
 .mk-v2-health-row span {
-  color: var(--mk-muted);
+  color: #64748b;
   font-size: 0.82rem;
 }
 
@@ -195,14 +207,14 @@
 
 .mk-v2-render-metric strong {
   display: block;
-  color: var(--mk-ink);
+  color: var(--mk-ink, #172b45);
   font-family: var(--mk-display);
   font-size: 1.7rem;
   line-height: 1;
 }
 
 .mk-v2-render-metric span {
-  color: var(--mk-muted);
+  color: #64748b;
   font-size: 0.8rem;
 }
 

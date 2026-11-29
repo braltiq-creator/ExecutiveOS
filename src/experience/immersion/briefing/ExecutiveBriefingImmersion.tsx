@@ -45,7 +45,7 @@ export function ExecutiveBriefingImmersion({
     >
       {/* Attention field — first viewport */}
       <section
-        className="relative overflow-hidden rounded-[14px] border border-[color-mix(in_srgb,white_10%,transparent)] bg-[#0a101c]"
+        className="relative overflow-hidden rounded-[14px] border border-[color-mix(in_srgb,white_10%,transparent)] bg-[var(--eos-intelligence-bg,#14243a)]"
         data-briefing-section="attention"
         aria-label="Organisation intelligence"
       >
@@ -53,14 +53,14 @@ export function ExecutiveBriefingImmersion({
           className="pointer-events-none absolute inset-0 opacity-80"
           style={{
             background:
-              "radial-gradient(ellipse at 18% 20%, rgba(106,159,216,0.16), transparent 42%), radial-gradient(ellipse at 82% 70%, rgba(94,200,216,0.08), transparent 40%), linear-gradient(180deg, #0d1422 0%, #0a101c 55%)",
+              "radial-gradient(ellipse at 18% 20%, rgba(85,184,232,0.14), transparent 42%), radial-gradient(ellipse at 82% 70%, rgba(49,91,133,0.22), transparent 40%), linear-gradient(180deg, #1c304a 0%, #14243a 55%)",
           }}
           aria-hidden
         />
         <div className="relative grid gap-8 p-5 md:grid-cols-[minmax(0,1.35fr)_minmax(16rem,0.85fr)] md:p-7 lg:p-8">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <p className="text-[0.65rem] font-medium uppercase tracking-[0.14em] text-[#6a9fd8]">
+              <p className="text-[0.65rem] font-medium uppercase tracking-[0.14em] text-[var(--eos-cyan,#55b8e8)]">
                 {model.kicker}
               </p>
               <IntelligenceProvenanceBadge provenance="derived" />
@@ -149,7 +149,7 @@ export function ExecutiveBriefingImmersion({
       {/* Priority decision + signals — denser decision panel */}
       <div className="grid gap-4 lg:grid-cols-2">
         <section
-          className="rounded-[12px] border border-[color-mix(in_srgb,#c4a35a_28%,transparent)] bg-[#0c121f] p-4"
+          className="rounded-[12px] border border-[color-mix(in_srgb,#c4a35a_28%,transparent)] bg-[var(--eos-intelligence-elevated,#1c304a)] p-4"
           data-briefing-section="priority-decision"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -225,7 +225,7 @@ export function ExecutiveBriefingImmersion({
         </section>
 
         <section
-          className="rounded-[12px] border border-white/[0.08] bg-[#0c121f] p-4"
+          className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-4"
           data-briefing-section="signals"
         >
           <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#8b93a7]">
@@ -264,7 +264,7 @@ export function ExecutiveBriefingImmersion({
 
       {/* Forecast — taller, labelled values */}
       <section
-        className="rounded-[12px] border border-white/[0.08] bg-[#0c121f] p-5"
+        className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
         data-briefing-section="forecast"
       >
         <div className="flex flex-wrap items-end justify-between gap-2">
@@ -346,7 +346,7 @@ export function ExecutiveBriefingImmersion({
 
       {/* Timeline — inspectable */}
       <section
-        className="rounded-[12px] border border-white/[0.08] bg-[#0c121f] p-5"
+        className="rounded-[12px] border border-white/[0.08] bg-[var(--eos-intelligence-elevated,#1c304a)] p-5"
         data-briefing-section="timeline"
       >
         <p className="text-[0.62rem] uppercase tracking-[0.1em] text-[#8b93a7]">

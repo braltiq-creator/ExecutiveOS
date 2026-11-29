@@ -13,11 +13,15 @@
 :root {
   color-scheme: light;
 
-  /* ——— Signature colour language — balanced executive intelligence ——— */
+  /* ——— Signature colour language — cool blue-grey executive intelligence ——— */
+  /* A Workspace · B Intelligence · C Evidence */
   /* Executive Blue — trust, navigation, primary actions */
-  --eos-blue: #3b6ea5;
-  --eos-blue-soft: rgba(59, 110, 165, 0.1);
-  --eos-blue-glow: rgba(59, 110, 165, 0.14);
+  --eos-blue: #315b85;
+  --eos-blue-soft: rgba(49, 91, 133, 0.12);
+  --eos-blue-glow: rgba(49, 91, 133, 0.16);
+  /* Cyan signal — intelligence highlights (restrained) */
+  --eos-cyan: #55b8e8;
+  --eos-cyan-soft: rgba(85, 184, 232, 0.14);
   /* Intelligence Teal — AI activity, verified insight */
   --eos-teal: #2a8a7c;
   --eos-teal-soft: rgba(42, 138, 124, 0.12);
@@ -35,27 +39,35 @@
   --eos-gold: #a8893a;
   --eos-gold-soft: rgba(168, 137, 58, 0.12);
 
-  /* Neutrals — warm ivory canvas + light secondary surfaces */
-  --eos-institutional: #121820;
-  --eos-canvas: #f4f1eb;
-  --eos-surface: #ffffff;
-  --eos-surface-solid: #ffffff;
+  /* A. Workspace — cool blue-grey foundation */
+  --eos-institutional: #202b38;
+  --eos-canvas: #e9eff5;
+  --eos-surface: #f8fafc;
+  --eos-surface-solid: #f8fafc;
   --eos-surface-raised: #ffffff;
-  --eos-surface-inset: #ebe7e0;
-  --eos-border: rgba(15, 23, 42, 0.09);
-  --eos-border-strong: rgba(15, 23, 42, 0.15);
-  --eos-text: #12161f;
-  --eos-text-secondary: #4a5568;
-  --eos-text-muted: #8b93a3;
+  --eos-surface-inset: #e2eaf2;
+  --eos-border: rgba(23, 43, 69, 0.1);
+  --eos-border-strong: rgba(23, 43, 69, 0.16);
+  --eos-text: #172b45;
+  --eos-text-secondary: #64748b;
+  --eos-text-muted: #8b9aab;
 
-  /* Navigation + intelligence islands (deep charcoal / navy) */
-  --eos-nav-bg: #121820;
+  /* Navigation — graphite */
+  --eos-nav-bg: #202b38;
   --eos-nav-fg: #e8ecf2;
   --eos-nav-muted: rgba(232, 236, 242, 0.55);
   --eos-nav-border: rgba(255, 255, 255, 0.08);
-  --eos-intelligence-bg: #0c1018;
-  --eos-intelligence-elevated: #151a24;
+
+  /* B. Intelligence — deep navy immersive surfaces */
+  --eos-intelligence-bg: #14243a;
+  --eos-intelligence-elevated: #1c304a;
   --eos-intelligence-fg: #f1f5f9;
+
+  /* C. Evidence — light neutral inspection */
+  --eos-evidence-bg: #f8fafc;
+  --eos-evidence-elevated: #ffffff;
+  --eos-evidence-border: rgba(49, 91, 133, 0.16);
+  --eos-evidence-muted: #64748b;
 
   /* Mapped roles */
   --eos-accent: var(--eos-blue);
@@ -66,14 +78,14 @@
   --eos-warning-surface: var(--eos-amber-soft);
   --eos-critical: var(--eos-crimson);
   --eos-critical-surface: var(--eos-crimson-soft);
-  --eos-intelligence: var(--eos-teal);
-  --eos-intelligence-surface: var(--eos-teal-soft);
+  --eos-intelligence: var(--eos-cyan);
+  --eos-intelligence-surface: var(--eos-cyan-soft);
   --eos-opportunity: var(--eos-gold);
   --eos-opportunity-surface: var(--eos-gold-soft);
 
-  --eos-briefing: #fff8f0;
-  --eos-briefing-text: #231f20;
-  --eos-briefing-border: #e8dcd0;
+  --eos-briefing: #f8fafc;
+  --eos-briefing-text: #172b45;
+  --eos-briefing-border: #e2eaf2;
 
   /* Interactive — Executive Blue leads */
   --eos-primary: var(--eos-blue);
@@ -167,9 +179,15 @@
   --eos-nav-fg: #eceef2;
   --eos-nav-muted: rgba(236, 238, 242, 0.55);
   --eos-nav-border: rgba(255, 255, 255, 0.07);
-  --eos-intelligence-bg: #0c1018;
-  --eos-intelligence-elevated: #151a24;
+  --eos-intelligence-bg: #14243a;
+  --eos-intelligence-elevated: #1c304a;
   --eos-intelligence-fg: #f1f5f9;
+  --eos-cyan: #55b8e8;
+  --eos-cyan-soft: rgba(85, 184, 232, 0.16);
+  --eos-evidence-bg: #12151c;
+  --eos-evidence-elevated: #1a1f2a;
+  --eos-evidence-border: rgba(106, 159, 216, 0.22);
+  --eos-evidence-muted: #9aa3b5;
 
   --eos-accent: var(--eos-blue);
   --eos-accent-muted: var(--eos-blue-soft);
@@ -303,17 +321,17 @@ body {
   background:
     radial-gradient(
       48% 40% at 8% 0%,
-      rgba(59, 110, 165, 0.1),
+      rgba(49, 91, 133, 0.1),
       transparent 68%
     ),
     radial-gradient(
       36% 32% at 92% 6%,
-      rgba(192, 138, 62, 0.07),
+      rgba(85, 184, 232, 0.06),
       transparent 62%
     ),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.55) 0%,
+      rgba(248, 250, 252, 0.65) 0%,
       transparent 42%,
       transparent 100%
     );
@@ -326,12 +344,12 @@ body {
   background:
     radial-gradient(
       28% 24% at 62% 30%,
-      rgba(42, 138, 124, 0.05),
+      rgba(49, 91, 133, 0.05),
       transparent 74%
     ),
     radial-gradient(
       22% 20% at 24% 78%,
-      rgba(168, 137, 58, 0.04),
+      rgba(85, 184, 232, 0.04),
       transparent 72%
     );
   animation: eos-living-canvas-drift 72s var(--eos-ease-soft) infinite alternate;
@@ -558,13 +576,13 @@ body {
   background:
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(244, 241, 235, 0.9) 100%
+      rgba(248, 250, 252, 0.96) 0%,
+      rgba(226, 234, 242, 0.9) 100%
     );
-  border: 1px solid rgba(15, 20, 30, 0.09);
+  border: 1px solid rgba(23, 43, 69, 0.1);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 16px 40px rgba(20, 24, 36, 0.07);
+    0 16px 40px rgba(23, 43, 69, 0.07);
   backdrop-filter: blur(18px) saturate(1.05);
   -webkit-backdrop-filter: blur(18px) saturate(1.05);
 }
@@ -954,7 +972,7 @@ body {
 .eos-nav-rail {
   --eos-nav-brand-fg: var(--eos-nav-fg, #e8ecf2);
   --eos-nav-brand-muted: var(--eos-nav-muted, rgba(232, 236, 242, 0.55));
-  background: var(--eos-nav-bg, #121820);
+  background: var(--eos-nav-bg, #202b38);
   color: var(--eos-nav-fg, #e8ecf2);
   border-color: var(--eos-nav-border, rgba(255, 255, 255, 0.08));
 }

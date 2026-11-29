@@ -1,22 +1,23 @@
 /*
-  ExecutiveOS marketing — Experience System light premium.
-  Warm canvas, large type, generous space, restrained motion.
+  ExecutiveOS marketing — cool blue-grey executive intelligence.
+  Large type, generous space, restrained motion.
 */
 
 .mk-root {
-  --mk-ink: #0c1018;
-  --mk-text: #12161f;
-  --mk-muted: #4a5568;
-  --mk-faint: #8b93a3;
-  --mk-accent: #3b6ea5;
+  --mk-ink: #172b45;
+  --mk-text: #172b45;
+  --mk-muted: #64748b;
+  --mk-faint: #8b9aab;
+  --mk-accent: #315b85;
+  --mk-cyan: #55b8e8;
   --mk-teal: #2a8a7c;
   --mk-amber: #c08a3e;
-  --mk-canvas: #f4f1eb;
-  --mk-surface: #ffffff;
-  --mk-surface-soft: #ebe7e0;
-  --mk-intelligence: #0c1018;
-  --mk-intelligence-elevated: #151a24;
-  --mk-line: color-mix(in srgb, var(--mk-ink) 9%, transparent);
+  --mk-canvas: #e9eff5;
+  --mk-surface: #f8fafc;
+  --mk-surface-soft: #e2eaf2;
+  --mk-intelligence: #14243a;
+  --mk-intelligence-elevated: #1c304a;
+  --mk-line: color-mix(in srgb, var(--mk-ink) 10%, transparent);
   --mk-display: var(--font-mk-display), ui-serif, Georgia, serif;
   --mk-sans: var(--font-geist-sans), var(--font-inter), system-ui, sans-serif;
   --mk-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -30,17 +31,17 @@
   background:
     radial-gradient(
       110% 70% at 8% -8%,
-      color-mix(in srgb, var(--mk-accent) 8%, transparent),
+      color-mix(in srgb, var(--mk-accent) 10%, transparent),
       transparent 58%
     ),
     radial-gradient(
       80% 55% at 92% 0%,
-      color-mix(in srgb, var(--mk-amber) 6%, transparent),
+      color-mix(in srgb, var(--mk-cyan) 8%, transparent),
       transparent 52%
     ),
     linear-gradient(
       180deg,
-      #faf8f4 0%,
+      #f1f5f9 0%,
       var(--mk-canvas) 38%,
       var(--mk-canvas) 100%
     );

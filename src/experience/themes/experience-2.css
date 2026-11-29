@@ -1,17 +1,17 @@
 /*
   Executive Experience 2.0 — presentation tokens.
-  Warm ivory primary; dark graphite remains opt-in.
+  Cool blue-grey workspace primary; dark graphite remains opt-in.
   Extends Design System 1.0 without inventing a second palette.
 */
 
 :root {
-  /* Experience 2.0 explicit contract — light executive canvas */
-  --ex-canvas: #f4f1eb;
-  --ex-surface: #ffffff;
-  --ex-text: #12161f;
-  --ex-text-secondary: #4a5568;
-  --ex-text-muted: #8b93a3;
-  --ex-accent: #3b6ea5;
+  /* Experience 2.0 explicit contract — cool blue-grey workspace */
+  --ex-canvas: #e9eff5;
+  --ex-surface: #f8fafc;
+  --ex-text: #172b45;
+  --ex-text-secondary: #64748b;
+  --ex-text-muted: #8b9aab;
+  --ex-accent: #315b85;
   --ex-success: #2f8f68;
   --ex-attention: #c08a3e;
   --ex-critical: #b84545;

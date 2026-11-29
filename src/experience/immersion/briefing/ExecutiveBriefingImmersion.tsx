@@ -150,7 +150,35 @@ export function ExecutiveBriefingImmersion({
         </div>
       </section>
 
-      {/* Priority decision + signals — denser decision panel */}
+      {/* Visual intelligence cockpit — charts first for ~30s scan */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section
+          className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5 shadow-[var(--eos-shadow-1)]"
+          data-briefing-section="forecast"
+        >
+          <div className="mb-1 flex justify-end">
+            <IntelligenceProvenanceBadge provenance="derived" />
+          </div>
+          <ForecastTrendChart
+            series={model.forecast}
+            sourceLabel={model.sourceLabel}
+          />
+        </section>
+        <section
+          className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5 shadow-[var(--eos-shadow-1)]"
+          data-briefing-section="capacity"
+        >
+          <div className="mb-1 flex justify-end">
+            <IntelligenceProvenanceBadge provenance="derived" />
+          </div>
+          <CapacityPressureChart
+            rows={model.capacityPressure}
+            sourceLabel={model.sourceLabel}
+          />
+        </section>
+      </div>
+
+      {/* Priority decision + signals */}
       <div className="grid gap-4 lg:grid-cols-2">
         <section
           className="rounded-[12px] border border-[color-mix(in_srgb,#c4a35a_28%,transparent)] bg-[var(--eos-panel-bg,#ffffff)] p-4"
@@ -266,35 +294,7 @@ export function ExecutiveBriefingImmersion({
         </section>
       </div>
 
-      {/* Visual intelligence — forecast + capacity */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <section
-          className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5 shadow-[var(--eos-shadow-1)]"
-          data-briefing-section="forecast"
-        >
-          <div className="mb-1 flex justify-end">
-            <IntelligenceProvenanceBadge provenance="derived" />
-          </div>
-          <ForecastTrendChart
-            series={model.forecast}
-            sourceLabel={model.sourceLabel}
-          />
-        </section>
-        <section
-          className="rounded-[12px] border border-[var(--eos-panel-border,#d8e1ea)] bg-[var(--eos-panel-bg,#ffffff)] p-5 shadow-[var(--eos-shadow-1)]"
-          data-briefing-section="capacity"
-        >
-          <div className="mb-1 flex justify-end">
-            <IntelligenceProvenanceBadge provenance="derived" />
-          </div>
-          <CapacityPressureChart
-            rows={model.capacityPressure}
-            sourceLabel={model.sourceLabel}
-          />
-        </section>
-      </div>
-
-      {/* Global map — integrated intelligence surface */}
+      {/* Regional intelligence */}
       <section id="briefing-map" data-briefing-section="map">
         <ManufacturingOperationsMapLazy
           model={model.map}

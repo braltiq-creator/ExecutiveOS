@@ -41,6 +41,7 @@ import {
 } from "@/experience/executive-rhythm";
 import { ExecutiveDecisionPaperView } from "@/experience/decision-readiness";
 import { buildManufacturingDecisionPaper } from "@/executive-snapshot-studio/intelligence/manufacturing-decision-frame";
+import { ManufacturingDecisionProduction } from "@/experience/immersion";
 import type { ActiveExecutiveSnapshotContext } from "@/executive-snapshot-studio/launch";
 
 /**
@@ -77,6 +78,16 @@ export function DecisionWorkspace() {
             : "Executive Snapshot unavailable. Re-open from Snapshot Studio."}
         </p>
       </div>
+    );
+  }
+
+  /**
+   * Manufacturing snapshots use Decision Intelligence immersion as the primary
+   * /decisions experience (production route — not /dev preview).
+   */
+  if (activeSnapshot?.manufacturingAnalysis) {
+    return (
+      <ManufacturingDecisionProduction activeSnapshot={activeSnapshot} />
     );
   }
 

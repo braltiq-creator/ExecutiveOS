@@ -1,20 +1,20 @@
 /*
   Executive Experience 2.0 — presentation tokens.
-  Dark graphite primary; light remains opt-in.
+  Cool blue-grey workspace primary; dark graphite remains opt-in.
   Extends Design System 1.0 without inventing a second palette.
 */
 
 :root {
-  /* Experience 2.0 explicit contract — dark OS */
-  --ex-canvas: #0a0c10;
-  --ex-surface: #12151c;
-  --ex-text: #eceef2;
-  --ex-text-secondary: #9aa3b5;
-  --ex-text-muted: #6b7385;
-  --ex-accent: #6a9fd8;
-  --ex-success: #3fa87a;
-  --ex-attention: #c9a06c;
-  --ex-critical: #c45c5c;
+  /* Experience 2.0 explicit contract — light-first workspace */
+  --ex-canvas: #f3f6fa;
+  --ex-surface: #ffffff;
+  --ex-text: #23364b;
+  --ex-text-secondary: #586b80;
+  --ex-text-muted: #8291a3;
+  --ex-accent: #356b9b;
+  --ex-success: #2f8f68;
+  --ex-attention: #c08a3e;
+  --ex-critical: #b84545;
 
   /* Experience type scale — scanning over density */
   --ex-display-size: clamp(1.75rem, 2.4vw, 2.25rem);
@@ -30,16 +30,16 @@
   --ex-brief-focus-ring: color-mix(in srgb, var(--ex-accent) 28%, transparent);
 }
 
-[data-theme="light"] {
-  --ex-canvas: #f7f8fa;
-  --ex-surface: #ffffff;
-  --ex-text: #1a1f2e;
-  --ex-text-secondary: #4a5568;
-  --ex-text-muted: #8b95a8;
-  --ex-accent: #3b6ea5;
-  --ex-success: #2f8f68;
-  --ex-attention: #c08a3e;
-  --ex-critical: #b84545;
+[data-theme="dark"] {
+  --ex-canvas: #0a0c10;
+  --ex-surface: #12151c;
+  --ex-text: #eceef2;
+  --ex-text-secondary: #9aa3b5;
+  --ex-text-muted: #6b7385;
+  --ex-accent: #6a9fd8;
+  --ex-success: #3fa87a;
+  --ex-attention: #c9a06c;
+  --ex-critical: #c45c5c;
 
   --eos-canvas: var(--ex-canvas);
   --eos-surface-solid: var(--ex-surface);
@@ -52,15 +52,14 @@
   --eos-amber: var(--ex-attention);
   --eos-crimson: var(--ex-critical);
 
-  /* Calmer elevation — subtle, not glassy clutter */
-  --eos-shadow-1: 0 1px 2px rgba(26, 31, 46, 0.04),
-    0 0 0 1px rgba(26, 31, 46, 0.04);
-  --eos-shadow-2: 0 8px 24px rgba(26, 31, 46, 0.06),
-    0 0 0 1px rgba(26, 31, 46, 0.05);
-  --eos-shadow-3: 0 16px 40px rgba(26, 31, 46, 0.08),
-    0 0 0 1px rgba(26, 31, 46, 0.06);
+  --eos-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  --eos-shadow-2: 0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+  --eos-shadow-3: 0 16px 40px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
 
-  --ex-brief-focus-ring: color-mix(in srgb, var(--ex-accent) 22%, transparent);
+  --ex-brief-focus-ring: color-mix(in srgb, var(--ex-accent) 28%, transparent);
 }
 
 [data-contrast="high"] {

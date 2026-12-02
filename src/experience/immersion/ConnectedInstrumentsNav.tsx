@@ -1,7 +1,15 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/utils/cn";
+import {
+  DEFAULT_OPERATIONS_MAP_HREF,
+  parseOperationsMapHref,
+  scrollToOperationsMapSection,
+  shouldScrollOperationsMapInPlace,
+} from "@/experience/immersion/operations-map-nav";
 
 const INSTRUMENTS = [
   {
@@ -40,8 +48,25 @@ type Props = {
 export function ConnectedInstrumentsNav({
   active,
   className,
-  mapHref = "/today#briefing-map",
+  mapHref = DEFAULT_OPERATIONS_MAP_HREF,
 }: Props) {
+  const pathname = usePathname() ?? "";
+  const router = useRouter();
+
+  function onOperationsMapClick(event: MouseEvent<HTMLAnchorElement>): void {
+    const { hash } = parseOperationsMapHref(mapHref);
+    if (!shouldScrollOperationsMapInPlace(pathname, mapHref)) {
+      // Cross-route: allow normal navigation to /today#briefing-map.
+      return;
+    }
+    event.preventDefault();
+    const scrolled = scrollToOperationsMapSection(hash);
+    if (!scrolled) {
+      // Section not mounted yet — force a full deep-link navigation.
+      router.push(mapHref);
+    }
+  }
+
   return (
     <nav
       className={cn(
@@ -78,6 +103,7 @@ export function ConnectedInstrumentsNav({
       })}
       <Link
         href={mapHref}
+        onClick={onOperationsMapClick}
         className="rounded-md border border-[var(--eos-panel-border,#d8e1ea)] px-3 py-1.5 text-[var(--eos-text-secondary,#586b80)] transition-colors hover:border-[var(--eos-border-strong,#c5d0dc)]"
         data-instrument="map"
       >

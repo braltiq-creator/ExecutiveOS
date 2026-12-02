@@ -147,7 +147,7 @@ export function CommandCentreRender({
           </article>
 
           <article
-            className="mk-v2-render-card mk-v2-span-2 mk-v3-glass mk-v3-stage"
+            className="mk-v2-render-card mk-v2-intel mk-v2-span-2 mk-v3-glass mk-v3-stage"
             data-stage="5"
           >
             <div className="mk-v2-render-card-head">
@@ -167,7 +167,7 @@ export function CommandCentreRender({
           </article>
 
           <article
-            className="mk-v2-render-card mk-v2-span-2 mk-v3-glass mk-v3-stage"
+            className="mk-v2-render-card mk-v2-intel mk-v2-span-2 mk-v3-glass mk-v3-stage"
             data-stage="6"
           >
             <div className="mk-v2-render-card-head">

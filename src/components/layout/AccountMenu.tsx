@@ -16,12 +16,12 @@ type AccountMenuProps = {
 export function AccountMenu({ className }: AccountMenuProps) {
   const session = useSession();
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">("light");
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("eos-theme");
-    const next = stored === "light" ? "light" : "dark";
+    const next = stored === "dark" ? "dark" : "light";
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
   }, []);

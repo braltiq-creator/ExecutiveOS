@@ -22,6 +22,7 @@ import {
 } from "@/experience/mission-control/snapshot-integrity";
 import { buildCommandCentreExperience } from "@/experience/mission-control/command-centre-experience";
 import { CommandCentreExperience } from "@/experience/mission-control/CommandCentreExperience";
+import { ManufacturingBriefingProduction } from "@/experience/immersion";
 import { MissionHeader } from "@/experience/mission-control/MissionHeader";
 import { KpiBar } from "@/experience/mission-control/KpiBar";
 import { ExecutivePulse } from "@/experience/mission-control/ExecutivePulse";
@@ -180,11 +181,30 @@ function MissionControlSnapshot(props: {
 }) {
   const { activeSnapshot } = props;
   const livePortfolio = usePortfolioStore((s) => s.portfolio);
+  const isManufacturing = Boolean(activeSnapshot.manufacturingAnalysis);
 
   const model = useMemo(
-    () => buildCommandCentreExperience(activeSnapshot, livePortfolio),
-    [activeSnapshot, livePortfolio],
+    () =>
+      isManufacturing
+        ? null
+        : buildCommandCentreExperience(activeSnapshot, livePortfolio),
+    [activeSnapshot, livePortfolio, isManufacturing],
   );
+
+  /**
+   * Manufacturing snapshots use the immersive Executive Briefing cockpit as the
+   * primary /today Briefing experience (production route — not /dev preview).
+   * Map + knowledge remain reachable via briefing instruments and primary nav.
+   */
+  if (isManufacturing) {
+    return (
+      <ManufacturingBriefingProduction activeSnapshot={activeSnapshot} />
+    );
+  }
+
+  if (!model) {
+    return null;
+  }
 
   if (process.env.NODE_ENV !== "production") {
     assertNoDemoBusinessContext(

@@ -110,12 +110,12 @@ export function ExecutiveBriefingImmersion({
               >
                 Inspect geography
               </a>
-              <a
-                href="#briefing-knowledge"
+              <Link
+                href="/knowledge"
                 className="inline-flex items-center rounded-md border border-[var(--eos-panel-border,#d8e1ea)] px-4 py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.08em] text-[var(--eos-text-secondary,#586b80)] hover:border-[var(--eos-blue,#356b9b)]"
               >
-                Explore knowledge
-              </a>
+                Open Knowledge →
+              </Link>
             </div>
           </div>
 

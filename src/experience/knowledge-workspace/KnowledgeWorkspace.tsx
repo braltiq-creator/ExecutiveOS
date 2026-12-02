@@ -8,6 +8,7 @@ import { useEntryFocus } from "@/experience/exs";
 import { EXECUTIVE_ICONS } from "@/experience/icons";
 import { listLoopImpacts } from "@/experience/executive-loop";
 import {
+  ConnectedInstrumentsNav,
   KnowledgeNetworkExplorerLazy,
   projectManufacturingEvidenceNetwork,
 } from "@/experience/immersion";
@@ -155,6 +156,13 @@ function KnowledgeWorkspaceReady({
       aria-label="Knowledge Workspace"
     >
       <KnowledgeHeader entryLabel={knowledgeEntryLabel(view.entry)} />
+
+      {manufacturingNetwork ? (
+        <ConnectedInstrumentsNav
+          active="knowledge"
+          mapHref="/today#briefing-map"
+        />
+      ) : null}
 
       <KnowledgeModeSwitch mode={mode} onChange={setMode} />
 

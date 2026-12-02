@@ -1,153 +1,87 @@
-# Release assessment — Light-first visual Production RC
+# Release assessment — Light-first visual Production RC (revised)
 
 **Status:** Awaiting final Production approval — **do not merge / deploy to Production yet**  
 **RC branch:** `cursor/visual-light-first-production-rc-b8a3`  
 **RC PR:** https://github.com/braltiq-creator/ExecutiveOS/pull/8  
-**Exact deployment commit:** `f9715ba2fe780c832501ab5ea174db3fe408d920` (branch tip at assessment close)  
-**Visual payload commit:** `ca0d92b` (isolated light-first code vs `main`; later commits are assessment + screenshots only)  
-**Base:** `origin/main` @ `3584f16`  
-**Visual source tip (pre-Apex):** `1082541` (from PR #7 lineage)  
-**Vercel Preview:** https://executive-os-git-cursor-visual-light-first-produ-7ebe3b-braltiq.vercel.app  
-**(Preview is Vercel SSO-protected; visual inspection also performed locally at `http://127.0.0.1:3456` against RC and `http://127.0.0.1:3457` against `main`)**
+**Base:** `origin/main` @ `3584f16`
 
 ---
 
 ## Verdict
 
-The approved cool blue-grey, light-first visual direction **can be isolated safely** from Apex demonstration and Stage 5a experimental work. This RC does that isolation.
+The cool blue-grey visual system is retained, **and** Executive Briefing + Decision Intelligence immersion cockpits are now mounted on the **primary production routes** (`/today`, `/decisions`) for manufacturing Executive Snapshots — not only `/dev/phase2-preview`.
 
-No database migrations, auth, RLS, middleware, or pilot-persistence contract files change versus `main`.
+No database migrations, auth, RLS, middleware, or pilot-persistence contract files change versus `main`. Apex and Stage 5a remain excluded.
+
+---
+
+## What an executive will see after deployment
+
+With an **active manufacturing Executive Snapshot**:
+
+| Route | Experience |
+|---|---|
+| **`/today` (Today / Executive Briefing)** | Immersive Executive Briefing cockpit — lead judgement, strategic signals, forecast & capacity charts, geography map, knowledge network, demonstration/derived disclosures, connected instrument strip |
+| **`/decisions`** | Decision Intelligence cockpit — evidence, confidence, options, assumptions/risks, **Record executive decision** via existing portfolio → pilot persistence path when org snapshot is active |
+| **`/knowledge`** | Light Knowledge Graph (ForceGraph) with connected instrument strip |
+| **Operations map** | Light MapLibre map embedded in Briefing (`#briefing-map`) and linked from Decisions / Knowledge |
+
+Navigation between Briefing ↔ Decisions ↔ Knowledge ↔ Map uses the connected instrument strip so surfaces feel like one system.
+
+With a **non-manufacturing** (e.g. commercial) snapshot, `/today` and `/decisions` keep the existing Command Centre / Decision Workspace experiences (light theme applied).
 
 ---
 
 ## What will change in Production
 
-### Application chrome & design system (all authenticated + marketing surfaces)
-
-- Default theme flips from **dark graphite** → **light** (`data-theme="light"`).
-- Canvas `#F3F6FA`, white / pale-blue content surfaces, navy nav rail (`eos-nav-rail`).
-- Updated EXS / EOS / experience-2 / marketing CSS tokens and typography accents.
-- Account menu theme default becomes light (dark still available via preference).
-
-### Immersion instruments in existing customer routes
-
-| Surface | Change when manufacturing analysis is present |
-|---|---|
-| Command Centre | Global Intelligence Map (MapLibre, light basemap) via `ManufacturingOperationsMapLazy` |
-| Knowledge | Knowledge Graph mode switch + ForceGraph explorer |
-
-### New dependencies
-
-- `maplibre-gl`, `react-map-gl`, `react-force-graph-2d`
-- `public/maplibre-gl-worker.mjs`
-
-### Decision recording dependency (Stage 4 slice)
-
-Required by Decision Intelligence immersion UI:
-
-- `recordExecutiveDecision` on the portfolio store
-- `decision-persistence-mode.ts` honesty helpers
-- Engine-type extensions for executive recording metadata
-
-Uses the **existing** portfolio → `persistPilotPortfolioAction` / `pilot_decisions` path — no second persistence system and no schema change.
-
-### Review-only route (not customer navigation)
-
-- `/dev/phase2-preview` ships for Preview inspection of Briefing / Decision / Map / Knowledge cockpits.
-- **Blocked on Production** (`VERCEL_ENV === "production"`) and on local `next start` without Vercel env.
-- **Allowed on Vercel Preview** so Briefing/Decision can be inspected without Apex.
-
----
+1. Light blue-grey design tokens, nav, typography, marketing chrome (unchanged from prior RC).
+2. **`/today`:** manufacturing → `ManufacturingBriefingProduction` (Executive Briefing immersion).
+3. **`/decisions`:** manufacturing → `ManufacturingDecisionProduction` (Decision Intelligence immersion + durable record path).
+4. Knowledge graph + connected strip when manufacturing network is active.
+5. Stage 4 `recordExecutiveDecision` on the portfolio store (existing pilot_decisions path).
+6. MapLibre / ForceGraph dependencies.
+7. `/today` AppFrame density set to `default` so briefing cockpits can scroll.
 
 ## What will remain unchanged
 
-- Authentication / session / middleware
-- Customer org data, Supabase schema, RLS policies
-- Integrations (Salesforce, Simpro, Microsoft 365, Stripe webhooks)
-- Forecasting / manufacturing analysis core logic (only additive `locationBindings` presentation field)
-- Existing Decision Workspace, Executive Brief (non-immersion), Outcomes, Strategy routes
-- Pilot persistence contract and durable write path semantics
-- Application primary navigation structure (no new customer nav items)
-
----
-
-## Explicitly excluded from this RC (present on PR #7, not shipped)
-
-| Area | Paths |
-|---|---|
-| Apex demonstration | `src/experience/demonstration/**`, `/dev/demonstration`, Apex docs/screenshots/tests |
-| Stage 5a | Stage 5a docs + `scripts/stage5a-durable-persistence-e2e.mjs` |
-| HTML prototypes | `docs/design/prototypes/phase-2/**` |
-| Apex-linked preview CTA | Phase2Preview → Apex link from `aa60c1f` |
-
----
+- Authentication, sessions, middleware, RLS, customer data, integrations
+- Primary nav structure
+- Apex demonstration (`/dev/demonstration`) — **not shipped**
+- Stage 5a — **not shipped**
+- Schema / migrations — **none**
 
 ## Database / migration implications
 
 **None.**
 
-- Diff vs `main` contains **zero** migration / `supabase/` / schema / RLS files.
-- Additive TypeScript field `locationBindings` on manufacturing analysis is in-memory presentation only.
-- Stage 4 recording reuses existing durable portfolio persistence — no new tables in this RC.
-
----
-
-## Isolation safety
+## Isolation / risk
 
 | Risk | Assessment |
 |---|---|
-| Shipping Apex into Production | **Mitigated** — excluded from RC |
-| Schema / RLS regression | **None** — no migration/auth/RLS file changes |
-| Breaking existing nav | **Low** — Knowledge adds a mode switch; Command Centre adds a map instrument when manufacturing data exists |
-| Decision recording behaviour change | **Contained** — new store method; existing `selectDecisionOption` / action paths retained |
-| Briefing/Decision immersion as primary UX | **Not yet** — those cockpits are mounted on `/dev/phase2-preview` only; Production 404s that route. Light tokens still restyle the whole app shell. Primary-route mount of Briefing/Decision immersion is a **follow-up product decision**, not part of this RC merge alone. |
+| Briefing/Decision stuck on `/dev` | **Resolved** — mounted on `/today` and `/decisions` |
+| Apex / Stage 5a leakage | **Excluded** |
+| Fake live customer data | Demonstration fixtures carry explicit disclosures; seed helper is Preview/dev-only |
+| Durable persistence claims | Recording uses existing pathway; honesty badges retained; no new “durable” claim without org snapshot |
+| Non-manufacturing regression | Existing CC / Decision Workspace paths retained when no manufacturing analysis |
 
-**Recommendation:** Safe to Preview. Safe to Production **for visual chrome + Map/Graph wiring + Stage 4 recording dependency**, after your approval. Defer Apex and Stage 5a indefinitely on separate tracks.
+**Dev-only helpers (404 on Production):** `/dev/phase2-preview`, `/dev/seed-manufacturing-snapshot` (Preview inspection / screenshot seed only).
 
 ---
 
-## Verification completed
+## Verification
 
 | Check | Result |
 |---|---|
 | `tsc --noEmit` | Pass |
-| `vitest run` | 101 files / **683 tests** pass |
-| `npm run build` | Pass (includes `/dev/phase2-preview`; **no** `/dev/demonstration`) |
-| Migration/auth/RLS diff vs main | Empty |
-| Apex / Stage 5a in RC tree | Absent |
+| `vitest run` | 102 files / **685** tests pass |
+| `npm run build` | Pass |
+| Primary-route visual inspection | `/today` briefing + `/decisions` intelligence + knowledge + map section captured |
 
----
+## Screenshots
 
-## Exact Production changes (file inventory)
-
-64 files vs `main` (see `git diff --name-only origin/main...ca0d92b`). Categories:
-
-1. **Tokens / chrome:** `globals.css`, `layout.tsx`, `ThemeProvider`, `AppShell`, `AccountMenu`, `BrandMark`, EXS/EOS/experience-2/marketing CSS
-2. **Immersion stack:** `src/experience/immersion/**`, MapLibre worker, package deps
-3. **Production wiring:** Knowledge workspace + Command Centre map
-4. **Analysis aid:** `manufacturing-analysis.ts` (`locationBindings`)
-5. **Stage 4 decision deps:** portfolio store + decision-execution-linkage / persistence-mode / engine-types
-6. **Preview route:** `src/app/dev/phase2-preview/**` (Production-gated)
-7. **Tests / docs / screenshots:** immersion unit tests + visual direction docs + PR7 visual screenshots
-
----
-
-## Before → After
-
-| | Before (Production `main`) | After (this RC) |
-|---|---|---|
-| Default theme | Dark graphite | Light blue-grey `#F3F6FA` |
-| Nav | Dark glass rail | Navy `eos-nav-rail` |
-| Command Centre map | Absent | Light MapLibre operations map (manufacturing) |
-| Knowledge graph | Absent | ForceGraph explorer mode |
-| Briefing/Decision immersion | Absent | Components present; Preview-routed only |
-| Apex demo | Absent | Still absent (correct) |
-
-Screenshots:
-
-- Before (`main`): `docs/screenshots/visual-rc/before/` and `/opt/cursor/artifacts/visual-rc/before/`
-- After (RC): `docs/screenshots/visual-rc/after/` and `/opt/cursor/artifacts/visual-rc/after/`
-- Prior PR #7 review set: `docs/screenshots/pr7/`
+- Before (`main`): `docs/screenshots/visual-rc/primary-before/`
+- After (RC primary routes): `docs/screenshots/visual-rc/primary-after/`
+- Artifacts: `/opt/cursor/artifacts/visual-rc/primary-*`
 
 ---
 

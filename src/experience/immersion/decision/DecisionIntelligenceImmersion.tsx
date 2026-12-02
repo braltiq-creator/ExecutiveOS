@@ -34,8 +34,10 @@ type Props = {
   className?: string;
   /** Live Decision Engine object from the portfolio (durable SoT). */
   liveDecision?: Decision | null;
-  /** Preview briefing deep-link after record. */
+  /** Production briefing deep-link after record (defaults to /today). */
   briefingHref?: string;
+  /** Geography explore base for connected map (defaults to /today#briefing-map). */
+  mapExploreBaseHref?: string;
 };
 
 type RecordedDecisionView = {
@@ -65,7 +67,8 @@ export function DecisionIntelligenceImmersion({
   model,
   className,
   liveDecision = null,
-  briefingHref = "/dev/phase2-preview?tab=briefing",
+  briefingHref = "/today",
+  mapExploreBaseHref = "/today#briefing-map",
 }: Props) {
   const formId = useId();
   const recordExecutiveDecision = usePortfolioStore(
@@ -852,22 +855,22 @@ export function DecisionIntelligenceImmersion({
           </p>
           <div className="flex flex-wrap gap-2 text-[0.68rem]">
             <a
-              href="/dev/phase2-preview?tab=map&view=australia"
+              href={mapExploreBaseHref}
               className="rounded border border-[var(--eos-panel-border,#d8e1ea)] px-2 py-1 text-[var(--eos-text-secondary,#586b80)]"
             >
-              Australia
+              Open briefing map
             </a>
             <a
-              href="/dev/phase2-preview?tab=map&view=au_nsw"
+              href="#decision-map"
               className="rounded border border-[var(--eos-panel-border,#d8e1ea)] px-2 py-1 text-[var(--eos-text-secondary,#586b80)]"
             >
-              NSW
+              This map
             </a>
             <a
-              href="/dev/phase2-preview?tab=map&view=au_qld"
+              href="/knowledge"
               className="rounded border border-[var(--eos-panel-border,#d8e1ea)] px-2 py-1 text-[var(--eos-text-secondary,#586b80)]"
             >
-              QLD
+              Knowledge
             </a>
           </div>
         </div>

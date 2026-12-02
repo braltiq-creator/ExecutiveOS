@@ -8,7 +8,7 @@ export default async function TodayPage() {
 
   return (
     <BriefingProviders>
-      <AppFrame title="Today" density="mission">
+      <AppFrame title="Today" density="default">
         <TodayShell />
       </AppFrame>
     </BriefingProviders>

@@ -49,3 +49,6 @@ export {
   projectManufacturingDecisionIntelligence,
   type DecisionIntelligenceImmersionModel,
 } from "@/experience/immersion/decision/projectManufacturingDecisionIntelligence";
+export { ConnectedInstrumentsNav } from "@/experience/immersion/ConnectedInstrumentsNav";
+export { ManufacturingBriefingProduction } from "@/experience/immersion/production/ManufacturingBriefingProduction";
+export { ManufacturingDecisionProduction } from "@/experience/immersion/production/ManufacturingDecisionProduction";

@@ -3,8 +3,8 @@
 **Status:** Awaiting final Production approval — **do not merge / deploy to Production yet**  
 **RC branch:** `cursor/visual-light-first-production-rc-b8a3`  
 **RC PR:** https://github.com/braltiq-creator/ExecutiveOS/pull/8  
-**Exact deployment commit:** branch tip of `cursor/visual-light-first-production-rc-b8a3` (see latest SHA on PR #8)  
-**Visual payload commit:** `ca0d92b` (isolated light-first code vs `main`)  
+**Exact deployment commit:** `85b3cc67385ae220634ab5d2dcf8fdf142b67c91`  
+**Visual payload commit:** `ca0d92b` (isolated light-first code vs `main`; later commits are assessment + screenshots only)  
 **Base:** `origin/main` @ `3584f16`  
 **Visual source tip (pre-Apex):** `1082541` (from PR #7 lineage)  
 **Vercel Preview:** https://executive-os-git-cursor-visual-light-first-produ-7ebe3b-braltiq.vercel.app  

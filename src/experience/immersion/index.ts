@@ -50,5 +50,12 @@ export {
   type DecisionIntelligenceImmersionModel,
 } from "@/experience/immersion/decision/projectManufacturingDecisionIntelligence";
 export { ConnectedInstrumentsNav } from "@/experience/immersion/ConnectedInstrumentsNav";
+export {
+  DEFAULT_OPERATIONS_MAP_HREF,
+  OPERATIONS_MAP_SECTION_ID,
+  parseOperationsMapHref,
+  scrollToOperationsMapSection,
+  shouldScrollOperationsMapInPlace,
+} from "@/experience/immersion/operations-map-nav";
 export { ManufacturingBriefingProduction } from "@/experience/immersion/production/ManufacturingBriefingProduction";
 export { ManufacturingDecisionProduction } from "@/experience/immersion/production/ManufacturingDecisionProduction";

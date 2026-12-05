@@ -8,6 +8,7 @@ import { compareManufacturingSnapshots } from "@/design-partner";
 import { SnapshotComparisonPanel } from "@/experience/design-partner";
 import { compareLibraryEntries, listLibrary } from "../history";
 import {
+  isLiveExecutiveIntelligence,
   launchCommandCentreHref,
   listStoredExecutiveSnapshots,
   persistActivatedExecutiveSnapshot,
@@ -68,6 +69,18 @@ export function SnapshotLibrary({
     if (!ctx) {
       setError(
         "Executive Snapshot unavailable. Re-run Intelligence for this snapshot before opening Command Centre.",
+      );
+      return;
+    }
+    if (
+      !isLiveExecutiveIntelligence({
+        portfolio: ctx.portfolio,
+        manufacturingAnalysis: ctx.manufacturingAnalysis,
+      })
+    ) {
+      revokeFailedExecutiveSnapshotActivation(ctx.studioId);
+      setError(
+        "This snapshot has no live outcomes yet and was not opened as Command Centre intelligence. Establish strategic priorities first.",
       );
       return;
     }

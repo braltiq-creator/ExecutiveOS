@@ -22,6 +22,10 @@ export {
   snapshotCommandCentreTitle,
   type ActiveExecutiveSnapshotContext,
 } from "./executive-snapshot-context";
+export {
+  isLiveExecutiveIntelligence,
+  type LiveIntelligenceInput,
+} from "./live-intelligence";
 export { clearPilotClientState } from "./clear-pilot-client-state";
 export {
   setExperienceIntent,

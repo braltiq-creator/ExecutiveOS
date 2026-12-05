@@ -11,7 +11,10 @@ import {
 } from "@/lib/briefing/lead-judgement-types";
 import type { Outcome, OutcomePortfolio } from "@/lib/outcomes/types";
 
-function pickLeadOutcome(portfolio: OutcomePortfolio): Outcome {
+function pickLeadOutcome(portfolio: OutcomePortfolio): Outcome | null {
+  if (!portfolio.outcomes.length) {
+    return null;
+  }
   const ranked = [...portfolio.outcomes].sort((left, right) => {
     const statusRank = {
       off_track: 0,
@@ -23,7 +26,40 @@ function pickLeadOutcome(portfolio: OutcomePortfolio): Outcome {
     if (statusDiff !== 0) return statusDiff;
     return left.healthScore - right.healthScore;
   });
-  return ranked[0] ?? portfolio.outcomes[0];
+  return ranked[0] ?? portfolio.outcomes[0] ?? null;
+}
+
+/** Safe Lead Judgement when the portfolio has no outcomes — never read lead.name. */
+function emptyLeadJudgement(portfolio: OutcomePortfolio): LeadJudgementModel {
+  return {
+    greeting: `Good morning, ${portfolio.executiveName}`,
+    framingLine: "Today waits on strategic priorities.",
+    attentionTally: [
+      {
+        id: "tally-priorities",
+        kind: "clear",
+        label: "No ranked outcomes yet",
+      },
+    ],
+    canWait: "Operational noise can wait until priorities are established.",
+    executiveSummary:
+      portfolio.statusLabel ||
+      "Strategic priorities have not yet been established. Judgement cannot be ranked until an Executive Snapshot carries live outcomes.",
+    focusAreas: ["Establish strategic priorities"],
+    attentionBand: "routine",
+    attentionBandLabel: ATTENTION_BAND_LABELS.routine,
+    attentionBandWhy:
+      "No Outcomes are available to score urgency. Establish priorities before briefing derivation.",
+    readiness: "stable",
+    readinessLabel: READINESS_LABELS.stable,
+    readinessWhy: "Nothing overnight changed — priorities are still unset.",
+    reviewMinutes: 5,
+    asOf: portfolio.refreshedAt,
+    primaryOutcomeId: "",
+    whatRequiresAttention: "Establish strategic priorities",
+    whyItMatters:
+      "Without ranked Outcomes, ExecutiveOS cannot derive a lead judgement.",
+  };
 }
 
 function countPhrase(count: number, singular: string, plural: string): string {
@@ -126,6 +162,10 @@ export function deriveLeadJudgement(
   portfolio: OutcomePortfolio,
 ): LeadJudgementModel {
   const lead = pickLeadOutcome(portfolio);
+  if (!lead) {
+    return emptyLeadJudgement(portfolio);
+  }
+
   const decisionQueue = deriveDecisionQueue(portfolio);
   const decisionsDueToday = decisionQueue.filter(
     (item) =>

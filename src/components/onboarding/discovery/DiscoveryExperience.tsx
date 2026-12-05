@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   WELCOME_BODY,
@@ -25,7 +24,7 @@ import {
   listIntelligenceProfiles,
   type IntelligenceProfileId,
 } from "@/profiles";
-import { completeExecutiveOnboarding } from "@/lib/onboarding/actions";
+import { completeDiscoveryOnboarding } from "@/lib/onboarding/actions";
 import { isMockMode } from "@/lib/mock/mode";
 
 const ROLES: ExecutiveRoleOption[] = [
@@ -134,18 +133,58 @@ export function DiscoveryExperience({
     saveDiscoverySession(next);
   }
 
+  async function persistDiscoveryCompletion(): Promise<boolean> {
+    const result = await completeDiscoveryOnboarding({
+      organisationName,
+      preferredName,
+      role: questions.role,
+      primaryObjective: questions.primaryObjective,
+      strategicOutcomes: questions.strategicOutcomes ?? [],
+      industry: questions.industry,
+      timezone: questions.timeZone,
+    });
+    if (result.error) {
+      setError(result.error);
+      return false;
+    }
+    return true;
+  }
+
   function finish() {
     setError(null);
     startTransition(async () => {
-      const completed = completeDiscovery(session);
+      let completed: DiscoverySession;
+      try {
+        completed = completeDiscovery(session);
+      } catch (error) {
+        setError(
+          error instanceof Error
+            ? error.message
+            : "Unable to complete Discovery.",
+        );
+        return;
+      }
+
+      const persisted = await persistDiscoveryCompletion();
+      if (!persisted) {
+        return;
+      }
+
       setSession(completed);
       saveDiscoverySession(completed);
       setPhase("brief");
+    });
+  }
 
-      const result = await completeExecutiveOnboarding();
-      if (result.error) {
-        setError(result.error);
+  function continueToSnapshot() {
+    setError(null);
+    startTransition(async () => {
+      const persisted = await persistDiscoveryCompletion();
+      if (!persisted) {
+        return;
       }
+      router.push("/onboarding/snapshot");
+      router.refresh();
     });
   }
 
@@ -387,13 +426,15 @@ export function DiscoveryExperience({
             </div>
 
             <div className="flex flex-wrap gap-3">
-              <Link
-                href="/onboarding/snapshot"
-                className="inline-flex h-10 items-center justify-center rounded-lg bg-[var(--eos-accent)] px-5 text-sm font-medium text-white"
+              <button
+                type="button"
+                disabled={pending}
+                className="inline-flex h-10 items-center justify-center rounded-lg bg-[var(--eos-accent)] px-5 text-sm font-medium text-white disabled:opacity-50"
                 data-discovery-cta="create-snapshot"
+                onClick={continueToSnapshot}
               >
-                Create Executive Snapshot
-              </Link>
+                {pending ? "Saving…" : "Create Executive Snapshot"}
+              </button>
               <button
                 type="button"
                 className="inline-flex h-10 items-center justify-center rounded-lg border border-[var(--eos-border)] px-5 text-sm font-medium text-[var(--eos-text)]"

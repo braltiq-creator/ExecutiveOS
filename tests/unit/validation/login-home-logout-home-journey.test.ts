@@ -109,5 +109,6 @@ describe("login → Home → logout → login → Home journey", () => {
     );
     expect(studio).toContain("isLiveExecutiveIntelligence");
     expect(studio).toMatch(/not activated as live Home intelligence/i);
+    expect(studio).toMatch(/ranked outcomes are required/i);
   });
 });

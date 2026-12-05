@@ -395,10 +395,10 @@ export function SnapshotStudio({
         });
 
         if (!live) {
-          // Studio preview may still succeed; do not activate empty non-mfg
-          // portfolios as live Command Centre intelligence.
+          // Studio preview may still succeed; do not activate empty portfolios
+          // (including manufacturing-with-empty-outcomes) as live intelligence.
           setError(
-            "Strategic priorities are not established yet. This snapshot was not activated as live Home intelligence — add outcomes or use a manufacturing forecast before opening Command Centre.",
+            "Strategic priorities are not established yet. This snapshot was not activated as live Home intelligence — ranked outcomes are required before opening Command Centre.",
           );
         } else {
           const activated = activateExecutiveSnapshotContext({

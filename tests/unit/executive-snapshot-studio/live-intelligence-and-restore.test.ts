@@ -28,13 +28,13 @@ describe("D3 — live executive intelligence gate", () => {
     ).toBe(true);
   });
 
-  it("accepts manufacturing analysis even when outcomes are empty", () => {
+  it("rejects manufacturing analysis when outcomes are still empty", () => {
     expect(
       isLiveExecutiveIntelligence({
         portfolio: emptyPortfolio,
-        manufacturingAnalysis: { id: "mfg-1" },
+        manufacturingAnalysis: { id: "mfg-1", insights: [] },
       }),
-    ).toBe(true);
+    ).toBe(false);
   });
 });
 

@@ -14,4 +14,5 @@ export { MOCK_OUTCOME_PORTFOLIO } from "@/lib/outcomes/mock-portfolio";
 export {
   deriveBriefingFromPortfolio,
   deriveIntelligenceFromPortfolio,
+  pickLeadOutcome,
 } from "@/lib/outcomes/derive";

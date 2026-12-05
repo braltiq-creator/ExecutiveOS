@@ -32,6 +32,7 @@ import {
 } from "../client/api";
 import {
   activateExecutiveSnapshotContext,
+  isLiveExecutiveIntelligence,
   persistActivatedExecutiveSnapshot,
   revokeFailedExecutiveSnapshotActivation,
   launchCommandCentreHref,
@@ -388,73 +389,86 @@ export function SnapshotStudio({
       let weeklyLineageAttached = session.weeklyLineageAttached;
 
       if (result.handoff) {
-        const activated = activateExecutiveSnapshotContext({
-          kind: "executive_snapshot",
-          studioId: session.studioId,
-          snapshotId: result.handoff.snapshotId,
-          organisationId: result.handoff.organisationId,
-          organisationName: result.handoff.organisationName,
-          profileId: result.handoff.profileId,
-          profileLabel: result.handoff.profileLabel,
-          sourceKind: result.handoff.sourceKind,
-          filename: result.handoff.filename,
-          recordCount: result.handoff.recordCount,
-          confidenceOverall: result.handoff.confidenceOverall,
-          readiness: result.handoff.readiness,
+        const live = isLiveExecutiveIntelligence({
           portfolio: result.handoff.portfolio,
-          analysis: result.handoff.analysis,
-          commercialBrief: result.handoff.commercialBrief,
           manufacturingAnalysis: result.handoff.manufacturingAnalysis,
-          manufacturingBrief: result.handoff.manufacturingBrief,
-          briefPreview: result.brief,
-          intelligence: result.intelligence,
-          councilSeats: result.handoff.councilSeats,
-          advisorNames: result.handoff.advisorNames,
-          activatedAt: new Date().toISOString(),
-          demoIsolation: true,
         });
 
-        const durable = await persistActivatedExecutiveSnapshot(activated);
-        if (!durable.ok) {
-          revokeFailedExecutiveSnapshotActivation(activated.studioId);
+        if (!live) {
+          // Studio preview may still succeed; do not activate empty non-mfg
+          // portfolios as live Command Centre intelligence.
           setError(
-            durable.error ||
-              "Unable to persist Executive Snapshot to Production. Activation was not saved.",
+            "Strategic priorities are not established yet. This snapshot was not activated as live Home intelligence — add outcomes or use a manufacturing forecast before opening Command Centre.",
           );
-          return;
-        }
-
-        if (
-          session.dataSourceId &&
-          session.uploadHeaders &&
-          session.mapping
-        ) {
-          const finalized = await finalizeStudioWeeklyIngestionAction({
-            organisationId,
-            dataSourceId: session.dataSourceId,
+        } else {
+          const activated = activateExecutiveSnapshotContext({
+            kind: "executive_snapshot",
+            studioId: session.studioId,
             snapshotId: result.handoff.snapshotId,
+            organisationId: result.handoff.organisationId,
+            organisationName: result.handoff.organisationName,
+            profileId: result.handoff.profileId,
+            profileLabel: result.handoff.profileLabel,
+            sourceKind: result.handoff.sourceKind,
+            filename: result.handoff.filename,
             recordCount: result.handoff.recordCount,
-            headers: session.uploadHeaders,
-            mapping: session.mapping,
-            fileName: session.filename,
-            confirmSchemaChange: session.schemaChangeConfirmed,
+            confidenceOverall: result.handoff.confidenceOverall,
+            readiness: result.handoff.readiness,
+            portfolio: result.handoff.portfolio,
+            analysis: result.handoff.analysis,
+            commercialBrief: result.handoff.commercialBrief,
+            manufacturingAnalysis: result.handoff.manufacturingAnalysis,
+            manufacturingBrief: result.handoff.manufacturingBrief,
+            briefPreview: result.brief,
+            intelligence: result.intelligence,
+            councilSeats: result.handoff.councilSeats,
+            advisorNames: result.handoff.advisorNames,
+            activatedAt: new Date().toISOString(),
+            demoIsolation: true,
           });
-          if (!finalized.ok) {
+
+          const durable = await persistActivatedExecutiveSnapshot(activated);
+          if (!durable.ok) {
             revokeFailedExecutiveSnapshotActivation(activated.studioId);
             setError(
-              finalized.error ||
-                "Snapshot was saved but weekly data source lineage failed. Re-run Intelligence after resolving the data source.",
+              durable.error ||
+                "Unable to persist Executive Snapshot to Production. Activation was not saved.",
             );
             return;
           }
-          weeklyCompare = finalized.compare;
-          weeklyLineageAttached = true;
-        }
 
-        usePortfolioStore.getState().loadExternalPortfolio(result.handoff.portfolio, {
-          snapshotId: result.handoff.snapshotId,
-          persist: true,
-        });
+          if (
+            session.dataSourceId &&
+            session.uploadHeaders &&
+            session.mapping
+          ) {
+            const finalized = await finalizeStudioWeeklyIngestionAction({
+              organisationId,
+              dataSourceId: session.dataSourceId,
+              snapshotId: result.handoff.snapshotId,
+              recordCount: result.handoff.recordCount,
+              headers: session.uploadHeaders,
+              mapping: session.mapping,
+              fileName: session.filename,
+              confirmSchemaChange: session.schemaChangeConfirmed,
+            });
+            if (!finalized.ok) {
+              revokeFailedExecutiveSnapshotActivation(activated.studioId);
+              setError(
+                finalized.error ||
+                  "Snapshot was saved but weekly data source lineage failed. Re-run Intelligence after resolving the data source.",
+              );
+              return;
+            }
+            weeklyCompare = finalized.compare;
+            weeklyLineageAttached = true;
+          }
+
+          usePortfolioStore.getState().loadExternalPortfolio(result.handoff.portfolio, {
+            snapshotId: result.handoff.snapshotId,
+            persist: true,
+          });
+        }
       }
 
       persist({

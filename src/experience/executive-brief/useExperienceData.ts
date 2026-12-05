@@ -16,8 +16,11 @@ import {
 import { listStrategicOutcomes } from "@/strategy";
 import { usePortfolioStore } from "@/store/portfolio-store";
 import {
+  activateExecutiveSnapshotContext,
+  clearActiveExecutiveSnapshot,
   getActiveExecutiveSnapshot,
   getExperienceIntent,
+  isLiveExecutiveIntelligence,
   listStoredExecutiveSnapshots,
   resolveAndActivateExecutiveSnapshot,
   resolveIntelligenceProfileIdFromBusinessProfile,
@@ -27,6 +30,10 @@ import {
   type ActiveExecutiveSnapshotContext,
 } from "@/executive-snapshot-studio/launch";
 import { resetLoopStore } from "@/experience/executive-loop";
+import {
+  listPilotSnapshotsAction,
+  loadPilotSnapshotAction,
+} from "@/pilot-persistence/actions";
 
 export type ExperienceDataMode =
   | "loading"
@@ -58,60 +65,116 @@ export function useExperienceData() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    let next: ActiveExecutiveSnapshotContext | null = null;
-    let missing = false;
-    let reason: string | null = null;
+    let cancelled = false;
 
-    if (demoParam === "1") {
-      setExperienceIntent("demo");
-    }
+    async function resolveExperience() {
+      let next: ActiveExecutiveSnapshotContext | null = null;
+      let missing = false;
+      let reason: string | null = null;
 
-    if (studioParam) {
-      next = resolveAndActivateExecutiveSnapshot(studioParam);
-      if (!next) {
-        missing = true;
-        reason =
-          "Executive Snapshot unavailable. Re-open the snapshot from Snapshot Studio.";
-      }
-    } else {
-      next = getActiveExecutiveSnapshot();
-    }
-
-    if (next) {
-      resetLoopStore();
-      loadExternalPortfolio(next.portfolio, {
-        snapshotId: next.snapshotId,
-        persist: true,
-      });
-      setActive(next);
-      setUnavailable(false);
-      setUnavailableReason(null);
-    } else {
-      const intent = getExperienceIntent();
-      const libraryCount = listStoredExecutiveSnapshots().length;
-      // M3.1 — never silent Northline/Alex/Helix for authenticated empty state.
-      // Explicit ?demo=1 / intent demo remains the only demo entry.
-      const forbid = shouldForbidDemoFallback({
-        studioParam,
-        hasActiveSnapshot: false,
-        libraryCount,
-        demoParam,
-        intent,
-        forbidSilentDemo: true,
-      });
-
-      if (forbid) {
-        missing = true;
-        reason =
-          reason ??
-          "Executive Snapshot unavailable. Re-open the snapshot from Snapshot Studio.";
+      if (demoParam === "1") {
+        setExperienceIntent("demo");
       }
 
-      setActive(null);
-      setUnavailable(missing);
-      setUnavailableReason(reason);
+      if (studioParam) {
+        next = resolveAndActivateExecutiveSnapshot(studioParam);
+        if (!next) {
+          missing = true;
+          reason =
+            "Executive Snapshot unavailable. Re-open the snapshot from Snapshot Studio.";
+        }
+      } else {
+        next = getActiveExecutiveSnapshot();
+      }
+
+      // Empty non-manufacturing session context is not live intelligence.
+      if (
+        next &&
+        !isLiveExecutiveIntelligence({
+          portfolio: next.portfolio,
+          manufacturingAnalysis: next.manufacturingAnalysis,
+        })
+      ) {
+        clearActiveExecutiveSnapshot();
+        next = null;
+        reason =
+          "This snapshot has no live outcomes yet. Re-open Snapshot Studio after strategic priorities are established.";
+      }
+
+      // Post-logout / fresh session: restore the newest org-scoped durable live snapshot.
+      if (!next && !studioParam && demoParam !== "1") {
+        try {
+          const listed = await listPilotSnapshotsAction();
+          if (listed.ok && listed.snapshots.length > 0) {
+            const ordered = [...listed.snapshots].sort((a, b) =>
+              b.activatedAt.localeCompare(a.activatedAt),
+            );
+            for (const row of ordered) {
+              const loaded = await loadPilotSnapshotAction({
+                organisationId: row.organisationId,
+                snapshotId: row.snapshotId,
+              });
+              if (!loaded.ok) continue;
+              if (
+                !isLiveExecutiveIntelligence({
+                  portfolio: loaded.context.portfolio,
+                  manufacturingAnalysis: loaded.context.manufacturingAnalysis,
+                })
+              ) {
+                continue;
+              }
+              next = activateExecutiveSnapshotContext(loaded.context);
+              break;
+            }
+          }
+        } catch {
+          /* durable restore is best-effort; FirstRun remains valid */
+        }
+      }
+
+      if (cancelled) return;
+
+      if (next) {
+        resetLoopStore();
+        loadExternalPortfolio(next.portfolio, {
+          snapshotId: next.snapshotId,
+          persist: true,
+        });
+        setActive(next);
+        setUnavailable(false);
+        setUnavailableReason(null);
+      } else {
+        const intent = getExperienceIntent();
+        const libraryCount = listStoredExecutiveSnapshots().length;
+        // M3.1 — never silent Northline/Alex/Helix for authenticated empty state.
+        // Explicit ?demo=1 / intent demo remains the only demo entry.
+        const forbid = shouldForbidDemoFallback({
+          studioParam,
+          hasActiveSnapshot: false,
+          libraryCount,
+          demoParam,
+          intent,
+          forbidSilentDemo: true,
+        });
+
+        if (forbid) {
+          missing = true;
+          reason =
+            reason ??
+            "Executive Snapshot unavailable. Re-open the snapshot from Snapshot Studio.";
+        }
+
+        setActive(null);
+        setUnavailable(missing);
+        setUnavailableReason(reason);
+      }
+      setReady(true);
     }
-    setReady(true);
+
+    void resolveExperience();
+    return () => {
+      cancelled = true;
+    };
   }, [studioParam, demoParam, loadExternalPortfolio]);
 
   return useMemo(() => {

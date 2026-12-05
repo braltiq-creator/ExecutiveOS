@@ -14,13 +14,19 @@ type OutcomeHealthRibbonProps = {
  */
 export function OutcomeHealthRibbon({ className }: OutcomeHealthRibbonProps) {
   const outcomes = useOutcomesOptional();
-  const storeScore = usePortfolioStore((state) => state.portfolio.overallScore);
-  const providerScore = outcomes?.portfolio.overallScore;
-  const score =
-    typeof providerScore === "number" && Number.isFinite(providerScore)
-      ? providerScore
-      : storeScore;
-  const hasScore = typeof score === "number" && Number.isFinite(score);
+  const storePortfolio = usePortfolioStore((state) => state.portfolio);
+  const portfolio = outcomes?.portfolio ?? storePortfolio;
+  const score = portfolio.overallScore;
+  const hasRankedOutcomes = Array.isArray(portfolio.outcomes)
+    ? portfolio.outcomes.length > 0
+    : false;
+  // Empty outcome books must never display a healthy fill — even if overallScore
+  // was incorrectly left non-zero by a studio handoff.
+  const hasScore =
+    hasRankedOutcomes &&
+    typeof score === "number" &&
+    Number.isFinite(score) &&
+    score > 0;
   const label = hasScore
     ? `Outcome Health ${Math.round(score)} of 100`
     : "Outcome Health unavailable";

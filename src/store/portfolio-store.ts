@@ -22,6 +22,7 @@ import { MOCK_OUTCOME_PORTFOLIO } from "@/lib/outcomes/mock-portfolio";
 import type { OutcomePortfolio } from "@/lib/outcomes/types";
 import { mockPortfolioRepository } from "@/services/portfolio/mock-repository";
 import { getActiveExecutiveSnapshot } from "@/executive-snapshot-studio/launch/executive-snapshot-context";
+import { isLiveExecutiveIntelligence } from "@/executive-snapshot-studio/launch/live-intelligence";
 import {
   resolveDecisionPersistenceStatus,
   type DecisionPersistenceStatus,
@@ -139,7 +140,13 @@ export const usePortfolioStore = create<PortfolioStore>((set, get) => ({
     if (get().hydrated) return;
 
     const active = getActiveExecutiveSnapshot();
-    if (active) {
+    if (
+      active &&
+      isLiveExecutiveIntelligence({
+        portfolio: active.portfolio,
+        manufacturingAnalysis: active.manufacturingAnalysis,
+      })
+    ) {
       set({
         portfolio: structuredClone(active.portfolio),
         hydrated: true,
@@ -159,7 +166,13 @@ export const usePortfolioStore = create<PortfolioStore>((set, get) => ({
           }),
         )
         .then((res) => {
-          if (res.ok) {
+          if (
+            res.ok &&
+            isLiveExecutiveIntelligence({
+              portfolio: res.portfolio,
+              manufacturingAnalysis: res.context.manufacturingAnalysis,
+            })
+          ) {
             set({
               portfolio: structuredClone(res.portfolio),
               activeSnapshotId: res.context.snapshotId,

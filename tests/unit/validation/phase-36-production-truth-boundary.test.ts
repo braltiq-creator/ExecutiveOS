@@ -187,7 +187,9 @@ describe("Phase 36 — Production Truth Boundary", () => {
     expect(page).toContain("organisationName={appSession.company.name}");
     expect(experience).toContain("tenantId");
     expect(experience).not.toContain('tenantId = "tenant-northline"');
-    expect(experience).toContain('href="/onboarding/snapshot"');
+    expect(experience).toContain('router.push("/onboarding/snapshot")');
+    expect(experience).toContain("continueToSnapshot");
+    expect(experience).toContain("completeDiscoveryOnboarding");
     expect(experience).toContain("return-onboarding");
     expect(experience).toContain(
       "No verified organisational evidence has been discovered yet.",

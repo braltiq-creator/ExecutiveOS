@@ -298,14 +298,20 @@ export function portfolioFromManufacturingAnalysis(
   const riskWeight = selected.filter((i) =>
     ["investigate", "act"].includes(i.posture),
   ).length;
-  const overallScore = Math.max(35, Math.min(88, 78 - riskWeight * 6));
+  // Empty outcome books must not present a healthy portfolio score.
+  const overallScore =
+    outcomes.length === 0
+      ? 0
+      : Math.max(35, Math.min(88, 78 - riskWeight * 6));
 
   return {
     overallScore,
     statusLabel:
-      riskWeight > 0
-        ? "Manufacturing forecast attention required — evidence-based judgements prepared"
-        : "Manufacturing forecast stable enough to monitor",
+      outcomes.length === 0
+        ? "Manufacturing forecast has no ranked outcomes yet — not live Command Centre intelligence."
+        : riskWeight > 0
+          ? "Manufacturing forecast attention required — evidence-based judgements prepared"
+          : "Manufacturing forecast stable enough to monitor",
     refreshedAt: analysis.asOf,
     executiveName,
     outcomes,

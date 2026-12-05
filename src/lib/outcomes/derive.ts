@@ -82,7 +82,10 @@ export function deriveIntelligenceFromPortfolio(
 }
 
 /** Rank Outcomes for Briefing lead — worst health / status first. */
-export function pickLeadOutcome(portfolio: OutcomePortfolio): Outcome {
+export function pickLeadOutcome(portfolio: OutcomePortfolio): Outcome | null {
+  if (!portfolio.outcomes.length) {
+    return null;
+  }
   const ranked = [...portfolio.outcomes].sort((left, right) => {
     const statusRank = {
       off_track: 0,
@@ -94,7 +97,38 @@ export function pickLeadOutcome(portfolio: OutcomePortfolio): Outcome {
     if (statusDiff !== 0) return statusDiff;
     return left.healthScore - right.healthScore;
   });
-  return ranked[0] ?? portfolio.outcomes[0];
+  return ranked[0] ?? portfolio.outcomes[0] ?? null;
+}
+
+/** Safe briefing when no outcomes exist — never throw on lead.name. */
+function emptyBriefingFromPortfolio(
+  portfolio: OutcomePortfolio,
+): ExecutiveBriefingData {
+  return {
+    layoutHint: "standard",
+    leadJudgement: deriveLeadJudgement(portfolio),
+    summary: {
+      greeting: `Good morning, ${portfolio.executiveName}`,
+      asOf: portfolio.refreshedAt,
+      headline: "Strategic priorities have not yet been established.",
+      whatChanged:
+        portfolio.statusLabel ||
+        "No ranked outcomes are available for judgement yet.",
+      why: "Executive Briefing ranks Outcomes once an activated snapshot carries live intelligence.",
+      outcomeId: "",
+      whatShouldHappenNext:
+        "Establish strategic priorities in Snapshot Studio, then return to Today.",
+      recommendation: {
+        businessImpact: "Briefing derivation is paused until outcomes exist.",
+        expectedOutcomeImpact: "No outcome movement predicted.",
+        confidence: 0,
+        owner: "Executive",
+        deadline: "When priorities are set",
+      },
+      attentionCount: 0,
+      decisionsDueToday: 0,
+    },
+  };
 }
 
 /** Build Executive Briefing summary — decisionsDueToday from Decision Engine. */
@@ -102,6 +136,10 @@ export function deriveBriefingFromPortfolio(
   portfolio: OutcomePortfolio,
 ): ExecutiveBriefingData {
   const lead = pickLeadOutcome(portfolio);
+  if (!lead) {
+    return emptyBriefingFromPortfolio(portfolio);
+  }
+
   const intelligence = deriveIntelligenceFromPortfolio(portfolio);
   const decisionQueue = deriveDecisionQueue(portfolio);
   const decisionsDueToday = decisionQueue.filter(

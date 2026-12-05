@@ -95,6 +95,113 @@ export async function saveOperatingSystemStep(
   });
 }
 
+export type CompleteDiscoveryOnboardingInput = {
+  organisationName: string;
+  preferredName?: string;
+  role: string;
+  primaryObjective: string;
+  strategicOutcomes: string[];
+  industry?: string;
+  timezone?: string;
+  country?: string;
+};
+
+/**
+ * Persist Discovery completion onto the authoritative executive_profiles row.
+ * Does not require the legacy multi-step wizard fields — Discovery is the
+ * production onboarding path. Sets onboarding_completed_at after a durable write.
+ */
+export async function completeDiscoveryOnboarding(
+  input: CompleteDiscoveryOnboardingInput,
+): Promise<OnboardingActionResult> {
+  try {
+    const user = await requireAuth();
+    const organisationName = input.organisationName.trim();
+    if (!organisationName) {
+      return { error: "Organisation context is required to complete Discovery." };
+    }
+
+    const role = input.role.trim() || "Executive";
+    const metadataName =
+      typeof user.user_metadata?.full_name === "string"
+        ? user.user_metadata.full_name.trim()
+        : "";
+    const preferred =
+      input.preferredName?.trim() ||
+      metadataName.split(/\s+/)[0] ||
+      user.email?.split("@")[0] ||
+      "Executive";
+    const fullName = metadataName || preferred;
+    const industry = input.industry?.trim() || "Unspecified";
+    const country = input.country?.trim() || "Unspecified";
+    const timezone = input.timezone?.trim() || "UTC";
+
+    const namedOutcomes = (input.strategicOutcomes ?? [])
+      .map((title) => title.trim())
+      .filter(Boolean)
+      .slice(0, 3);
+
+    const objectives: ObjectiveInput[] =
+      namedOutcomes.length > 0
+        ? namedOutcomes.map((title, index) => ({
+            title,
+            description: `Discovery priority: ${input.primaryObjective || "Strategic focus"}`,
+            priority: (index === 0 ? "high" : index === 1 ? "medium" : "low") as
+              | "high"
+              | "medium"
+              | "low",
+          }))
+        : [
+            {
+              title: input.primaryObjective.trim() || "Establish strategic priorities",
+              description: "Seeded from Executive Discovery.",
+              priority: "high",
+            },
+            {
+              title: "Strengthen operating rhythm",
+              description: "Seeded from Executive Discovery.",
+              priority: "medium",
+            },
+            {
+              title: "Improve decision clarity",
+              description: "Seeded from Executive Discovery.",
+              priority: "low",
+            },
+          ];
+
+    const profileId = await updateExecutiveProfile(user.id, {
+      full_name: fullName,
+      preferred_name: preferred,
+      job_title: role,
+      company: organisationName,
+      industry,
+      country,
+      timezone,
+      biggest_business_challenge: `Primary focus: ${input.primaryObjective || "Operational excellence"}`,
+      biggest_leadership_challenge: "Establish executive operating rhythm",
+      biggest_productivity_challenge: "Protect judgement time for ranked Outcomes",
+      business_systems: [],
+    });
+
+    await replaceStrategicObjectives(user.id, profileId, objectives);
+    await markOnboardingComplete(user.id);
+
+    const authProfile = await getProfile(user.id);
+    if (!authProfile) {
+      await createProfile(user.id);
+    }
+
+    return { error: null };
+  } catch (error) {
+    return {
+      error:
+        error instanceof Error
+          ? error.message
+          : "Unable to complete Discovery onboarding.",
+    };
+  }
+}
+
 export async function completeExecutiveOnboarding(): Promise<OnboardingActionResult> {
   try {
     const user = await requireAuth();

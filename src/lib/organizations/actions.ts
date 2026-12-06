@@ -71,7 +71,7 @@ export async function loadOrganizationSetupPageData(): Promise<{
   pendingInvitations: PendingInvitationView[];
 }> {
   const user = await requireAuth();
-  return getOrganizationPageData(user.id, user.email ?? null);
+  return getOrganizationPageData(user);
 }
 
 export async function createOrganizationAction(
@@ -167,8 +167,7 @@ export async function joinByInvitationCodeAction(
   try {
     const user = await requireAuth();
     const data = await joinOrganizationByInvitationCode(
-      user.id,
-      user.email ?? null,
+      user,
       user.user_metadata?.full_name ?? null,
       input,
     );
@@ -185,8 +184,7 @@ export async function joinByInvitationIdAction(
   try {
     const user = await requireAuth();
     const data = await joinOrganizationByInvitationId(
-      user.id,
-      user.email ?? null,
+      user,
       user.user_metadata?.full_name ?? null,
       invitationId,
     );
@@ -234,5 +232,5 @@ export async function loadOrganizationSettingsPageData() {
 
 export async function loadPendingInvitationsForCurrentUser() {
   const user = await requireAuth();
-  return listPendingInvitationsForUser(user.email ?? null);
+  return listPendingInvitationsForUser(user);
 }

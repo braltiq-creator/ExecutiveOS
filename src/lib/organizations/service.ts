@@ -1,5 +1,4 @@
 import {
-  acceptOrganizationInvitationRecord,
   archiveOrganizationRecord,
   insertDefaultDepartments,
   insertOrganizationInvitationRecord,
@@ -19,8 +18,9 @@ import {
   hasOrganizationPermission,
 } from "@/lib/organizations/permissions";
 import {
+  acceptInvitationByCodeRpc,
+  acceptInvitationByIdRpc,
   fetchActiveMembership,
-  fetchInvitationByCode,
   fetchMemberById,
   fetchOrganizationById,
   fetchOrganizationDepartments,
@@ -38,6 +38,7 @@ import type {
   OrganizationMemberRecord,
   OrganizationMembership,
   OrganizationRecord,
+  OrganizationRole,
   PendingInvitationView,
   UpdateMemberRoleInput,
   UpdateOrganizationInput,
@@ -50,7 +51,9 @@ import {
   validateJoinByCodeInput,
   validateUpdateOrganizationInput,
 } from "@/lib/organizations/validation";
+import { getVerifiedAuthEmail } from "@/lib/organizations/verified-email";
 import { assertSeatAvailable, ensureOrganizationSubscription } from "@/lib/billing/service";
+import type { User } from "@supabase/supabase-js";
 
 const INVITATION_TTL_DAYS = 14;
 
@@ -239,102 +242,131 @@ export async function updateOrganizationMemberRole(
   return updateOrganizationMemberRecord(input.memberId, { role: input.role });
 }
 
-export async function joinOrganizationByInvitationCode(
-  userId: string,
-  email: string | null,
-  displayName: string | null,
-  input: JoinOrganizationByCodeInput,
-): Promise<OrganizationMembership> {
-  const validated = validateJoinByCodeInput(input);
-  const invitation = await fetchInvitationByCode(
-    normalizeInvitationCode(validated.invitationCode),
-  );
+function mapAcceptRpcError(error: unknown): never {
+  const message = error instanceof Error ? error.message : String(error);
+  const normalized = message.toUpperCase();
 
-  if (!invitation) {
-    throw new OrganizationError("Invitation not found.", "NOT_FOUND");
+  if (normalized.includes("EMAIL_NOT_VERIFIED")) {
+    throw new OrganizationError(
+      "A verified email is required to accept an invitation.",
+      "FORBIDDEN",
+    );
   }
-
-  return acceptInvitation(userId, email, displayName, invitation);
-}
-
-export async function joinOrganizationByInvitationId(
-  userId: string,
-  email: string | null,
-  displayName: string | null,
-  invitationId: string,
-): Promise<OrganizationMembership> {
-  const pending = await fetchPendingInvitationsForEmail(email ?? "");
-
-  const invitation = pending.find((item) => item.id === invitationId);
-
-  if (!invitation) {
-    throw new OrganizationError("Invitation not found.", "NOT_FOUND");
+  if (normalized.includes("NOT_AUTHENTICATED") || normalized.includes("42501")) {
+    throw new OrganizationError("Permission denied.", "FORBIDDEN");
   }
-
-  return acceptInvitation(userId, email, displayName, invitation);
-}
-
-async function acceptInvitation(
-  userId: string,
-  email: string | null,
-  displayName: string | null,
-  invitation: OrganizationInvitationRecord | PendingInvitationView,
-): Promise<OrganizationMembership> {
-  if (invitation.status !== "pending") {
-    throw new OrganizationError("Invitation is no longer valid.", "INVALID");
-  }
-
-  if (new Date(invitation.expires_at) < new Date()) {
-    throw new OrganizationError("Invitation has expired.", "EXPIRED");
-  }
-
-  const organization = await fetchOrganizationById(invitation.organization_id);
-
-  if (!organization) {
-    throw new OrganizationError("Organization not found.", "NOT_FOUND");
-  }
-
-  if (
-    email &&
-    invitation.email.toLowerCase() !== email.toLowerCase()
-  ) {
+  if (normalized.includes("FORBIDDEN")) {
     throw new OrganizationError(
       "This invitation was sent to a different email address.",
       "FORBIDDEN",
     );
   }
-
-  const existingMemberships = await fetchUserMemberships(userId);
-  const existing = existingMemberships.find(
-    (item) => item.organization.id === invitation.organization_id,
-  );
-
-  let member: OrganizationMemberRecord;
-
-  if (existing) {
-    member = await updateOrganizationMemberRecord(existing.member.id, {
-      role: invitation.role,
-      status: "active",
-      email: email ?? invitation.email,
-      display_name: displayName,
-      joined_at: new Date().toISOString(),
-    });
-  } else {
-    member = await insertOrganizationMemberRecord({
-      organizationId: invitation.organization_id,
-      userId,
-      role: invitation.role,
-      email: email ?? invitation.email,
-      displayName,
-      joinedAt: new Date().toISOString(),
-      invitedAt: invitation.created_at,
-    });
+  if (normalized.includes("EXPIRED") || normalized.includes("INVALID_OR_EXPIRED")) {
+    throw new OrganizationError("Invitation has expired.", "EXPIRED");
+  }
+  if (normalized.includes("ALREADY_USED") || normalized.includes("INVALID")) {
+    throw new OrganizationError("Invitation is no longer valid.", "INVALID");
+  }
+  if (normalized.includes("NOT_FOUND") || normalized.includes("P0002")) {
+    throw new OrganizationError("Invitation not found.", "NOT_FOUND");
   }
 
-  await acceptOrganizationInvitationRecord(invitation.id, userId);
-  await upsertActiveOrganizationPreference(userId, invitation.organization_id);
+  throw new OrganizationError(message, "UNKNOWN");
+}
+
+async function membershipFromAcceptRpc(
+  userId: string,
+  result: {
+    organization_id: string;
+    organization_name: string;
+    member_id: string;
+    member_role: string;
+    member_status: string;
+  },
+): Promise<OrganizationMembership> {
+  // After accept RPC, caller is an active member — org SELECT is member-scoped.
+  const organization = await fetchOrganizationById(result.organization_id);
+  if (!organization) {
+    throw new OrganizationError("Organization not found.", "NOT_FOUND");
+  }
+
+  const member = await fetchMemberById(result.member_id);
+  if (!member || member.user_id !== userId) {
+    // Fall back to reconstructing from RPC DTO if SELECT lags.
+    return {
+      organization,
+      member: {
+        id: result.member_id,
+        organization_id: result.organization_id,
+        user_id: userId,
+        role: result.member_role as OrganizationRole,
+        status: result.member_status as OrganizationMemberRecord["status"],
+        email: null,
+        display_name: null,
+        joined_at: new Date().toISOString(),
+        invited_at: null,
+        created_at: new Date().toISOString(),
+      },
+    };
+  }
 
   return { organization, member };
+}
+
+export async function joinOrganizationByInvitationCode(
+  user: User,
+  displayName: string | null,
+  input: JoinOrganizationByCodeInput,
+): Promise<OrganizationMembership> {
+  const verifiedEmail = getVerifiedAuthEmail(user);
+  if (!verifiedEmail) {
+    throw new OrganizationError(
+      "A verified email is required to accept an invitation.",
+      "FORBIDDEN",
+    );
+  }
+
+  const validated = validateJoinByCodeInput(input);
+
+  try {
+    const accepted = await acceptInvitationByCodeRpc({
+      invitationCode: normalizeInvitationCode(validated.invitationCode),
+      displayName,
+    });
+    return membershipFromAcceptRpc(user.id, accepted);
+  } catch (error) {
+    if (error instanceof OrganizationError) {
+      throw error;
+    }
+    mapAcceptRpcError(error);
+  }
+}
+
+export async function joinOrganizationByInvitationId(
+  user: User,
+  displayName: string | null,
+  invitationId: string,
+): Promise<OrganizationMembership> {
+  const verifiedEmail = getVerifiedAuthEmail(user);
+  if (!verifiedEmail) {
+    throw new OrganizationError(
+      "A verified email is required to accept an invitation.",
+      "FORBIDDEN",
+    );
+  }
+
+  try {
+    const accepted = await acceptInvitationByIdRpc({
+      invitationId,
+      displayName,
+    });
+    return membershipFromAcceptRpc(user.id, accepted);
+  } catch (error) {
+    if (error instanceof OrganizationError) {
+      throw error;
+    }
+    mapAcceptRpcError(error);
+  }
 }
 
 export async function getActiveOrganizationMembership(
@@ -364,13 +396,14 @@ export async function listPendingInvitations(userId: string) {
 }
 
 export async function listPendingInvitationsForUser(
-  email: string | null,
+  user: User,
 ): Promise<PendingInvitationView[]> {
-  if (!email) {
+  // Fail closed: RPC also requires verified_auth_email(); skip the round-trip.
+  if (!getVerifiedAuthEmail(user)) {
     return [];
   }
 
-  return fetchPendingInvitationsForEmail(email);
+  return fetchPendingInvitationsForEmail(user.email ?? "");
 }
 
 export async function revokeOrganizationInvitation(
@@ -396,10 +429,10 @@ export async function revokeOrganizationInvitation(
 
 export { userHasActiveOrganization };
 
-export async function getOrganizationPageData(userId: string, email: string | null) {
+export async function getOrganizationPageData(user: User) {
   const [membership, pendingInvitations] = await Promise.all([
-    fetchActiveMembership(userId),
-    listPendingInvitationsForUser(email),
+    fetchActiveMembership(user.id),
+    listPendingInvitationsForUser(user),
   ]);
 
   return { membership, pendingInvitations };

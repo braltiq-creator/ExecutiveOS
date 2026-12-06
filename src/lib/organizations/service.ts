@@ -294,10 +294,14 @@ async function acceptInvitation(
     throw new OrganizationError("Organization not found.", "NOT_FOUND");
   }
 
-  if (
-    email &&
-    invitation.email.toLowerCase() !== email.toLowerCase()
-  ) {
+  if (!email || email.trim().length === 0) {
+    throw new OrganizationError(
+      "A verified email is required to accept an invitation.",
+      "FORBIDDEN",
+    );
+  }
+
+  if (invitation.email.toLowerCase() !== email.toLowerCase()) {
     throw new OrganizationError(
       "This invitation was sent to a different email address.",
       "FORBIDDEN",

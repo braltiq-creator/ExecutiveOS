@@ -184,18 +184,36 @@ export async function fetchInvitationByCode(
 ): Promise<OrganizationInvitationRecord | null> {
   const supabase = await createClient();
 
-  const { data, error } = await supabase
-    .from("organization_invitations")
-    .select("*")
-    .eq("invitation_code", invitationCode)
-    .eq("status", "pending")
-    .maybeSingle();
+  // Least-privilege code redeem (migration 016). Requires authenticated JWT
+  // email to match the invitation recipient — does not enumerate pending rows.
+  const { data, error } = await supabase.rpc(
+    "lookup_pending_invitation_by_code",
+    { p_code: invitationCode },
+  );
 
   if (error) {
     throw new Error(error.message);
   }
 
-  return data;
+  const row = Array.isArray(data) ? data[0] : data;
+
+  if (!row) {
+    return null;
+  }
+
+  return {
+    id: row.id,
+    organization_id: row.organization_id,
+    email: row.email,
+    role: row.role,
+    invitation_code: row.invitation_code,
+    invited_by: row.invited_by,
+    status: row.status,
+    expires_at: row.expires_at,
+    accepted_at: row.accepted_at ?? null,
+    accepted_by: row.accepted_by ?? null,
+    created_at: row.created_at,
+  };
 }
 
 export async function fetchPendingInvitationsForEmail(

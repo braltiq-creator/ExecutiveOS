@@ -575,44 +575,37 @@ describe("membership INSERT composition (016)", () => {
   });
 });
 
-describe("acceptInvitation application guard (email required)", () => {
+describe("acceptInvitation application guard (verified email + RPC)", () => {
   beforeEach(() => {
     vi.resetModules();
     vi.clearAllMocks();
   });
 
+  function userFixture(overrides: Record<string, unknown> = {}) {
+    return {
+      id: "user-alice",
+      email: "alice@example.com",
+      email_confirmed_at: "2026-01-01T00:00:00Z",
+      app_metadata: {},
+      user_metadata: {},
+      aud: "authenticated",
+      created_at: "2026-01-01T00:00:00Z",
+      ...overrides,
+    };
+  }
+
   it("rejects acceptance when email is missing", async () => {
-    vi.doMock("@/lib/organizations/mutations", () => ({
-      insertOrganizationMemberRecord: vi.fn(),
-      updateOrganizationMemberRecord: vi.fn(),
-      acceptOrganizationInvitationRecord: vi.fn(),
-      upsertActiveOrganizationPreference: vi.fn(),
-    }));
     vi.doMock("@/lib/organizations/queries", () => ({
-      fetchInvitationByCode: vi.fn().mockResolvedValue({
-        id: "inv-1",
-        organization_id: "org-1",
-        email: "alice@example.com",
-        role: "contributor",
-        invitation_code: "ABCD2345",
-        invited_by: "owner",
-        status: "pending",
-        expires_at: new Date(Date.now() + 86_400_000).toISOString(),
-        accepted_at: null,
-        accepted_by: null,
-        created_at: new Date().toISOString(),
-      }),
-      fetchOrganizationById: vi.fn().mockResolvedValue({
-        id: "org-1",
-        name: "Alpha",
-      }),
-      fetchUserMemberships: vi.fn().mockResolvedValue([]),
+      acceptInvitationByCodeRpc: vi.fn(),
+      acceptInvitationByIdRpc: vi.fn(),
+      fetchOrganizationById: vi.fn(),
+      fetchMemberById: vi.fn(),
       fetchPendingInvitationsForEmail: vi.fn(),
       fetchActiveMembership: vi.fn(),
+      fetchUserMemberships: vi.fn(),
       fetchOrganizationMembers: vi.fn(),
       fetchOrganizationInvitations: vi.fn(),
       fetchOrganizationDepartments: vi.fn(),
-      fetchMemberById: vi.fn(),
       userHasActiveOrganization: vi.fn(),
     }));
     vi.doMock("@/lib/billing/service", () => ({
@@ -625,46 +618,28 @@ describe("acceptInvitation application guard (email required)", () => {
     );
 
     await expect(
-      joinOrganizationByInvitationCode("user-alice", null, "Alice", {
-        invitationCode: "ABCD2345",
-      }),
+      joinOrganizationByInvitationCode(
+        userFixture({ email: null, email_confirmed_at: undefined }) as never,
+        "Alice",
+        { invitationCode: "ABCD2345" },
+      ),
     ).rejects.toMatchObject({
       code: "FORBIDDEN",
     });
   });
 
-  it("rejects acceptance when email does not match invitation", async () => {
-    vi.doMock("@/lib/organizations/mutations", () => ({
-      insertOrganizationMemberRecord: vi.fn(),
-      updateOrganizationMemberRecord: vi.fn(),
-      acceptOrganizationInvitationRecord: vi.fn(),
-      upsertActiveOrganizationPreference: vi.fn(),
-    }));
+  it("rejects acceptance when email is not verified", async () => {
     vi.doMock("@/lib/organizations/queries", () => ({
-      fetchInvitationByCode: vi.fn().mockResolvedValue({
-        id: "inv-1",
-        organization_id: "org-1",
-        email: "alice@example.com",
-        role: "contributor",
-        invitation_code: "ABCD2345",
-        invited_by: "owner",
-        status: "pending",
-        expires_at: new Date(Date.now() + 86_400_000).toISOString(),
-        accepted_at: null,
-        accepted_by: null,
-        created_at: new Date().toISOString(),
-      }),
-      fetchOrganizationById: vi.fn().mockResolvedValue({
-        id: "org-1",
-        name: "Alpha",
-      }),
-      fetchUserMemberships: vi.fn().mockResolvedValue([]),
+      acceptInvitationByCodeRpc: vi.fn(),
+      acceptInvitationByIdRpc: vi.fn(),
+      fetchOrganizationById: vi.fn(),
+      fetchMemberById: vi.fn(),
       fetchPendingInvitationsForEmail: vi.fn(),
       fetchActiveMembership: vi.fn(),
+      fetchUserMemberships: vi.fn(),
       fetchOrganizationMembers: vi.fn(),
       fetchOrganizationInvitations: vi.fn(),
       fetchOrganizationDepartments: vi.fn(),
-      fetchMemberById: vi.fn(),
       userHasActiveOrganization: vi.fn(),
     }));
     vi.doMock("@/lib/billing/service", () => ({
@@ -677,9 +652,50 @@ describe("acceptInvitation application guard (email required)", () => {
     );
 
     await expect(
-      joinOrganizationByInvitationCode("user-eve", "eve@example.com", "Eve", {
-        invitationCode: "ABCD2345",
-      }),
+      joinOrganizationByInvitationCode(
+        userFixture({ email_confirmed_at: undefined }) as never,
+        "Alice",
+        { invitationCode: "ABCD2345" },
+      ),
+    ).rejects.toMatchObject({
+      code: "FORBIDDEN",
+    });
+  });
+
+  it("maps RPC forbidden when recipient email does not match", async () => {
+    vi.doMock("@/lib/organizations/queries", () => ({
+      acceptInvitationByCodeRpc: vi
+        .fn()
+        .mockRejectedValue(new Error("FORBIDDEN")),
+      acceptInvitationByIdRpc: vi.fn(),
+      fetchOrganizationById: vi.fn(),
+      fetchMemberById: vi.fn(),
+      fetchPendingInvitationsForEmail: vi.fn(),
+      fetchActiveMembership: vi.fn(),
+      fetchUserMemberships: vi.fn(),
+      fetchOrganizationMembers: vi.fn(),
+      fetchOrganizationInvitations: vi.fn(),
+      fetchOrganizationDepartments: vi.fn(),
+      userHasActiveOrganization: vi.fn(),
+    }));
+    vi.doMock("@/lib/billing/service", () => ({
+      assertSeatAvailable: vi.fn(),
+      ensureOrganizationSubscription: vi.fn(),
+    }));
+
+    const { joinOrganizationByInvitationCode } = await import(
+      "@/lib/organizations/service"
+    );
+
+    await expect(
+      joinOrganizationByInvitationCode(
+        userFixture({
+          id: "user-eve",
+          email: "eve@example.com",
+        }) as never,
+        "Eve",
+        { invitationCode: "ABCD2345" },
+      ),
     ).rejects.toMatchObject({
       code: "FORBIDDEN",
     });

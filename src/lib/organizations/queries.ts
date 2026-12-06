@@ -184,8 +184,7 @@ export async function fetchInvitationByCode(
 ): Promise<OrganizationInvitationRecord | null> {
   const supabase = await createClient();
 
-  // Least-privilege code redeem (migration 016). Requires authenticated JWT
-  // email to match the invitation recipient — does not enumerate pending rows.
+  // Least-privilege code redeem (016/017). Requires verified auth email.
   const { data, error } = await supabase.rpc(
     "lookup_pending_invitation_by_code",
     { p_code: invitationCode },
@@ -207,7 +206,7 @@ export async function fetchInvitationByCode(
     email: row.email,
     role: row.role,
     invitation_code: row.invitation_code,
-    invited_by: row.invited_by,
+    invited_by: row.invited_by ?? "",
     status: row.status,
     expires_at: row.expires_at,
     accepted_at: row.accepted_at ?? null,
@@ -217,55 +216,95 @@ export async function fetchInvitationByCode(
 }
 
 export async function fetchPendingInvitationsForEmail(
-  email: string,
+  _email: string,
 ): Promise<PendingInvitationView[]> {
   const supabase = await createClient();
-  const normalizedEmail = email.trim().toLowerCase();
 
-  const { data: invitations, error } = await supabase
-    .from("organization_invitations")
-    .select("*")
-    .eq("status", "pending")
-    .ilike("email", normalizedEmail)
-    .gt("expires_at", new Date().toISOString())
-    .order("created_at", { ascending: false });
+  // Server/RPC DTO only — does not SELECT organizations via invitee table policy.
+  const { data, error } = await supabase.rpc(
+    "list_pending_invitations_for_caller",
+  );
 
   if (error) {
     throw new Error(error.message);
   }
 
-  if (!invitations?.length) {
-    return [];
-  }
+  const rows = Array.isArray(data) ? data : data ? [data] : [];
 
-  const organizationIds = [
-    ...new Set(invitations.map((invitation) => invitation.organization_id)),
-  ];
+  return rows.map((row) => ({
+    id: row.id,
+    organization_id: row.organization_id,
+    email: row.email,
+    role: row.role,
+    invitation_code: row.invitation_code,
+    invited_by: row.invited_by ?? "",
+    status: row.status,
+    expires_at: row.expires_at,
+    accepted_at: null,
+    accepted_by: null,
+    created_at: row.created_at,
+    organizationName: row.organization_name ?? "Organization",
+  }));
+}
 
-  const { data: organizations, error: orgError } = await supabase
-    .from("organizations")
-    .select("id, name")
-    .in("id", organizationIds)
-    .is("archived_at", null);
+export type AcceptInvitationRpcResult = {
+  organization_id: string;
+  organization_name: string;
+  member_id: string;
+  member_role: string;
+  member_status: string;
+};
 
-  if (orgError) {
-    throw new Error(orgError.message);
-  }
+export async function acceptInvitationByCodeRpc(input: {
+  invitationCode: string;
+  displayName: string | null;
+}): Promise<AcceptInvitationRpcResult> {
+  const supabase = await createClient();
 
-  const organizationMap = new Map(
-    (organizations ?? []).map((organization) => [
-      organization.id,
-      organization.name,
-    ]),
+  const { data, error } = await supabase.rpc(
+    "accept_organization_invitation_by_code",
+    {
+      p_code: input.invitationCode,
+      p_display_name: input.displayName,
+    },
   );
 
-  return invitations
-    .map((invitation) => ({
-      ...invitation,
-      organizationName:
-        organizationMap.get(invitation.organization_id) ?? "Organization",
-    }))
-    .filter((invitation) => organizationMap.has(invitation.organization_id));
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row) {
+    throw new Error("Invitation acceptance returned no membership.");
+  }
+
+  return row as AcceptInvitationRpcResult;
+}
+
+export async function acceptInvitationByIdRpc(input: {
+  invitationId: string;
+  displayName: string | null;
+}): Promise<AcceptInvitationRpcResult> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.rpc(
+    "accept_organization_invitation_by_id",
+    {
+      p_invitation_id: input.invitationId,
+      p_display_name: input.displayName,
+    },
+  );
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row) {
+    throw new Error("Invitation acceptance returned no membership.");
+  }
+
+  return row as AcceptInvitationRpcResult;
 }
 
 export async function fetchOrganizationInvitations(

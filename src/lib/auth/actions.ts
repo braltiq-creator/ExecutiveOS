@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
+import { getAuthEmailRedirectTo } from "@/lib/app-url";
 import { createClient } from "@/lib/supabase/server";
 import {
   createProfile,
@@ -56,6 +57,9 @@ export async function signUp(
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
+    options: {
+      emailRedirectTo: getAuthEmailRedirectTo(),
+    },
   });
 
   if (error) {

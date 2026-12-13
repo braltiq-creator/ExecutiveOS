@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type {
+  InvitationLookupView,
   OrganizationDepartmentRecord,
   OrganizationInvitationRecord,
   OrganizationMemberRecord,
@@ -7,6 +8,7 @@ import type {
   OrganizationRecord,
   PendingInvitationView,
 } from "@/lib/organizations/types";
+import { isInvitableRole } from "@/lib/organizations/types";
 
 export async function fetchOrganizationById(
   organizationId: string,
@@ -179,75 +181,144 @@ export async function fetchOrganizationDepartments(
   return data ?? [];
 }
 
+function requireLookupText(value: unknown, field: string): string {
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new Error(`Invitation lookup returned an invalid ${field}.`);
+  }
+  return value;
+}
+
 export async function fetchInvitationByCode(
   invitationCode: string,
-): Promise<OrganizationInvitationRecord | null> {
+): Promise<InvitationLookupView | null> {
   const supabase = await createClient();
 
-  const { data, error } = await supabase
-    .from("organization_invitations")
-    .select("*")
-    .eq("invitation_code", invitationCode)
-    .eq("status", "pending")
-    .maybeSingle();
+  // Least-privilege code redeem (016/017). Requires verified auth email.
+  const { data, error } = await supabase.rpc(
+    "lookup_pending_invitation_by_code",
+    { p_code: invitationCode },
+  );
 
   if (error) {
     throw new Error(error.message);
   }
 
-  return data;
+  const row = Array.isArray(data) ? data[0] : data;
+
+  if (!row) {
+    return null;
+  }
+
+  if (!isInvitableRole(row.role)) {
+    throw new Error("Invitation lookup returned an invalid role.");
+  }
+
+  return {
+    id: requireLookupText(row.id, "id"),
+    organization_id: requireLookupText(row.organization_id, "organization_id"),
+    email: requireLookupText(row.email, "email"),
+    role: row.role,
+    status: row.status,
+    expires_at: requireLookupText(row.expires_at, "expires_at"),
+    created_at: requireLookupText(row.created_at, "created_at"),
+  };
 }
 
 export async function fetchPendingInvitationsForEmail(
-  email: string,
+  _email: string,
 ): Promise<PendingInvitationView[]> {
   const supabase = await createClient();
-  const normalizedEmail = email.trim().toLowerCase();
 
-  const { data: invitations, error } = await supabase
-    .from("organization_invitations")
-    .select("*")
-    .eq("status", "pending")
-    .ilike("email", normalizedEmail)
-    .gt("expires_at", new Date().toISOString())
-    .order("created_at", { ascending: false });
+  // Server/RPC DTO only — does not SELECT organizations via invitee table policy.
+  const { data, error } = await supabase.rpc(
+    "list_pending_invitations_for_caller",
+  );
 
   if (error) {
     throw new Error(error.message);
   }
 
-  if (!invitations?.length) {
-    return [];
-  }
+  const rows = Array.isArray(data) ? data : data ? [data] : [];
 
-  const organizationIds = [
-    ...new Set(invitations.map((invitation) => invitation.organization_id)),
-  ];
+  return rows.map((row) => {
+    if (!isInvitableRole(row.role)) {
+      throw new Error("Invitation list returned an invalid role.");
+    }
 
-  const { data: organizations, error: orgError } = await supabase
-    .from("organizations")
-    .select("id, name")
-    .in("id", organizationIds)
-    .is("archived_at", null);
+    return {
+      id: requireLookupText(row.id, "id"),
+      organization_id: requireLookupText(row.organization_id, "organization_id"),
+      email: requireLookupText(row.email, "email"),
+      role: row.role,
+      status: row.status,
+      expires_at: requireLookupText(row.expires_at, "expires_at"),
+      created_at: requireLookupText(row.created_at, "created_at"),
+      organizationName: requireLookupText(
+        row.organization_name,
+        "organization_name",
+      ),
+    };
+  });
+}
 
-  if (orgError) {
-    throw new Error(orgError.message);
-  }
+export type AcceptInvitationRpcResult = {
+  organization_id: string;
+  organization_name: string;
+  member_id: string;
+  member_role: string;
+  member_status: string;
+};
 
-  const organizationMap = new Map(
-    (organizations ?? []).map((organization) => [
-      organization.id,
-      organization.name,
-    ]),
+export async function acceptInvitationByCodeRpc(input: {
+  invitationCode: string;
+  displayName: string | null;
+}): Promise<AcceptInvitationRpcResult> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.rpc(
+    "accept_organization_invitation_by_code",
+    {
+      p_code: input.invitationCode,
+      p_display_name: input.displayName,
+    },
   );
 
-  return invitations
-    .map((invitation) => ({
-      ...invitation,
-      organizationName:
-        organizationMap.get(invitation.organization_id) ?? "Organization",
-    }))
-    .filter((invitation) => organizationMap.has(invitation.organization_id));
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row) {
+    throw new Error("Invitation acceptance returned no membership.");
+  }
+
+  return row as AcceptInvitationRpcResult;
+}
+
+export async function acceptInvitationByIdRpc(input: {
+  invitationId: string;
+  displayName: string | null;
+}): Promise<AcceptInvitationRpcResult> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase.rpc(
+    "accept_organization_invitation_by_id",
+    {
+      p_invitation_id: input.invitationId,
+      p_display_name: input.displayName,
+    },
+  );
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row) {
+    throw new Error("Invitation acceptance returned no membership.");
+  }
+
+  return row as AcceptInvitationRpcResult;
 }
 
 export async function fetchOrganizationInvitations(

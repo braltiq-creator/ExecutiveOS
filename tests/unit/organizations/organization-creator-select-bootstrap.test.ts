@@ -74,12 +74,19 @@ function canSelectOrganization(
   return memberPolicy || creatorPolicy;
 }
 
-/** Migration 006 — self membership insert (owner bootstrap) */
+/**
+ * Migration 016 — creator owner bootstrap (replaces unconstrained 006 self-insert).
+ * Requires auth.uid() = user_id, role owner, and org.created_by = auth.uid().
+ */
 function canInsertOwnMembership(
+  store: { orgs: OrgRow[] },
   authUid: string | null,
-  userId: string,
+  input: { userId: string; organizationId: string; role: MemberRow["role"] },
 ): boolean {
-  return authUid !== null && authUid === userId;
+  if (!authUid || authUid !== input.userId) return false;
+  if (input.role !== "owner") return false;
+  const org = store.orgs.find((o) => o.id === input.organizationId);
+  return Boolean(org && org.archived_at === null && org.created_by === authUid);
 }
 
 /**
@@ -122,7 +129,13 @@ function bootstrapOwnerMembership(
   authUid: string | null,
   orgId: string,
 ): { ok: true; member: MemberRow } | { ok: false; error: string } {
-  if (!canInsertOwnMembership(authUid, authUid ?? "")) {
+  if (
+    !canInsertOwnMembership(store, authUid, {
+      userId: authUid ?? "",
+      organizationId: orgId,
+      role: "owner",
+    })
+  ) {
     return { ok: false, error: "membership insert denied" };
   }
 
@@ -301,5 +314,35 @@ describe("organization RLS — first-org bootstrap (006 + 012)", () => {
 
     expect(canInsertOrganization(authUid, authUid)).toBe(true);
     expect(memberOnlySelect).toBe(false);
+  });
+
+  it("016: cannot self-insert owner into an organization the user did not create", () => {
+    const store = {
+      orgs: [
+        {
+          id: "org-other",
+          name: "Other Co",
+          archived_at: null,
+          created_by: "user-owner",
+        },
+      ] as OrgRow[],
+      members: [] as MemberRow[],
+    };
+
+    expect(
+      canInsertOwnMembership(store, "user-attacker", {
+        userId: "user-attacker",
+        organizationId: "org-other",
+        role: "owner",
+      }),
+    ).toBe(false);
+
+    const denied = bootstrapOwnerMembership(
+      store,
+      "user-attacker",
+      "org-other",
+    );
+    expect(denied.ok).toBe(false);
+    expect(store.members).toHaveLength(0);
   });
 });

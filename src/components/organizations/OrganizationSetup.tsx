@@ -331,7 +331,7 @@ export function OrganizationSetup({
                         {invitation.organizationName}
                       </p>
                       <p className="mt-1 text-sm text-zinc-600">
-                        Role: {invitation.role} · Code: {invitation.invitation_code}
+                        Role: {invitation.role}
                       </p>
                     </div>
                     <button

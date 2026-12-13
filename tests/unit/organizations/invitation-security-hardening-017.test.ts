@@ -53,20 +53,42 @@ describe("migration 017 SQL shape (SR-01..SR-06)", () => {
   });
 
   it("prevents managers from inserting/updating owner role", () => {
-    expect(sql).toContain("Managers can insert non-owner members");
-    expect(sql).toContain("Managers can update non-owner members");
+    expect(sql).toContain("Owners can update non-owner members");
     expect(sql).toContain("role <> 'owner'");
     expect(sql).toContain(
       "role in ('executive', 'manager', 'contributor', 'viewer')",
     );
-    expect(sql).toContain("Owners can insert owner members");
-    expect(sql).toContain("Owners can update members including owners");
+    expect(sql).not.toContain(
+      'create policy "Managers can insert non-owner members"',
+    );
+    expect(sql).not.toContain('create policy "Owners can insert owner members"');
     expect(sql).toContain("is_organization_owner(organization_id)");
+    expect(sql).toContain(
+      'drop policy if exists "Owners and executives can insert members"',
+    );
+    expect(sql).toContain(
+      'drop policy if exists "Owners and executives can update members"',
+    );
+  });
+
+  it("drops the lookup function before recreating it and omits invitation codes", () => {
+    expect(sql).toContain(
+      "drop function if exists public.lookup_pending_invitation_by_code(text)",
+    );
+    expect(sql).not.toMatch(
+      /returns table \([\s\S]*invitation_code text/,
+    );
+    expect(sql).toContain("Owners can revoke pending invitations");
+    expect(sql).toContain(
+      'drop policy if exists "Invitees can accept their invitations"',
+    );
+    expect(sql).toContain("role = v_inv.role");
+    expect(sql).toContain("v_member.role = 'owner'");
   });
 
   it("does not restore open invitation SELECT or use service_role", () => {
     expect(sql).not.toContain(
-      "Anyone authenticated can read invitation by code lookup",
+      'create policy "Anyone authenticated can read invitation by code lookup"',
     );
     expect(sql).not.toMatch(/service_role/i);
     expect(sql).not.toMatch(/disable\s+row\s+level\s+security/i);

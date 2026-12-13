@@ -173,8 +173,27 @@ export type OrganizationMemberView = OrganizationMemberRecord & {
   organizationName?: string;
 };
 
-export type PendingInvitationView = OrganizationInvitationRecord & {
+/** Recipient-scoped invitation returned by list_pending_invitations_for_caller. */
+export type PendingInvitationView = {
+  id: string;
+  organization_id: string;
+  email: string;
+  role: InvitableRole;
+  status: OrganizationInvitationStatus;
+  expires_at: string;
+  created_at: string;
   organizationName: string;
+};
+
+/** Recipient-scoped lookup result. The RPC does not return invitation codes. */
+export type InvitationLookupView = {
+  id: string;
+  organization_id: string;
+  email: string;
+  role: InvitableRole;
+  status: OrganizationInvitationStatus;
+  expires_at: string;
+  created_at: string;
 };
 
 export class OrganizationError extends Error {

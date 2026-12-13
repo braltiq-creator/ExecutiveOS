@@ -38,7 +38,7 @@ type Member = {
   status: "active" | "invited" | "suspended" | "removed";
 };
 
-type Auth = { uid: string | null; email: string | null };
+type Auth = { uid: string | null; email: string | null; confirmed?: boolean };
 
 function jwtEmail(auth: Auth): string {
   return (auth.email ?? "").trim().toLowerCase();
@@ -73,17 +73,12 @@ function canSelectInvitationAsManager(
   return canManageMembers(members, inv.organization_id, auth);
 }
 
-/** Post-016 invitee SELECT */
-function canSelectInvitationAsInvitee(inv: Invitation, auth: Auth): boolean {
-  const email = jwtEmail(auth);
-  return (
-    inv.status === "pending" &&
-    email.length > 0 &&
-    inv.email.toLowerCase() === email
-  );
+/** Post-016 invitee SELECT is removed; recipients use the later list RPC. */
+function canSelectInvitationAsInvitee(_inv: Invitation, _auth: Auth): boolean {
+  return false;
 }
 
-/** Post-016 effective SELECT (permissive OR; open policy removed) */
+/** Post-016 effective SELECT (permissive OR; open and invitee policies removed) */
 function canSelectInvitation(
   inv: Invitation,
   members: Member[],
@@ -103,8 +98,8 @@ function lookupPendingInvitationByCode(
   code: string,
   auth: Auth,
   now = new Date(),
-): Invitation | null {
-  if (!auth.uid) return null;
+): Omit<Invitation, "invitation_code"> | null {
+  if (!auth.uid || auth.confirmed === false) return null;
   const email = jwtEmail(auth);
   const normalized = code.trim().toUpperCase().replace(/\s+/g, "");
   if (!email || !normalized) return null;
@@ -118,26 +113,18 @@ function lookupPendingInvitationByCode(
   );
   if (!match) return null;
   const org = orgs.find((o) => o.id === match.organization_id && !o.archived_at);
-  return org ? match : null;
+  if (!org) return null;
+  const { invitation_code: _code, ...visible } = match;
+  return visible;
 }
 
 function canAcceptInvitationUpdate(
-  before: Invitation,
-  after: Invitation,
-  auth: Auth,
-  now = new Date(),
+  _before: Invitation,
+  _after: Invitation,
+  _auth: Auth,
+  _now = new Date(),
 ): boolean {
-  const email = jwtEmail(auth);
-  if (!auth.uid || !email) return false;
-  const usingOk =
-    before.status === "pending" &&
-    new Date(before.expires_at) > now &&
-    before.email.toLowerCase() === email;
-  const checkOk =
-    after.status === "accepted" &&
-    after.accepted_by === auth.uid &&
-    after.email.toLowerCase() === email;
-  return usingOk && checkOk;
+  return false;
 }
 
 function canInsertCreatorOwner(
@@ -152,25 +139,12 @@ function canInsertCreatorOwner(
 }
 
 function canInsertFromInvitation(
-  invitations: Invitation[],
-  auth: Auth,
-  row: Member,
-  now = new Date(),
+  _invitations: Invitation[],
+  _auth: Auth,
+  _row: Member,
+  _now = new Date(),
 ): boolean {
-  const email = jwtEmail(auth);
-  if (!auth.uid || auth.uid !== row.user_id || !email) return false;
-  if (row.status !== "active") return false;
-  if (!["executive", "manager", "contributor", "viewer"].includes(row.role)) {
-    return false;
-  }
-  return invitations.some(
-    (i) =>
-      i.organization_id === row.organization_id &&
-      i.status === "pending" &&
-      new Date(i.expires_at) > now &&
-      i.email.toLowerCase() === email &&
-      i.role === row.role,
-  );
+  return false;
 }
 
 function canInsertMembership(
@@ -215,6 +189,11 @@ describe("migration 016 SQL shape", () => {
     );
     expect(sql).toContain("grant execute");
     expect(sql).toContain("to authenticated");
+    expect(sql).toContain(
+      "drop function if exists public.lookup_pending_invitation_by_code(text)",
+    );
+    expect(sql).toContain("email_confirmed_at is not null");
+    expect(sql).toContain("set search_path = ''");
   });
 
   it("replaces unconstrained self membership policies", () => {
@@ -225,8 +204,11 @@ describe("migration 016 SQL shape", () => {
       'drop policy if exists "Users can update own membership when accepting invite"',
     );
     expect(sql).toContain("Creators can insert own owner membership");
+    expect(sql).not.toContain(
+      'create policy "Invitees can insert membership from pending invitation"',
+    );
     expect(sql).toContain(
-      "Invitees can insert membership from pending invitation",
+      'drop policy if exists "Invitees can accept their invitations"',
     );
   });
 
@@ -286,9 +268,9 @@ describe("invitation SELECT composition (016)", () => {
     expect(canSelectInvitation(pendingB, members, ownerA)).toBe(false);
   });
 
-  it("invitee can read only invitations for their email", () => {
+  it("invitee cannot read invitations through table SELECT", () => {
     const alice = { uid: "user-alice", email: "alice@example.com" };
-    expect(canSelectInvitation(pendingA, members, alice)).toBe(true);
+    expect(canSelectInvitation(pendingA, members, alice)).toBe(false);
     expect(canSelectInvitation(pendingB, members, alice)).toBe(false);
   });
 
@@ -356,6 +338,7 @@ describe("invitation code RPC (016)", () => {
       { uid: "user-alice", email: "alice@example.com" },
     );
     expect(found?.id).toBe("inv-a");
+    expect(found).not.toHaveProperty("invitation_code");
   });
 
   it("unrelated user with code cannot look up (email mismatch)", () => {
@@ -416,7 +399,7 @@ describe("invitation accept UPDATE (016)", () => {
     accepted_by: null,
   };
 
-  it("recipient can transition pending → accepted for self", () => {
+  it("recipient cannot transition pending → accepted through table UPDATE", () => {
     const after = {
       ...pending,
       status: "accepted" as const,
@@ -427,7 +410,7 @@ describe("invitation accept UPDATE (016)", () => {
         uid: "user-alice",
         email: "alice@example.com",
       }),
-    ).toBe(true);
+    ).toBe(false);
   });
 
   it("wrong email cannot accept", () => {
@@ -522,7 +505,7 @@ describe("membership INSERT composition (016)", () => {
     ).toBe(false);
   });
 
-  it("invitee can INSERT only matching invitation role", () => {
+  it("invitee cannot INSERT membership directly, including a matching role", () => {
     const alice = { uid: "user-alice", email: "alice@example.com" };
     expect(
       canInsertFromInvitation(invitations, alice, {
@@ -531,18 +514,24 @@ describe("membership INSERT composition (016)", () => {
         role: "contributor",
         status: "active",
       }),
-    ).toBe(true);
+    ).toBe(false);
     expect(
-      canInsertFromInvitation(invitations, alice, {
-        organization_id: "org-a",
-        user_id: "user-alice",
-        role: "executive",
-        status: "active",
-      }),
+      canInsertMembership(
+        orgs,
+        invitations,
+        members,
+        alice,
+        {
+          organization_id: "org-a",
+          user_id: "user-alice",
+          role: "contributor",
+          status: "active",
+        },
+      ),
     ).toBe(false);
   });
 
-  it("admin lifecycle: owner/executive manage path still allows member insert", () => {
+  it("016 still leaves the 006 manager insert policy until 017 replaces it", () => {
     expect(
       canInsertMembership(
         orgs,

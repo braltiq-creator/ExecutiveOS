@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type {
+  InvitationLookupView,
   OrganizationDepartmentRecord,
   OrganizationInvitationRecord,
   OrganizationMemberRecord,
@@ -7,6 +8,7 @@ import type {
   OrganizationRecord,
   PendingInvitationView,
 } from "@/lib/organizations/types";
+import { isInvitableRole } from "@/lib/organizations/types";
 
 export async function fetchOrganizationById(
   organizationId: string,
@@ -179,9 +181,16 @@ export async function fetchOrganizationDepartments(
   return data ?? [];
 }
 
+function requireLookupText(value: unknown, field: string): string {
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new Error(`Invitation lookup returned an invalid ${field}.`);
+  }
+  return value;
+}
+
 export async function fetchInvitationByCode(
   invitationCode: string,
-): Promise<OrganizationInvitationRecord | null> {
+): Promise<InvitationLookupView | null> {
   const supabase = await createClient();
 
   // Least-privilege code redeem (016/017). Requires verified auth email.
@@ -200,18 +209,18 @@ export async function fetchInvitationByCode(
     return null;
   }
 
+  if (!isInvitableRole(row.role)) {
+    throw new Error("Invitation lookup returned an invalid role.");
+  }
+
   return {
-    id: row.id,
-    organization_id: row.organization_id,
-    email: row.email,
+    id: requireLookupText(row.id, "id"),
+    organization_id: requireLookupText(row.organization_id, "organization_id"),
+    email: requireLookupText(row.email, "email"),
     role: row.role,
-    invitation_code: row.invitation_code,
-    invited_by: row.invited_by ?? "",
     status: row.status,
-    expires_at: row.expires_at,
-    accepted_at: row.accepted_at ?? null,
-    accepted_by: row.accepted_by ?? null,
-    created_at: row.created_at,
+    expires_at: requireLookupText(row.expires_at, "expires_at"),
+    created_at: requireLookupText(row.created_at, "created_at"),
   };
 }
 
@@ -231,20 +240,25 @@ export async function fetchPendingInvitationsForEmail(
 
   const rows = Array.isArray(data) ? data : data ? [data] : [];
 
-  return rows.map((row) => ({
-    id: row.id,
-    organization_id: row.organization_id,
-    email: row.email,
-    role: row.role,
-    invitation_code: row.invitation_code,
-    invited_by: row.invited_by ?? "",
-    status: row.status,
-    expires_at: row.expires_at,
-    accepted_at: null,
-    accepted_by: null,
-    created_at: row.created_at,
-    organizationName: row.organization_name ?? "Organization",
-  }));
+  return rows.map((row) => {
+    if (!isInvitableRole(row.role)) {
+      throw new Error("Invitation list returned an invalid role.");
+    }
+
+    return {
+      id: requireLookupText(row.id, "id"),
+      organization_id: requireLookupText(row.organization_id, "organization_id"),
+      email: requireLookupText(row.email, "email"),
+      role: row.role,
+      status: row.status,
+      expires_at: requireLookupText(row.expires_at, "expires_at"),
+      created_at: requireLookupText(row.created_at, "created_at"),
+      organizationName: requireLookupText(
+        row.organization_name,
+        "organization_name",
+      ),
+    };
+  });
 }
 
 export type AcceptInvitationRpcResult = {
